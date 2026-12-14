@@ -3,50 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="careers.meta.title">Carrières — ForgeSafe Security &amp; Digital Solutions</title>
+<title data-i18n="careers.meta.title">Carrières | ForgeSafe Security &amp; Digital Solutions</title>
 <meta name="description" content="Rejoignez ForgeSafe Security & Digital Solutions. Découvrez notre culture, notre façon de recruter, et envoyez-nous une candidature spontanée." data-i18n-attr="content:careers.meta.description">
-<meta property="og:title" content="ForgeSafe — Carrières">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="ForgeSafe : carrières">
 <meta property="og:description" content="Aucun poste ouvert pour le moment, mais nous sommes toujours curieux de rencontrer des talents.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/images/logo-full.png">
+<meta property="og:image" content="https://forgesafeds.org/assets/images/logo-full.png">
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<a class="skip-link" href="#top" data-i18n="a11y.skip">Aller au contenu</a>
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="header">
   <div class="container header-inner">
-    <a href="#top" class="brand">
+    <a href="index.html" class="brand">
       <span class="brand-mark">
-        <img src="assets/images/logo-icon.png" alt="ForgeSafe" width="25" height="32">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
       </span>
       <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
     </a>
 
-    <nav class="main-nav" id="main-nav">
-      <a href="index.html#services" data-nav data-i18n="nav.services">Services</a>
-      <a href="index.html#demos" data-nav data-i18n="nav.demos">Démonstrations</a>
-      <a href="index.html#apropos" data-nav data-i18n="nav.about">À propos</a>
-      <a href="carrieres.html" data-nav data-i18n="nav.careers" class="is-current">Carrières</a>
-      <a href="index.html#contact" data-nav data-i18n="nav.contact">Contact</a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="index.html#services" data-i18n="nav.services">Services</a>
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="carrieres.html" data-i18n="nav.careers" class="is-current" aria-current="page">Carrières</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
     </nav>
 
-    <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta magnetic"><span data-i18n="nav.cta">Discutons de votre projet</span></a>
-    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="cta.book">Réserver 15 minutes</span></a>
 
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Choix de la langue / Language switch">
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.toggle.open" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.toggle.open" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -54,136 +55,94 @@
 
 <main id="top">
 
-  <!-- ================= PAGE HERO ================= -->
+  <!-- ================= EN-TÊTE DE PAGE ================= -->
   <section class="page-hero">
     <div class="container">
-      <p class="section-eyebrow reveal"><span class="section-index">RH</span><span data-i18n="careers.hero.eyebrow">Carrières</span></p>
-      <h2 class="section-title reveal" data-i18n="careers.hero.title">Construisez avec nous les outils numériques de demain.</h2>
-      <p class="section-lead reveal" data-i18n="careers.hero.lead">
-        Nous sommes une équipe restreinte, directement impliquée dans chaque projet, de la conception
-        au déploiement chez le client. Si cette façon de travailler vous parle, nous voulons vous rencontrer,
-        même sans poste ouvert aujourd'hui.
-      </p>
+      <p class="page-crumb reveal"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-briefcase"/></svg></span><span data-i18n="careers.hero.eyebrow">Carrières</span></p>
+      <h1 class="page-title section-title" data-i18n="careers.hero.title">Construisez avec nous les outils numériques de demain.</h1>
+      <p class="page-lead reveal" data-i18n="careers.hero.lead">Nous sommes une équipe restreinte, directement impliquée dans chaque projet, de la conception au déploiement chez le client. Si cette façon de travailler vous parle, nous voulons vous rencontrer, même sans poste ouvert aujourd'hui.</p>
+      <div class="page-actions reveal">
+        <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-mail"/></svg><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
+        <a href="#postes" class="btn btn-line magnetic"><span data-i18n="careers.jobs.title">Postes ouverts</span></a>
+      </div>
     </div>
   </section>
 
   <!-- ================= POURQUOI NOUS REJOINDRE ================= -->
-  <section class="services section-alt" id="pourquoi">
+  <section class="bg-stone" id="pourquoi">
     <div class="container">
-      <p class="section-eyebrow reveal"><span class="section-index">01</span><span data-i18n="careers.why.eyebrow">Notre culture</span></p>
-      <h2 class="section-title reveal" data-i18n="careers.why.title">Pourquoi nous rejoindre</h2>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="careers.why.title">Pourquoi nous rejoindre</h2>
+      </div>
 
-      <div class="services-grid">
-
-        <article class="service-card spotlight reveal">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="40" height="40">
-              <path d="M24 6 L42 16 V32 L24 42 L6 32 V16 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-              <circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
-            </svg>
-          </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-target"/></svg></span>
           <h3 data-i18n="careers.why.card1.title">Un impact concret et visible</h3>
-          <p data-i18n="careers.why.card1.desc">
-            Nos outils tournent en production chez nos clients dès les premières semaines. Vous voyez
-            directement l'effet de votre travail sur le terrain, pas seulement dans un backlog.
-          </p>
+          <p data-i18n="careers.why.card1.desc">Nos outils tournent en production chez nos clients dès les premières semaines. Vous voyez directement l'effet de votre travail sur le terrain, pas seulement dans un backlog.</p>
         </article>
-
-        <article class="service-card spotlight reveal">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="40" height="40">
-              <circle cx="16" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
-              <circle cx="33" cy="22" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M6 40 C6 31 10 27 16 27 C22 27 26 31 26 40" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M27 31 C31 31 34 34 34 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
+        <article class="why-card reveal">
+          <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-people"/></svg></span>
           <h3 data-i18n="careers.why.card2.title">Une équipe restreinte, responsabilisante</h3>
-          <p data-i18n="careers.why.card2.desc">
-            Pas de hiérarchie lourde. Chacun porte ses projets de bout en bout, échange directement avec les
-            clients, et voit ses décisions compter réellement.
-          </p>
+          <p data-i18n="careers.why.card2.desc">Pas de hiérarchie lourde. Chacun porte ses projets de bout en bout, échange directement avec les clients, et voit ses décisions compter réellement.</p>
         </article>
-
-        <article class="service-card spotlight reveal">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="40" height="40">
-              <path d="M24 5 C30 11 30 37 24 43 C18 37 18 11 24 5 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M5 24 H43" stroke="currentColor" stroke-width="2"/>
-              <path d="M24 5 C14 12 14 36 24 43" fill="none" stroke="currentColor" stroke-width="2"/>
-            </svg>
-          </div>
+        <article class="why-card reveal">
+          <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-apps"/></svg></span>
           <h3 data-i18n="careers.why.card3.title">Des sujets variés, un terrain exigeant</h3>
-          <p data-i18n="careers.why.card3.desc">
-            Gestion d'activités, cybersécurité, IA, consultance&nbsp;: vous touchez à plusieurs disciplines,
-            sur des infrastructures où la connectivité et le contexte imposent de vraies contraintes
-            d'ingénierie.
-          </p>
+          <p data-i18n="careers.why.card3.desc">Gestion d'activités, cybersécurité, IA, consultance&nbsp;: vous touchez à plusieurs disciplines, sur des infrastructures où la connectivité et le contexte imposent de vraies contraintes d'ingénierie.</p>
         </article>
-
       </div>
     </div>
   </section>
 
   <!-- ================= POSTES OUVERTS ================= -->
-  <section class="jobs" id="postes">
+  <section id="postes">
     <div class="container">
-      <p class="section-eyebrow reveal"><span class="section-index">02</span><span data-i18n="careers.jobs.eyebrow">Opportunités</span></p>
-      <h2 class="section-title reveal" data-i18n="careers.jobs.title">Postes ouverts</h2>
-      <p class="section-lead reveal" data-i18n="careers.jobs.lead">
-        L'état actuel, en toute transparence.
-      </p>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="careers.jobs.title">Postes ouverts</h2>
+        <p class="section-lead reveal" data-i18n="careers.jobs.lead">L'état actuel, en toute transparence.</p>
+      </div>
 
       <div class="jobs-empty reveal">
-        <div class="jobs-empty-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="34" height="34">
-            <rect x="8" y="16" width="32" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M17 16 V12 C17 10 18.5 9 20 9 H28 C29.5 9 31 10 31 12 V16" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 25 C14 29 34 29 40 25" fill="none" stroke="currentColor" stroke-width="2"/>
-          </svg>
+        <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-briefcase"/></svg></span>
+        <div>
+          <h3 data-i18n="careers.jobs.empty.title">Aucun poste ouvert pour le moment</h3>
+          <p data-i18n="careers.jobs.empty.desc">Notre équipe est encore petite et nous recrutons rarement, mais toujours avec soin. Quand un poste s'ouvrira, il sera publié ici en premier. En attendant, une candidature spontanée reste le meilleur moyen d'entrer en contact avec nous.</p>
+          <div class="jobs-empty-actions">
+            <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-mail"/></svg><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
+            <a href="index.html#contact" class="btn btn-line magnetic"><span data-i18n="careers.jobs.empty.cta2">Nous contacter</span></a>
+          </div>
+          <p class="jobs-empty-note" data-i18n="careers.jobs.empty.note">Joignez un bref message sur ce que vous aimeriez construire avec nous, et votre CV ou portfolio.</p>
         </div>
-        <h3 data-i18n="careers.jobs.empty.title">Aucun poste ouvert pour le moment</h3>
-        <p data-i18n="careers.jobs.empty.desc">
-          Notre équipe est encore petite et nous recrutons rarement, mais toujours avec soin. Quand un poste
-          s'ouvrira, il sera publié ici en premier. En attendant, une candidature spontanée reste le meilleur
-          moyen d'entrer en contact avec nous.
-        </p>
-        <div class="jobs-empty-actions">
-          <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
-          <a href="index.html#contact" class="btn btn-outline magnetic"><span data-i18n="careers.jobs.empty.cta2">Nous contacter</span></a>
-        </div>
-        <p class="jobs-empty-note" data-i18n="careers.jobs.empty.note">Joignez un bref message sur ce que vous aimeriez construire avec nous, et votre CV ou portfolio.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= PROCESSUS DE RECRUTEMENT ================= -->
-  <section class="process section-alt" id="processus">
+  <!-- ================= PROCESSUS DE RECRUTEMENT (une vraie suite d'étapes : numérotée) ================= -->
+  <section class="bg-stone" id="processus">
     <div class="container">
-      <p class="section-eyebrow reveal"><span class="section-index">03</span><span data-i18n="careers.process.eyebrow">À quoi s'attendre</span></p>
-      <h2 class="section-title reveal" data-i18n="careers.process.title">Comment se déroule un recrutement</h2>
-
-      <div class="process-list about-points">
-        <div class="about-point reveal">
-          <h4 data-i18n="careers.process.step1.title">1. Candidature spontanée</h4>
-          <p data-i18n="careers.process.step1.desc">Vous nous écrivez directement&nbsp;: qui vous êtes, ce que vous avez construit, ce qui vous
-            intéresse chez nous.</p>
-        </div>
-        <div class="about-point reveal">
-          <h4 data-i18n="careers.process.step2.title">2. Échange découverte</h4>
-          <p data-i18n="careers.process.step2.desc">Un appel ou une rencontre informelle pour comprendre vos attentes et vous présenter nos projets
-            en cours.</p>
-        </div>
-        <div class="about-point reveal">
-          <h4 data-i18n="careers.process.step3.title">3. Mise en situation</h4>
-          <p data-i18n="careers.process.step3.desc">Un cas concret, proche de nos projets réels, pas un test théorique déconnecté du terrain.</p>
-        </div>
-        <div class="about-point reveal">
-          <h4 data-i18n="careers.process.step4.title">4. Décision rapide</h4>
-          <p data-i18n="careers.process.step4.desc">Nous revenons vers vous avec une réponse claire, dans un délai raisonnable, qu'il y ait un poste
-            ouvert ou non.</p>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="careers.process.title">Comment se déroule un recrutement</h2>
       </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <h3 data-i18n="careers.process.step1.title">Candidature spontanée</h3>
+          <p data-i18n="careers.process.step1.desc">Vous nous écrivez directement&nbsp;: qui vous êtes, ce que vous avez construit, ce qui vous intéresse chez nous.</p>
+        </li>
+        <li class="step reveal">
+          <h3 data-i18n="careers.process.step2.title">Échange découverte</h3>
+          <p data-i18n="careers.process.step2.desc">Un appel ou une rencontre informelle pour comprendre vos attentes et vous présenter nos projets en cours.</p>
+        </li>
+        <li class="step reveal">
+          <h3 data-i18n="careers.process.step3.title">Mise en situation</h3>
+          <p data-i18n="careers.process.step3.desc">Un cas concret, proche de nos projets réels, pas un test théorique déconnecté du terrain.</p>
+        </li>
+        <li class="step reveal">
+          <h3 data-i18n="careers.process.step4.title">Décision rapide</h3>
+          <p data-i18n="careers.process.step4.desc">Nous revenons vers vous avec une réponse claire, dans un délai raisonnable, qu'il y ait un poste ouvert ou non.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -191,32 +150,40 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <a href="#top" class="brand brand-footer">
+  <div class="container footer-top">
+    <a href="index.html" class="brand brand-footer">
       <span class="brand-mark">
-        <img src="assets/images/logo-icon.png" alt="ForgeSafe" width="25" height="32">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
       </span>
       <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
     </a>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="Pied de page">
       <a href="index.html#services" data-i18n="nav.services">Services</a>
-      <a href="index.html#demos" data-i18n="nav.demos">Démonstrations</a>
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
       <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+      <a href="https://www.linkedin.com/company/forgesafeds/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
-    <div class="footer-socials">
-      <a href="https://www.linkedin.com/company/forgesafeds/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
-    </div>
   </div>
   <div class="container footer-bottom">
-    <p class="footer-legal">&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd · <span data-i18n="footer.registered">Immatriculée en Angleterre et au pays de Galles, n°</span> 17546591 · 128, City Road, London, EC1V 2NX, UNITED KINGDOM · <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a> · <a href="/confidentialite" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacy.href">Politique de confidentialité</a></p>
+    <p class="footer-legal">
+      <span>&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd</span>
+      <span><span data-i18n="footer.registered">Immatriculée en Angleterre et au pays de Galles, n°</span> 17546591</span>
+      <span>128, City Road, London, EC1V 2NX, UNITED KINGDOM</span>
+    </p>
+    <p class="footer-links">
+      <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a>
+      <a href="/confidentialite" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacy.href">Politique de confidentialité</a>
+      <button type="button" class="cookie-link" data-cc-open data-i18n="footer.cookies">Gérer les cookies</button>
+    </p>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/consent.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
