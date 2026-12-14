@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — ForgeSafeDS</title>
+<title>Privacy Policy | ForgeSafe</title>
 <meta name="description" content="How ForgeSafe Security & Digital Solutions Ltd collects, uses and protects personal data, and how to exercise your rights.">
 <link rel="alternate" hreflang="fr" href="https://forgesafeds.org/confidentialite">
 <link rel="alternate" hreflang="en" href="https://forgesafeds.org/privacy">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<a class="skip-link" href="#top" data-i18n="a11y.skip">Aller au contenu</a>
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <!-- ================= HEADER ================= -->
@@ -23,28 +25,27 @@
   <div class="container header-inner">
     <a href="index.html" class="brand">
       <span class="brand-mark">
-        <img src="assets/images/logo-icon.png" alt="ForgeSafe" width="25" height="32">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
       </span>
       <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
     </a>
 
-    <nav class="main-nav" id="main-nav">
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="index.html#services" data-nav data-i18n="nav.services">Services</a>
-      <a href="index.html#demos" data-nav data-i18n="nav.demos">Demos</a>
+      <a href="index.html#solutions" data-nav data-i18n="nav.demos">Solutions</a>
       <a href="index.html#apropos" data-nav data-i18n="nav.about">About</a>
       <a href="carrieres.html" data-nav data-i18n="nav.careers">Careers</a>
       <a href="index.html#contact" data-nav data-i18n="nav.contact">Contact</a>
     </nav>
 
-    <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta magnetic"><span data-i18n="nav.cta">Let's talk about your project</span></a>
-    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="cta.book">Book a 15-minute call</span></a>
+    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="cta.book">Book a 15-minute call</span></a>
 
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Choix de la langue / Language switch">
       <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
       <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
     </div>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu" data-i18n-attr="aria-label:nav.toggle.open" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" data-i18n-attr="aria-label:nav.toggle.open" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -52,17 +53,21 @@
 
 <main id="top">
 
-  <section class="page-hero legal-hero">
+  <section class="page-hero">
     <div class="container">
-      <p class="section-eyebrow"><span class="section-index">§</span><span>Legal</span></p>
-      <h2 class="section-title">Privacy Policy</h2>
-      <p class="section-lead">Last updated: 12 November 2026</p>
-      <p class="legal-lang"><a href="/confidentialite" hreflang="fr" lang="fr">Lire en français</a></p>
+      <p class="page-crumb"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-doc-text"/></svg></span><span>Legal</span></p>
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="page-lead">How ForgeSafe collects, uses and protects personal data, and how to exercise your rights.</p>
+      <p class="legal-meta"><span>Last updated: 14 December 2026</span><a href="/confidentialite" hreflang="fr" lang="fr">Lire en français</a></p>
     </div>
   </section>
 
   <section class="legal">
-    <div class="container">
+    <div class="container legal-layout">
+      <nav class="legal-toc" aria-label="Policy contents">
+        <p class="legal-toc-title">Contents</p>
+        <ol></ol>
+      </nav>
       <article class="legal-doc">
 
         <h3>1. Who we are</h3>
@@ -79,7 +84,7 @@
               <li>We never store credentials for your systems. Code repositories are only read, on a temporary environment that is destroyed after the scan.</li>
             </ul>
           </li>
-          <li><strong>Cookies:</strong> we only use cookies that are strictly necessary for the site to work. In practice, our sites set no advertising or analytics cookies: they only use your browser's local storage to remember your language choice and, in the CyberBrain app, to keep you signed in. On your first visit, forgesafeds.org asks the ipapi.co service for your country, based on your IP address, to choose the display language; nothing is stored.</li>
+          <li id="cookies"><strong>Cookies and browser storage:</strong> our sites set no advertising cookies. They use your browser's local storage to remember your language, your cookie choices and, in the CyberBrain app, to keep you signed in: this is strictly necessary and always on. Only with your consent (the "Automatic language" category in the cookie banner), forgesafeds.org asks the ipapi.co service for your country, based on your IP address, to choose the display language; nothing is stored. Your choices are kept for 6 months, then we ask again. You can change them at any time: <button type="button" class="cookie-inline" data-cc-open>cookie settings</button>. To display the site, your browser also loads fonts (Google Fonts) and an animation library (jsDelivr): these services receive your IP address, with no cookies.</li>
         </ul>
 
         <h3>3. Why we use it, and our legal basis</h3>
@@ -115,32 +120,40 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
-  <div class="container footer-inner">
+  <div class="container footer-top">
     <a href="index.html" class="brand brand-footer">
       <span class="brand-mark">
-        <img src="assets/images/logo-icon.png" alt="ForgeSafe" width="25" height="32">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
       </span>
       <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
     </a>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="Footer">
       <a href="index.html#services" data-i18n="nav.services">Services</a>
-      <a href="index.html#demos" data-i18n="nav.demos">Demos</a>
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
       <a href="index.html#apropos" data-i18n="nav.about">About</a>
       <a href="carrieres.html" data-i18n="nav.careers">Careers</a>
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+      <a href="https://www.linkedin.com/company/forgesafeds/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
-    <div class="footer-socials">
-      <a href="https://www.linkedin.com/company/forgesafeds/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
-    </div>
   </div>
   <div class="container footer-bottom">
-    <p class="footer-legal">&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd · <span data-i18n="footer.registered">Registered in England and Wales, company no.</span> 17546591 · 128, City Road, London, EC1V 2NX, UNITED KINGDOM · <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a> · <a href="/privacy" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacy.href">Privacy Policy</a></p>
+    <p class="footer-legal">
+      <span>&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd</span>
+      <span><span data-i18n="footer.registered">Registered in England and Wales, company no.</span> 17546591</span>
+      <span>128, City Road, London, EC1V 2NX, UNITED KINGDOM</span>
+    </p>
+    <p class="footer-links">
+      <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a>
+      <a href="/privacy" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacy.href">Privacy Policy</a>
+      <button type="button" class="cookie-link" data-cc-open data-i18n="footer.cookies">Cookie settings</button>
+    </p>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/consent.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

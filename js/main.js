@@ -1,112 +1,313 @@
 (() => {
   "use strict";
 
+  const root = document.documentElement;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hasGSAP = typeof window.gsap !== "undefined";
-  if (hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  const hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  const animate = hasGSAP && !prefersReducedMotion;
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- Header scroll state + progress bar ---------- */
+  const t = (key, fallback) => (window.forgesafeI18n ? window.forgesafeI18n.t(key) : fallback);
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- En-tête : bordure, masquage au défilement, barre de progression ---------- */
   const header = document.getElementById("header");
   const progressBar = document.getElementById("progressBar");
+  const mainNav = document.getElementById("main-nav");
+  let lastY = window.scrollY;
   const onScroll = () => {
-    header.classList.toggle("scrolled", window.scrollY > 12);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-    progressBar.style.width = pct + "%";
+    const y = window.scrollY;
+    if (header) {
+      header.classList.toggle("scrolled", y > 12);
+      const navOpen = mainNav && mainNav.classList.contains("open");
+      if (!navOpen && y > 320 && y > lastY + 4) header.classList.add("is-hidden");
+      else if (y < lastY - 4 || y <= 320) header.classList.remove("is-hidden");
+    }
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    }
+    lastY = y;
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  // Le focus clavier fait toujours réapparaître l'en-tête.
+  if (header) header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
 
-  /* ---------- Mobile nav toggle ---------- */
+  /* ---------- Menu mobile ---------- */
   const navToggle = document.getElementById("navToggle");
-  const mainNav = document.getElementById("main-nav");
-  const t = (key, fallback) => (window.forgesafeI18n ? window.forgesafeI18n.t(key) : fallback);
-  navToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? t("nav.toggle.close", "Fermer le menu") : t("nav.toggle.open", "Ouvrir le menu"));
-  });
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
-  });
+  if (navToggle && mainNav) {
+    const setOpen = (isOpen) => {
+      mainNav.classList.toggle("open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? t("nav.toggle.close", "Fermer le menu") : t("nav.toggle.open", "Ouvrir le menu"));
+    };
+    navToggle.addEventListener("click", () => setOpen(!mainNav.classList.contains("open")));
+    mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mainNav.classList.contains("open")) { setOpen(false); navToggle.focus(); } });
+  }
 
-  /* ---------- Hero headline reveal ---------- */
+  /* ---------- Lien actif dans le menu selon la section visible ---------- */
+  const navLinks = Array.from(document.querySelectorAll(".main-nav a[data-nav]"));
+  const navTargets = navLinks
+    .map((a) => { const id = (a.getAttribute("href") || "").split("#")[1]; return id ? document.getElementById(id) : null; })
+    .filter(Boolean);
+  if (navTargets.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + entry.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navTargets.forEach((el) => spy.observe(el));
+  }
+
+  /* ---------- Séquence d'ouverture ---------- */
+  // Les deux lignes du titre montent depuis leur cache, les étincelles du logo jaillissent
+  // au bout de la 1re ligne, puis les trois métiers et leurs solutions arrivent.
   const heroTitle = document.querySelector(".hero-title");
+  const heroDone = () => root.classList.add("hero-done");
+
+  const splitWords = (el, wordClass) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = "";
+    words.forEach((w, i) => {
+      const span = document.createElement("span");
+      span.className = wordClass;
+      span.textContent = w;
+      el.appendChild(span);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    return Array.from(el.querySelectorAll("." + wordClass));
+  };
+
+  let sparks = null;
+  const placeSparks = () => {
+    if (!sparks || !heroTitle) return;
+    const firstLine = heroTitle.querySelector(".hero-line");
+    if (!firstLine) return;
+    const range = document.createRange();
+    range.selectNodeContents(firstLine);
+    const rects = range.getClientRects();
+    if (!rects.length) return;
+    const last = rects[rects.length - 1];
+    const box = heroTitle.getBoundingClientRect();
+    const fs = parseFloat(getComputedStyle(heroTitle).fontSize) || 60;
+    // Le coin bas-gauche des étincelles touche le point final, comme le marteau sur l'enclume.
+    sparks.style.left = `${last.right - box.left + fs * 0.02}px`;
+    sparks.style.top = `${last.top - box.top + last.height * 0.6 - fs * 0.72}px`;
+  };
+
   if (heroTitle) {
-    requestAnimationFrame(() => {
-      setTimeout(() => heroTitle.classList.add("is-revealed"), 50);
+    sparks = document.createElement("span");
+    sparks.className = "sparks";
+    sparks.setAttribute("aria-hidden", "true");
+    sparks.innerHTML =
+      '<svg viewBox="0 0 40 40" width="100%" height="100%">' +
+      '<path d="M9 35 L32 30 L33 36 Z" fill="currentColor"/>' +
+      '<path d="M9 29 L27 10 L32 15 Z" fill="currentColor"/>' +
+      '<path d="M5 28 L7 3 L13 4 Z" fill="currentColor"/>' +
+      "</svg>";
+    heroTitle.appendChild(sparks);
+    // Position recalculée quand la largeur ou la langue change la longueur de la 1re ligne.
+    window.addEventListener("resize", placeSparks);
+    document.addEventListener("forgesafe:lang", () => requestAnimationFrame(placeSparks));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSparks);
+  }
+
+  const runHero = () => {
+    if (!heroTitle) { heroDone(); return; }
+    placeSparks();
+    if (!animate) { heroDone(); return; }
+
+    const intro = document.querySelector(".hero-intro");
+    const trades = gsap.utils.toArray(".trade");
+    const lines = Array.from(heroTitle.querySelectorAll(".hero-line-i"));
+
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => { heroDone(); placeSparks(); } });
+    tl.set([...lines, intro, ...trades], { opacity: 1 });
+    tl.fromTo(lines, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.14, clearProps: "transform" });
+
+    if (sparks) {
+      const strokes = sparks.querySelectorAll("path");
+      tl.fromTo(strokes, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.06, ease: "back.out(3)" }, 0.55);
+    }
+
+    if (intro) tl.fromTo(intro.children, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, clearProps: "transform" }, "-=0.6");
+    if (trades.length) {
+      tl.fromTo(trades, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, clearProps: "transform" }, "-=0.6");
+      tl.fromTo(".trade-item", { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.035, clearProps: "transform" }, "-=0.6");
+    }
+  };
+
+  // On attend la police : les étincelles se placent sur la largeur réelle de la 1re ligne.
+  if (heroTitle && animate && document.fonts && document.fonts.ready) {
+    let started = false;
+    const start = () => { if (!started) { started = true; runHero(); } };
+    document.fonts.ready.then(start);
+    setTimeout(start, 1200);
+  } else {
+    runHero();
+  }
+
+  /* ---------- Titres de section : les mots montent un par un ---------- */
+  if (animate) {
+    document.querySelectorAll(".section-title").forEach((title) => {
+      if (title.closest(".hero")) return;
+      const words = splitWords(title, "sw");
+      const inners = words.map((w) => {
+        const inner = document.createElement("span");
+        inner.className = "sw-i";
+        inner.textContent = w.textContent;
+        w.textContent = "";
+        w.appendChild(inner);
+        return inner;
+      });
+      gsap.fromTo(inners, { yPercent: 115 }, {
+        yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.05,
+        scrollTrigger: { trigger: title, start: "top 88%", once: true },
+      });
     });
   }
 
-  /* ---------- Scroll reveal (GSAP if available, IO fallback) ---------- */
-  // Une seule animation, sobre : chaque bloc .reveal monte légèrement en fondu à l'entrée dans
-  // l'écran ; les cartes d'une même grille arrivent en léger décalage.
+  /* ---------- Apparition des blocs .reveal ---------- */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  if (!prefersReducedMotion && hasGSAP && window.ScrollTrigger) {
+  if (animate) {
+    gsap.set(revealEls, { opacity: 0, y: 28 });
     ScrollTrigger.batch(revealEls, {
       start: "top 90%",
       once: true,
-      onEnter: (batch) =>
-        gsap.fromTo(
-          batch,
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out", overwrite: true }
-        ),
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", overwrite: true }),
     });
-  } else if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealEls.forEach((el) => revealObserver.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Animated stat counters ---------- */
-  const counters = document.querySelectorAll(".stat-num");
+  /* ---------- Services : panneaux qui s'empilent ---------- */
+  const panels = animate ? gsap.utils.toArray(".panel") : [];
+  if (panels.length) {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 901px) and (min-height: 641px)", () => {
+      panels.forEach((panel, i) => {
+        const next = panels[i + 1];
+        if (!next) return;
+        gsap.fromTo(panel, { scale: 1, "--shade": 0 }, {
+          scale: 0.92, "--shade": 0.35, ease: "none",
+          scrollTrigger: { trigger: next, start: "top bottom", end: "top 30%", scrub: true },
+        });
+      });
+    });
+    panels.forEach((panel) => {
+      const items = panel.querySelectorAll(".panel-text > .tile, .panel-title, .panel-desc, .panel-list li, .panel-link");
+      gsap.fromTo(items, { y: 30, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: "power3.out",
+        scrollTrigger: { trigger: panel, start: "top 75%", once: true },
+      });
+      const img = panel.querySelector(".panel-visual img");
+      if (img) {
+        gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "top 20%", scrub: true } });
+      }
+      const bars = panel.querySelectorAll(".illu-bar, .illu-block");
+      if (bars.length) {
+        gsap.fromTo(bars, { scaleX: 0, transformOrigin: "0% 50%" }, {
+          scaleX: 1, duration: 0.9, stagger: 0.08, ease: "expo.out",
+          scrollTrigger: { trigger: panel, start: "top 65%", once: true },
+        });
+      }
+      const cells = panel.querySelectorAll(".scope-cell");
+      if (cells.length) {
+        gsap.fromTo(cells, { y: 24, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.7, stagger: 0.07, ease: "power3.out",
+          scrollTrigger: { trigger: panel, start: "top 65%", once: true },
+        });
+      }
+    });
+  }
+
+  /* ---------- CyberBrain : le rapport d'exemple se remplit comme une analyse ---------- */
+  const report = document.querySelector(".report");
+  if (report && animate) {
+    const rows = report.querySelectorAll(".checks li");
+    const chips = report.querySelectorAll(".chip");
+    const arc = report.querySelector(".score-arc");
+    const tl = gsap.timeline({ scrollTrigger: { trigger: report, start: "top 75%", once: true } });
+    tl.fromTo(rows, { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: "power3.out" })
+      .fromTo(chips, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.12, ease: "back.out(2.5)" }, 0.25);
+    if (arc) {
+      const full = parseFloat(arc.getAttribute("stroke-dasharray")) || 213.6;
+      const target = parseFloat(arc.getAttribute("stroke-dashoffset")) || 0;
+      tl.fromTo(arc, { attr: { "stroke-dashoffset": full } }, { attr: { "stroke-dashoffset": target }, duration: 1.2, ease: "power2.out" }, 0.6);
+    }
+    tl.fromTo(report.querySelectorAll(".report-score-row, .report-incident"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: "power3.out" }, 0.9);
+  }
+
+  /* ---------- Pages légales : sommaire construit à partir des titres ---------- */
+  const toc = document.querySelector(".legal-toc");
+  const doc = document.querySelector(".legal-doc");
+  if (toc && doc) {
+    const list = toc.querySelector("ol");
+    const heads = Array.from(doc.querySelectorAll("h3"));
+    heads.forEach((h, i) => {
+      if (!h.id) h.id = `section-${i + 1}`;
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent.replace(/^\d+\.\s*/, "");
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    toc.classList.add("is-ready");
+    if ("IntersectionObserver" in window) {
+      const links = Array.from(list.querySelectorAll("a"));
+      const tocSpy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === `#${entry.target.id}`));
+        });
+      }, { rootMargin: "-20% 0px -70% 0px" });
+      heads.forEach((h) => tocSpy.observe(h));
+    }
+  }
+
+  /* ---------- Solutions : cartes en cascade, images en parallaxe ---------- */
+  if (animate) {
+    const solutions = gsap.utils.toArray(".solution");
+    if (solutions.length) {
+      gsap.set(solutions, { opacity: 0, y: 48 });
+      ScrollTrigger.batch(solutions, {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "expo.out", overwrite: true }),
+      });
+    }
+    gsap.utils.toArray(".solution .demo-poster").forEach((img) => {
+      gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+  }
+
+  /* ---------- Compteurs ---------- */
+  const counters = document.querySelectorAll(".stat-num[data-count]");
   const animateCounter = (el) => {
     const target = parseInt(el.dataset.count, 10) || 0;
-    const suffix = el.dataset.suffix || "";
-    const duration = 1200;
+    const duration = 1400;
     const start = performance.now();
     const step = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(eased * target) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * target));
+      if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
-  if ("IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    counters.forEach((el) => counterObserver.observe(el));
-  } else {
-    counters.forEach(animateCounter);
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => { el.textContent = "0"; counterObserver.observe(el); });
   }
 
-  /* ---------- Demo videos: hover preview + click for full playback ---------- */
-  const isFinePointerForDemos = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  /* ---------- Vidéos de démonstration : aperçu au survol, lecture au clic ---------- */
   document.querySelectorAll(".demo-media").forEach((media) => {
     const playBtn = media.querySelector(".play-btn");
     const videoSrc = media.dataset.videoSrc;
@@ -115,15 +316,13 @@
     if (!videoSrc) {
       playBtn.addEventListener("click", () => {
         playBtn.disabled = true;
-        playBtn.style.opacity = "0.4";
         playBtn.setAttribute("aria-label", t("demos.soonAria", "Vidéo bientôt disponible"));
       });
       return;
     }
 
     let previewVideo = null;
-
-    if (isFinePointerForDemos && !prefersReducedMotion) {
+    if (isFinePointer && !prefersReducedMotion) {
       media.addEventListener("mouseenter", () => {
         if (!previewVideo) {
           previewVideo = document.createElement("video");
@@ -153,13 +352,15 @@
       video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
-      media.querySelector(".demo-poster").remove();
+      const poster = media.querySelector(".demo-poster");
+      if (poster) poster.remove();
       playBtn.remove();
       media.appendChild(video);
+      video.focus();
     });
   });
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Formulaire de contact ---------- */
   // Envoyé via l'API CyberBrain (Render), qui relaie vers enquiries@ par Resend. Si l'API ne
   // répond pas, on bascule sur un mailto pré-rempli pour ne jamais perdre une demande.
   const CONTACT_API_URL = "https://cyberbrain-api.onrender.com/public/contact";
@@ -168,9 +369,8 @@
   const CONTACT_TIMEOUT_MS = 70000;
   const contactForm = document.getElementById("contactForm");
   const formNote = document.getElementById("formNote");
-  if (contactForm) {
+  if (contactForm && formNote) {
     const submitBtn = contactForm.querySelector('button[type="submit"]');
-
     const field = (id) => contactForm.elements.namedItem(id);
 
     const openMailto = (data) => {
@@ -183,6 +383,8 @@
       e.preventDefault();
       if (!contactForm.checkValidity()) {
         formNote.textContent = t("contact.form.errorRequired", "Merci de remplir tous les champs requis.");
+        const firstInvalid = contactForm.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
       const serviceSelect = field("service");
@@ -221,13 +423,11 @@
     });
   }
 
-  /* ---------- Footer year ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  /* ---------- Année du pied de page ---------- */
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  // Curseur personnalisé retiré à la refonte : le curseur du système reste plus lisible.
-  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  /* ---------- Magnetic buttons ---------- */
+  /* ---------- Boutons magnétiques ---------- */
   if (isFinePointer && !prefersReducedMotion) {
     document.querySelectorAll(".magnetic").forEach((btn) => {
       const inner = btn.querySelector("span");
@@ -235,8 +435,8 @@
         const rect = btn.getBoundingClientRect();
         const relX = e.clientX - rect.left - rect.width / 2;
         const relY = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${relX * 0.18}px, ${relY * 0.35}px)`;
-        if (inner) inner.style.transform = `translate(${relX * 0.12}px, ${relY * 0.2}px)`;
+        btn.style.transform = `translate(${relX * 0.16}px, ${relY * 0.3}px)`;
+        if (inner) inner.style.transform = `translate(${relX * 0.08}px, ${relY * 0.14}px)`;
       });
       btn.addEventListener("mouseleave", () => {
         btn.style.transform = "";
@@ -245,132 +445,6 @@
     });
   }
 
-  /* ---------- Spotlight card hover tracking ---------- */
-  document.querySelectorAll(".spotlight").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
-  });
-
-  /* ---------- Rotating wireframe globe (hero background) ---------- */
-  const globeCanvas = document.getElementById("heroGlobe");
-  if (globeCanvas && globeCanvas.getContext) {
-    const ctx = globeCanvas.getContext("2d");
-    const DOT_COUNT = 220;
-    const TILT = -0.35;
-    const LINK_DIST_SQ = 0.28 * 0.28;
-    const ACCENT = "232, 197, 114";
-    const ACCENT_2 = "201, 158, 72";
-
-    const points = [];
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < DOT_COUNT; i++) {
-      const y0 = 1 - (i / (DOT_COUNT - 1)) * 2;
-      const r0 = Math.sqrt(Math.max(0, 1 - y0 * y0));
-      const theta = golden * i;
-      const x0 = Math.cos(theta) * r0;
-      const z0 = Math.sin(theta) * r0;
-      points.push({
-        x: x0,
-        y: y0 * Math.cos(TILT) - z0 * Math.sin(TILT),
-        z: y0 * Math.sin(TILT) + z0 * Math.cos(TILT),
-      });
-    }
-
-    const links = [];
-    for (let i = 0; i < points.length; i++) {
-      let bestJ = -1;
-      let bestD = Infinity;
-      for (let j = 0; j < points.length; j++) {
-        if (i === j) continue;
-        const dx = points[i].x - points[j].x;
-        const dy = points[i].y - points[j].y;
-        const dz = points[i].z - points[j].z;
-        const d = dx * dx + dy * dy + dz * dz;
-        if (d < bestD) { bestD = d; bestJ = j; }
-      }
-      if (bestJ !== -1 && bestD < LINK_DIST_SQ) links.push([i, bestJ]);
-    }
-
-    let angle = 0;
-    let running = false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let cssSize = 0;
-
-    const resizeGlobe = () => {
-      cssSize = globeCanvas.clientWidth || 400;
-      globeCanvas.width = cssSize * dpr;
-      globeCanvas.height = cssSize * dpr;
-    };
-    resizeGlobe();
-    window.addEventListener("resize", resizeGlobe);
-
-    const drawGlobe = () => {
-      const size = cssSize * dpr;
-      const cx = size / 2;
-      const cy = size / 2;
-      const R = size * 0.42;
-      const camDist = 2.6;
-      ctx.clearRect(0, 0, size, size);
-
-      const projected = points.map((p) => {
-        const x = p.x * Math.cos(angle) + p.z * Math.sin(angle);
-        const z = -p.x * Math.sin(angle) + p.z * Math.cos(angle);
-        const scale = camDist / (camDist - z);
-        return { sx: cx + x * R * scale, sy: cy + p.y * R * scale, z, scale };
-      });
-
-      links.forEach(([i, j]) => {
-        const a = projected[i];
-        const b = projected[j];
-        const avgZ = (a.z + b.z) / 2;
-        if (avgZ < -0.15) return;
-        ctx.strokeStyle = `rgba(${ACCENT_2}, ${Math.max(0, (avgZ + 1) / 2) * 0.35})`;
-        ctx.lineWidth = Math.max(1, dpr * 0.6);
-        ctx.beginPath();
-        ctx.moveTo(a.sx, a.sy);
-        ctx.lineTo(b.sx, b.sy);
-        ctx.stroke();
-      });
-
-      projected.forEach((p) => {
-        const alpha = Math.max(0.12, Math.min(1, (p.z + 1) / 2));
-        const dotR = Math.max(0.8, dpr * 1.4 * p.scale);
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${p.z > 0.4 ? ACCENT : ACCENT_2}, ${alpha})`;
-        ctx.arc(p.sx, p.sy, dotR, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    const loopGlobe = () => {
-      if (!running) return;
-      angle += 0.0022;
-      drawGlobe();
-      requestAnimationFrame(loopGlobe);
-    };
-
-    if (prefersReducedMotion) {
-      drawGlobe();
-    } else {
-      running = true;
-      requestAnimationFrame(loopGlobe);
-      document.addEventListener("visibilitychange", () => {
-        running = document.visibilityState === "visible";
-        if (running) requestAnimationFrame(loopGlobe);
-      });
-    }
-  }
-
-  /* ---------- Hero grid parallax ---------- */
-  const gridLines = document.getElementById("gridLines");
-  if (isFinePointer && gridLines && !prefersReducedMotion) {
-    document.querySelector(".hero").addEventListener("mousemove", (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      gridLines.style.transform = `translate(${x}px, ${y}px)`;
-    });
-  }
+  // Les polices et images changent les hauteurs : on recalcule les déclencheurs une fois tout chargé.
+  if (hasGSAP) window.addEventListener("load", () => ScrollTrigger.refresh());
 })();

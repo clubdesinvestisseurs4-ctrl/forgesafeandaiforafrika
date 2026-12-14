@@ -6,11 +6,11 @@
 
   const dict = {
     fr: {
-      "meta.title": "ForgeSafe | Systèmes de gestion, Cybersécurité, Consultance digitale",
-      "meta.description": "ForgeSafe conçoit des logiciels de gestion qui tournent sur le terrain et audite leur sécurité avec CyberBrain, son propre moteur. Pointage, restauration, comptabilité : déjà en production chez nos clients.",
+      "meta.title": "ForgeSafe | Logiciels de gestion, cybersécurité, conseil digital",
+      "meta.description": "ForgeSafe construit vos logiciels de gestion et les sécurise. Pointage, restauration, comptabilité SYSCOHADA, cyberdéfense avec CyberBrain : déjà en production chez nos clients.",
 
       "nav.services": "Services",
-      "nav.demos": "Réalisations",
+      "nav.demos": "Solutions",
       "nav.about": "À propos",
       "nav.contact": "Contact",
       "nav.careers": "Carrières",
@@ -18,67 +18,107 @@
       "nav.toggle.open": "Ouvrir le menu",
       "nav.toggle.close": "Fermer le menu",
 
-      "hero.eyebrow": "Logiciels de gestion · Cybersécurité · Conseil digital",
-      "hero.title.l1": "Des outils de gestion",
-      "hero.title.l2": "qui tournent vraiment,",
-      "hero.title.l3": "et qui restent sûrs.",
-      "hero.lead": "Nous concevons vos applications métiers (pointage, restauration, comptabilité) et nous auditons leur sécurité avec CyberBrain, notre propre moteur. Déjà en production chez nos clients.",
-      "hero.cta.primary": "Voir nos réalisations",
-      "hero.cta.secondary": "Parler de votre projet",
-      "hero.stat1": "pôles d'expertise",
-      "hero.stat2": "solutions sur mesure",
-      "hero.stat3": "support & suivi",
-      "hero.scroll": "Défiler",
+      "hero.title.l1": "On construit vos logiciels.",
+      "hero.title.l2": "Et on les sécurise.",
+      "hero.lead": "ForgeSafe réunit trois métiers : des logiciels de gestion sur mesure, la cybersécurité avec CyberBrain, notre centre de cyberdéfense, et le conseil digital. Nos outils tournent déjà chez nos clients, tous les jours.",
+      "hero.cta.primary": "Voir nos solutions",
       "cta.book": "Réserver 15 minutes",
+
+      "trades.aria": "Nos métiers et nos solutions",
+      "trades.gestion.title": "Logiciels de gestion",
+      "trades.gestion.desc": "Des applications métiers et ERP construits autour de votre activité.",
+      "trades.gestion.i1": "Pointage et paie",
+      "trades.gestion.i2": "Gestion de restaurant",
+      "trades.gestion.i3": "Comptabilité multi-société",
+      "trades.cyber.title": "Cybersécurité",
+      "trades.cyber.desc": "On surveille vos systèmes, on corrige les failles et on riposte aux attaques.",
+      "trades.cyber.i1": "Centre de cyberdéfense (SOC)",
+      "trades.cyber.i2n": "Audit de sécurité",
+      "trades.cyber.i2": "Postes, réseau et site web",
+      "trades.cyber.i3n": "Scan gratuit",
+      "trades.cyber.i3": "Diagnostic de votre site web",
+      "trades.conseil.title": "Conseil digital",
+      "trades.conseil.desc": "Une présence en ligne et des outils internes qui tiennent la route.",
+      "trades.conseil.i1n": "Sites web",
+      "trades.conseil.i1": "Création et refonte",
+      "trades.conseil.i2n": "Contenu",
+      "trades.conseil.i2": "Aide à la création",
+      "trades.conseil.i3n": "Outils internes",
+      "trades.conseil.i3": "Organisation et processus",
+
       "contact.or": "Ou écrivez-nous directement",
       "contact.book": "Réserver un appel de 15 minutes",
-      "demos.card4.cta": "Essayer le scan gratuit",
-      "demos.tag4": "Scan gratuit",
+      "demos.card4.cta": "Découvrir CyberBrain",
       "demos.tag3": "En production",
       "demos.tag1": "Notre produit",
       "services.card3.link": "Parler de votre présence digitale",
-      "services.card2.link": "Scanner votre site gratuitement",
-      "services.card1.link": "Voir Kuwepo et CookAfrica",
+      "services.card2.link": "Découvrir CyberBrain",
+      "services.card1.link": "Voir Kuwepo, CookAfrica et l'ERP",
       "services.lead": "Nous construisons, nous sécurisons, nous accompagnons : un seul interlocuteur, du premier échange au suivi après le déploiement.",
-      "proof.4": "29 règles de détection, 13 chaînes d'attaque reconnues",
+      "proof.4": "Surveillance, détection et riposte en temps réel",
       "proof.3": "Comptabilité multi-société, consolidée automatiquement",
       "proof.2": "Salle, cuisine, bar et caisse reliés, en production chaque jour",
       "proof.1": "Pointage anti-fraude, déployé sur plusieurs sites",
       "proof.title": "Déjà livré, déjà utilisé",
       "links.cyberbrain": "https://cyberbrain.forgesafeds.org/fr",
-      "hero.tag3": "CyberBrain · audit en clair",
-      "hero.tag2": "Kuwepo · pointage anti-fraude",
-      "hero.tag1": "CookAfrica · en production",
-      "hero.cyber": "Tester la sécurité de votre site gratuitement",
+      "demos.card4.cta2": "Scanner mon site gratuitement",
+      "links.cyberbrain.scan": "https://cyberbrain.forgesafeds.org/fr#scan-gratuit",
+      "scope.title": "Ce que CyberBrain surveille",
+      "scope.1": "Antivirus",
+      "scope.2": "Pare-feu et réglages",
+      "scope.3": "Mises à jour et logiciels",
+      "scope.4": "Connexions et comptes",
+      "scope.5": "Trafic réseau",
+      "scope.6": "Votre site exposé sur Internet",
+      "report.aria": "Exemple de rapport CyberBrain : antivirus actif, pare-feu à corriger, mises à jour à planifier, un incident confirmé par un expert.",
+      "report.org": "Votre entreprise",
+      "report.example": "Exemple de rapport",
+      "report.c1": "Antivirus en temps réel",
+      "report.c2": "Pare-feu désactivé sur 2 postes",
+      "report.c3": "Mises à jour Windows en retard",
+      "report.c4": "Essais de mots de passe sur un serveur",
+      "report.c5": "Clé USB inconnue",
+      "report.ok": "Actif",
+      "report.fix": "À corriger",
+      "report.plan": "À planifier",
+      "report.incident": "Incident",
+      "report.blocked": "Bloquée",
+      "report.score": "Score de sécurité",
+      "report.hint": "100 = rien à corriger",
+      "report.kicker": "Incident confirmé par votre expert",
+      "report.story": "Essais de mots de passe répétés sur le serveur de fichiers : adresse source bloquée, gravité élevée.",
+      "cb.o1": "Scan gratuit",
+      "cb.o1d": "Le diagnostic de sécurité de votre site web",
+      "cb.o1p": "Offert",
+      "cb.o2": "Poste",
+      "cb.o2d": "L'application CyberBrain sur vos ordinateurs",
+      "cb.o2p": "Abonnement",
+      "cb.o3": "Entreprise",
+      "cb.o3d": "Le boîtier CyberBrain installé chez vous",
+      "cb.o3p": "Sur devis",
+      "cb.f1": "actions de correction et de riposte",
+      "cb.f2": "entre deux analyses de chaque ordinateur",
+      "cb.f3": "des incidents confirmés par un expert",
       "a11y.skip": "Aller au contenu",
 
-      "marquee.1": "Gestion d'activités",
-      "marquee.2": "Cybersécurité",
-      "marquee.3": "Intelligence artificielle",
-      "marquee.4": "Consultance digitale",
-      "marquee.5": "Audit & conformité",
-      "marquee.6": "Cloud & automatisation",
-
-      "services.eyebrow": "Nos expertises",
-      "services.title": "Trois métiers, une même exigence : que ça marche, et que ça tienne.",
-      "services.card1.title": "Systèmes de gestion d'activités",
+      "services.title": "Trois métiers, une seule équipe.",
+      "services.card1.title": "Logiciels de gestion",
       "services.card1.desc": "Des applications métiers et ERP pensés pour votre réalité : gestion sur place ou à distance, plusieurs sites, plusieurs utilisateurs. De la prise de commande à la compta, en passant par les stocks et les RH.",
       "services.card1.li1": "Applications métiers & ERP sur mesure",
       "services.card1.li2": "Gestion multi-sites, en ligne ou hors-ligne",
       "services.card1.li3": "Tableaux de bord & reporting en temps réel",
-      "services.card2.title": "Audit de cybersécurité",
-      "services.card2.desc": "Identifiez vos vulnérabilités avant qu'elles ne soient exploitées. On s'appuie sur CyberBrain, notre propre moteur d'audit : détection par règles, score expliqué en langage clair, jusqu'à la lecture de votre code source.",
-      "services.card2.li1": "Audit & cartographie des risques",
-      "services.card2.li2": "Mise en place de systèmes de sécurité adaptés",
-      "services.card2.li3": "Recommandations priorisées & accompagnement",
-      "services.card3.title": "Consultance digitale",
+      "services.card2.title": "Cybersécurité et cyberdéfense",
+      "services.card2.desc": "Nous protégeons vos ordinateurs, vos serveurs et votre réseau avec CyberBrain, notre centre de cyberdéfense (SOC) clé en main. Il repère les failles, les corrige et riposte aux attaques ; nos experts confirment chaque incident et vous l'expliquent en langage clair.",
+      "services.card2.li1": "Surveillance en temps réel de vos postes, serveurs et réseau",
+      "services.card2.li2": "Audit de sécurité et scan gratuit de votre site web",
+      "services.card2.li3": "Riposte aux attaques, validée par un expert",
+      "services.card3.title": "Conseil digital",
       "services.card3.desc": "Une présence digitale complète et cohérente : site web, contenu, outils internes. Nous vous aidons à structurer votre communication et vos processus pour gagner en efficacité et en crédibilité.",
       "services.card3.li1": "Création de sites web & présence digitale",
       "services.card3.li2": "Aide à la création de contenu",
       "services.card3.li3": "Mise en place de systèmes de gestion interne",
 
-      "demos.eyebrow": "En action",
-      "demos.title": "Nos réalisations, filmées en conditions réelles",
+      "demos.title": "Nos solutions, en production.",
       "demos.lead": "Un aperçu concret de ce qu'on construit : nos propres produits, et les systèmes livrés à nos clients.",
       "demos.card1.title": "Kuwepo : pointage & RH anti-fraude",
       "demos.card1.desc": "Fini les feuilles de présence papier : chaque employé pointe avec son téléphone, en croisant QR du site, Wi-Fi de l'entreprise et reconnaissance faciale, impossible de pointer pour un collègue absent. La paie se calcule automatiquement en fin de mois. C'est Kuwepo, notre propre produit, déjà déployé sur plusieurs sites, pour plusieurs entreprises.",
@@ -89,10 +129,10 @@
       "demos.card3.title": "Gestion de restaurant pour CookAfrica",
       "demos.card3.desc": "Une commande prise en salle arrive instantanément en cuisine et au bar, chaque poste facture sa part, et tout se recoupe à la caisse sans ressaisie. C'est l'outil que CookAfrica utilise chaque jour en production.",
       "demos.card3.alt": "Aperçu de la démonstration : gestion de restaurant CookAfrica",
-      "demos.card4.title": "CyberBrain : l'audit qui explique le risque",
-      "demos.card4.desc": "CyberBrain scanne un site ou lit un dépôt de code, repère les failles techniques (en-têtes manquants, secrets committés, dépendances vulnérables) et les relie en scénarios de risque réels. Un score sur 100, calculé par des règles, jamais par l'IA : l'IA se charge seulement de rédiger le résumé, en langage clair, pour un client non technique.",
+      "demos.card4.title": "CyberBrain : votre centre de cyberdéfense, clé en main",
+      "demos.card4.desc": "CyberBrain surveille vos ordinateurs, serveurs et réseau en temps réel, vérifie l'antivirus et les mises à jour, applique votre politique de sécurité et riposte aux attaques. Nos experts confirment chaque incident avant de vous le présenter.",
       "demos.card4.alt": "Aperçu de la démonstration : CyberBrain, moteur d'audit de cybersécurité",
-      "demos.note": "Ce sont de vrais extraits, filmés chez nos clients pendant qu'ils utilisent l'appli au quotidien. Survolez une carte pour un aperçu, cliquez pour la voir en entier.",
+      "demos.note": "Les vidéos sont de vrais extraits, filmés chez nos clients pendant qu'ils utilisent l'appli au quotidien. Survolez une carte pour un aperçu, cliquez pour la voir en entier.",
       "demos.playAria": "Lire la démonstration vidéo",
       "demos.soonAria": "Vidéo bientôt disponible",
 
@@ -116,9 +156,9 @@
       "contact.form.name": "Nom complet",
       "contact.form.email": "Email",
       "contact.form.service": "Service souhaité",
-      "contact.form.opt1": "Système de gestion d'activités",
-      "contact.form.opt2": "Audit de cybersécurité",
-      "contact.form.opt3": "Consultance digitale",
+      "contact.form.opt1": "Logiciel de gestion",
+      "contact.form.opt2": "Cybersécurité (CyberBrain, audit)",
+      "contact.form.opt3": "Conseil digital",
       "contact.form.opt4": "Autre / je ne sais pas encore",
       "contact.form.message": "Votre message",
       "contact.form.submit": "Envoyer la demande",
@@ -131,8 +171,27 @@
       "footer.registered": "Immatriculée en Angleterre et au pays de Galles, n°",
       "footer.privacy": "Politique de confidentialité",
       "footer.privacy.href": "/confidentialite",
+      "footer.cookies": "Gérer les cookies",
 
-      "careers.meta.title": "Carrières — ForgeSafe Security & Digital Solutions",
+      "cookies.dialog": "Vos choix de cookies",
+      "cookies.title": "Vos choix de cookies",
+      "cookies.text": "On utilise le stockage de votre navigateur pour faire fonctionner le site et retenir vos préférences. Avec votre accord, on s'en sert aussi pour choisir la langue selon votre pays. Rien de publicitaire.",
+      "cookies.policy": "En savoir plus",
+      "cookies.policy.href": "/confidentialite#cookies",
+      "cookies.reject": "Tout refuser",
+      "cookies.accept": "Tout accepter",
+      "cookies.customize": "Choisir catégorie par catégorie",
+      "cookies.save": "Enregistrer mes choix",
+      "cookies.saved": "Vos choix sont enregistrés.",
+      "cookies.necessary.title": "Nécessaires",
+      "cookies.necessary.desc": "Retiennent votre langue et vos choix de cookies. Le site ne fonctionne pas correctement sans eux.",
+      "cookies.always": "Toujours actifs",
+      "cookies.preferences.title": "Langue automatique",
+      "cookies.preferences.desc": "À votre première visite, on demande votre pays au service ipapi.co, à partir de votre adresse IP, pour afficher le site dans la bonne langue. Rien n'est conservé.",
+      "cookies.analytics.title": "Mesure d'audience",
+      "cookies.analytics.desc": "Nous aide à savoir quelles pages sont consultées, de façon agrégée, pour améliorer le site.",
+
+      "careers.meta.title": "Carrières | ForgeSafe Security & Digital Solutions",
       "careers.meta.description": "Rejoignez ForgeSafe Security & Digital Solutions. Découvrez notre culture, notre façon de recruter, et envoyez-nous une candidature spontanée.",
 
       "careers.hero.eyebrow": "Carrières",
@@ -159,22 +218,22 @@
 
       "careers.process.eyebrow": "À quoi s'attendre",
       "careers.process.title": "Comment se déroule un recrutement",
-      "careers.process.step1.title": "1. Candidature spontanée",
+      "careers.process.step1.title": "Candidature spontanée",
       "careers.process.step1.desc": "Vous nous écrivez directement : qui vous êtes, ce que vous avez construit, ce qui vous intéresse chez nous.",
-      "careers.process.step2.title": "2. Échange découverte",
+      "careers.process.step2.title": "Échange découverte",
       "careers.process.step2.desc": "Un appel ou une rencontre informelle pour comprendre vos attentes et vous présenter nos projets en cours.",
-      "careers.process.step3.title": "3. Mise en situation",
+      "careers.process.step3.title": "Mise en situation",
       "careers.process.step3.desc": "Un cas concret, proche de nos projets réels, pas un test théorique déconnecté du terrain.",
-      "careers.process.step4.title": "4. Décision rapide",
+      "careers.process.step4.title": "Décision rapide",
       "careers.process.step4.desc": "Nous revenons vers vous avec une réponse claire, dans un délai raisonnable, qu'il y ait un poste ouvert ou non."
     },
 
     en: {
-      "meta.title": "ForgeSafe | Management Systems, Cybersecurity, Digital Consulting",
-      "meta.description": "ForgeSafe builds management software that holds up in the field, and audits its security with CyberBrain, its own engine. Time tracking, restaurants, accounting: already in production at our clients.",
+      "meta.title": "ForgeSafe | Business software, cybersecurity, digital consulting",
+      "meta.description": "ForgeSafe builds your business software and keeps it secure. Time tracking, restaurants, SYSCOHADA accounting, cyber defence with CyberBrain: already in production at our clients.",
 
       "nav.services": "Services",
-      "nav.demos": "Our work",
+      "nav.demos": "Solutions",
       "nav.about": "About",
       "nav.contact": "Contact",
       "nav.careers": "Careers",
@@ -182,67 +241,107 @@
       "nav.toggle.open": "Open menu",
       "nav.toggle.close": "Close menu",
 
-      "hero.eyebrow": "Management software · Cybersecurity · Digital consulting",
-      "hero.title.l1": "Management software",
-      "hero.title.l2": "that actually runs,",
-      "hero.title.l3": "and stays secure.",
-      "hero.lead": "We build your business applications (time tracking, restaurants, accounting) and audit their security with CyberBrain, our own engine. Already in production at our clients.",
-      "hero.cta.primary": "See our work",
-      "hero.cta.secondary": "Talk about your project",
-      "hero.stat1": "areas of expertise",
-      "hero.stat2": "custom-built solutions",
-      "hero.stat3": "support & follow-up",
-      "hero.scroll": "Scroll",
+      "hero.title.l1": "We build your software.",
+      "hero.title.l2": "And we keep it safe.",
+      "hero.lead": "ForgeSafe brings three trades together: custom business software, cybersecurity with CyberBrain, our security operations centre, and digital consulting. Our tools already run at our clients' businesses, every day.",
+      "hero.cta.primary": "See our solutions",
       "cta.book": "Book a 15-minute call",
+
+      "trades.aria": "What we do and what we've built",
+      "trades.gestion.title": "Business software",
+      "trades.gestion.desc": "Business apps and ERPs built around how your company actually works.",
+      "trades.gestion.i1": "Time tracking and payroll",
+      "trades.gestion.i2": "Restaurant management",
+      "trades.gestion.i3": "Multi-company accounting",
+      "trades.cyber.title": "Cybersecurity",
+      "trades.cyber.desc": "We monitor your systems, fix the weak spots and respond to attacks.",
+      "trades.cyber.i1": "Security operations centre (SOC)",
+      "trades.cyber.i2n": "Security audit",
+      "trades.cyber.i2": "Computers, network and website",
+      "trades.cyber.i3n": "Free scan",
+      "trades.cyber.i3": "A check of your website",
+      "trades.conseil.title": "Digital consulting",
+      "trades.conseil.desc": "An online presence and internal tools that hold up.",
+      "trades.conseil.i1n": "Websites",
+      "trades.conseil.i1": "New builds and redesigns",
+      "trades.conseil.i2n": "Content",
+      "trades.conseil.i2": "Creation support",
+      "trades.conseil.i3n": "Internal tools",
+      "trades.conseil.i3": "Organisation and processes",
+
       "contact.or": "Or write to us directly",
       "contact.book": "Book a 15-minute call",
-      "demos.card4.cta": "Try the free scan",
-      "demos.tag4": "Free scan",
+      "demos.card4.cta": "Discover CyberBrain",
       "demos.tag3": "In production",
       "demos.tag1": "Our product",
       "services.card3.link": "Talk about your online presence",
-      "services.card2.link": "Scan your website for free",
-      "services.card1.link": "See Kuwepo and CookAfrica",
+      "services.card2.link": "Discover CyberBrain",
+      "services.card1.link": "See Kuwepo, CookAfrica and the ERP",
       "services.lead": "We build, we secure, we support: one point of contact, from the first conversation to follow-up after go-live.",
-      "proof.4": "29 detection rules, 13 known attack chains",
+      "proof.4": "Real-time monitoring, detection and response",
       "proof.3": "Multi-company accounting, consolidated automatically",
       "proof.2": "Floor, kitchen, bar and till connected, in production every day",
       "proof.1": "Fraud-proof time tracking, deployed across several sites",
       "proof.title": "Already delivered, already in use",
       "links.cyberbrain": "https://cyberbrain.forgesafeds.org/en",
-      "hero.tag3": "CyberBrain · plain-language audit",
-      "hero.tag2": "Kuwepo · fraud-proof time tracking",
-      "hero.tag1": "CookAfrica · in production",
-      "hero.cyber": "Test your website's security for free",
+      "demos.card4.cta2": "Scan my website for free",
+      "links.cyberbrain.scan": "https://cyberbrain.forgesafeds.org/en#scan-gratuit",
+      "scope.title": "What CyberBrain watches",
+      "scope.1": "Antivirus",
+      "scope.2": "Firewall and settings",
+      "scope.3": "Updates and software",
+      "scope.4": "Sign-ins and accounts",
+      "scope.5": "Network traffic",
+      "scope.6": "What you expose online",
+      "report.aria": "Example CyberBrain report: antivirus on, firewall to fix, updates to schedule, one incident confirmed by an expert.",
+      "report.org": "Your company",
+      "report.example": "Example report",
+      "report.c1": "Real-time antivirus",
+      "report.c2": "Firewall off on 2 computers",
+      "report.c3": "Windows updates overdue",
+      "report.c4": "Password attempts on a server",
+      "report.c5": "Unknown USB drive",
+      "report.ok": "On",
+      "report.fix": "To fix",
+      "report.plan": "To schedule",
+      "report.incident": "Incident",
+      "report.blocked": "Blocked",
+      "report.score": "Security score",
+      "report.hint": "100 = nothing to fix",
+      "report.kicker": "Incident confirmed by your expert",
+      "report.story": "Repeated password attempts on the file server: source address blocked, high severity.",
+      "cb.o1": "Free scan",
+      "cb.o1d": "A security check of your website",
+      "cb.o1p": "Free",
+      "cb.o2": "Workstation",
+      "cb.o2d": "The CyberBrain app on your computers",
+      "cb.o2p": "Subscription",
+      "cb.o3": "Enterprise",
+      "cb.o3d": "The CyberBrain box on your premises",
+      "cb.o3p": "On quote",
+      "cb.f1": "fix and response actions",
+      "cb.f2": "between two analyses of each computer",
+      "cb.f3": "of incidents confirmed by an expert",
       "a11y.skip": "Skip to content",
 
-      "marquee.1": "Business management",
-      "marquee.2": "Cybersecurity",
-      "marquee.3": "Artificial intelligence",
-      "marquee.4": "Digital consulting",
-      "marquee.5": "Audit & compliance",
-      "marquee.6": "Cloud & automation",
-
-      "services.eyebrow": "What we do",
-      "services.title": "Three disciplines, one standard: it works, and it holds up.",
-      "services.card1.title": "Business management systems",
+      "services.title": "Three trades, one team.",
+      "services.card1.title": "Business software",
       "services.card1.desc": "Business apps and ERPs built around how you actually work: on-site or remote management, multiple sites, multiple users. From order-taking to accounting, through stock and HR.",
       "services.card1.li1": "Custom business apps & ERPs",
       "services.card1.li2": "Multi-site management, online or offline",
       "services.card1.li3": "Real-time dashboards & reporting",
-      "services.card2.title": "Cybersecurity audit",
-      "services.card2.desc": "Find your vulnerabilities before someone else does. We run on CyberBrain, our own audit engine: rule-based detection, a score explained in plain language, down to reading your source code.",
-      "services.card2.li1": "Risk audit & mapping",
-      "services.card2.li2": "Tailored security systems",
-      "services.card2.li3": "Prioritised recommendations & support",
+      "services.card2.title": "Cybersecurity and cyber defence",
+      "services.card2.desc": "We protect your computers, servers and network with CyberBrain, our turnkey security operations centre (SOC). It finds the weak spots, fixes them and responds to attacks; our experts confirm every incident and explain it to you in plain language.",
+      "services.card2.li1": "Real-time monitoring of your computers, servers and network",
+      "services.card2.li2": "Security audit and a free scan of your website",
+      "services.card2.li3": "Response to attacks, signed off by an expert",
       "services.card3.title": "Digital consulting",
       "services.card3.desc": "A complete, consistent digital presence: website, content, internal tools. We help structure your communication and processes so you gain efficiency and credibility.",
       "services.card3.li1": "Website creation & digital presence",
       "services.card3.li2": "Content creation support",
       "services.card3.li3": "Internal management systems setup",
 
-      "demos.eyebrow": "In action",
-      "demos.title": "Our work, filmed in real use",
+      "demos.title": "Our solutions, in production.",
       "demos.lead": "A real look at what we build: our own products, and the systems we've delivered for clients.",
       "demos.card1.title": "Kuwepo: anti-fraud time tracking & HR",
       "demos.card1.desc": "No more paper sign-in sheets: employees clock in with their phone, cross-checking the site's QR code, company Wi-Fi and face recognition, so nobody can clock in for an absent colleague. Payroll calculates itself at month-end. This is Kuwepo, our own product, already running across multiple sites, for multiple companies.",
@@ -253,10 +352,10 @@
       "demos.card3.title": "Restaurant management for CookAfrica",
       "demos.card3.desc": "An order taken at the table lands instantly in the kitchen and at the bar, each station bills its part, and everything reconciles at the register with no re-entry. It's the tool CookAfrica runs in production every day.",
       "demos.card3.alt": "Demo preview: CookAfrica restaurant management",
-      "demos.card4.title": "CyberBrain: audits that explain the risk",
-      "demos.card4.desc": "CyberBrain scans a site or reads a code repository, flags the technical weaknesses (missing headers, committed secrets, vulnerable dependencies) and links them into real risk scenarios. A score out of 100, computed by rules, never by AI: the AI's only job is writing the summary in plain language, for a non-technical client.",
+      "demos.card4.title": "CyberBrain: your turnkey security operations centre",
+      "demos.card4.desc": "CyberBrain monitors your computers, servers and network in real time, checks antivirus and updates, enforces your security policy and responds to attacks. Our experts confirm every incident before you see it.",
       "demos.card4.alt": "Demo preview: CyberBrain, cybersecurity audit engine",
-      "demos.note": "These are real clips, filmed at our clients' sites while they use the app day to day. Hover a card for a preview, click to watch it in full.",
+      "demos.note": "The videos are real clips, filmed at our clients' sites while they use the app day to day. Hover a card for a preview, click to watch it in full.",
       "demos.playAria": "Play the demo video",
       "demos.soonAria": "Video coming soon",
 
@@ -280,8 +379,8 @@
       "contact.form.name": "Full name",
       "contact.form.email": "Email",
       "contact.form.service": "Service you need",
-      "contact.form.opt1": "Business management system",
-      "contact.form.opt2": "Cybersecurity audit",
+      "contact.form.opt1": "Business software",
+      "contact.form.opt2": "Cybersecurity (CyberBrain, audit)",
       "contact.form.opt3": "Digital consulting",
       "contact.form.opt4": "Other / not sure yet",
       "contact.form.message": "Your message",
@@ -295,8 +394,27 @@
       "footer.registered": "Registered in England and Wales, company no.",
       "footer.privacy": "Privacy Policy",
       "footer.privacy.href": "/privacy",
+      "footer.cookies": "Cookie settings",
 
-      "careers.meta.title": "Careers — ForgeSafe Security & Digital Solutions",
+      "cookies.dialog": "Your cookie choices",
+      "cookies.title": "Your cookie choices",
+      "cookies.text": "We use your browser's storage to run the site and remember your preferences. With your consent, we also use it to pick the language based on your country. Nothing for advertising.",
+      "cookies.policy": "Learn more",
+      "cookies.policy.href": "/privacy#cookies",
+      "cookies.reject": "Reject all",
+      "cookies.accept": "Accept all",
+      "cookies.customize": "Choose category by category",
+      "cookies.save": "Save my choices",
+      "cookies.saved": "Your choices have been saved.",
+      "cookies.necessary.title": "Necessary",
+      "cookies.necessary.desc": "Remember your language and your cookie choices. The site doesn't work properly without them.",
+      "cookies.always": "Always on",
+      "cookies.preferences.title": "Automatic language",
+      "cookies.preferences.desc": "On your first visit, we ask ipapi.co for your country, based on your IP address, to show the site in the right language. Nothing is stored.",
+      "cookies.analytics.title": "Audience measurement",
+      "cookies.analytics.desc": "Helps us see which pages are viewed, in aggregate, so we can improve the site.",
+
+      "careers.meta.title": "Careers | ForgeSafe Security & Digital Solutions",
       "careers.meta.description": "Join ForgeSafe Security & Digital Solutions. Learn about our culture, how we hire, and send us a spontaneous application.",
 
       "careers.hero.eyebrow": "Careers",
@@ -323,13 +441,13 @@
 
       "careers.process.eyebrow": "What to expect",
       "careers.process.title": "How a hire usually goes",
-      "careers.process.step1.title": "1. Spontaneous application",
+      "careers.process.step1.title": "Spontaneous application",
       "careers.process.step1.desc": "You write to us directly: who you are, what you've built, what interests you about us.",
-      "careers.process.step2.title": "2. Discovery call",
+      "careers.process.step2.title": "Discovery call",
       "careers.process.step2.desc": "An informal call or meeting to understand what you're looking for and walk you through our current projects.",
-      "careers.process.step3.title": "3. Practical case",
+      "careers.process.step3.title": "Practical case",
       "careers.process.step3.desc": "A concrete case close to our real projects, not a theoretical test disconnected from the field.",
-      "careers.process.step4.title": "4. Fast decision",
+      "careers.process.step4.title": "Fast decision",
       "careers.process.step4.desc": "We get back to you with a clear answer within a reasonable timeframe, whether or not a role is open."
     }
   };
@@ -362,6 +480,7 @@
     });
 
     window.__forgesafeLang = lang;
+    document.dispatchEvent(new CustomEvent("forgesafe:lang", { detail: { lang } }));
   }
 
   function setLang(lang, persist) {
@@ -373,11 +492,48 @@
 
   window.forgesafeI18n = {
     setLang,
+    // Réapplique la langue courante : utile quand du contenu traduisible est ajouté après coup
+    // (bandeau cookies).
+    refresh: () => applyLang(window.__forgesafeLang || "fr"),
     t: (key) => {
       const lang = window.__forgesafeLang || "fr";
       return (dict[lang] && dict[lang][key]) || (dict.fr && dict.fr[key]) || key;
     }
   };
+
+  // Choix de cookies (écrit par js/consent.js, même clé et même durée de validité).
+  const CONSENT_KEY = "forgesafe-consent";
+  const CONSENT_MAX_AGE = 1000 * 60 * 60 * 24 * 182;
+  function readConsent() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      if (c && c.v === 1 && Date.now() - c.t < CONSENT_MAX_AGE) return c;
+    } catch (e) {}
+    return null;
+  }
+
+  // Langue d'après le pays (ipapi.co, à partir de l'adresse IP) : seulement avec l'accord
+  // « Langue automatique » du bandeau cookies, et jamais si le visiteur a déjà choisi sa langue.
+  function detectByCountry() {
+    if (typeof fetch !== "function" || typeof AbortController === "undefined") return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    fetch("https://ipapi.co/json/", { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        clearTimeout(timeout);
+        if (!data || !data.country_code) return;
+        let choiceMade = null;
+        try { choiceMade = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (choiceMade) return;
+        if (ANGLOPHONE_COUNTRIES.indexOf(data.country_code) !== -1) {
+          setLang("en", false);
+        }
+      })
+      .catch(() => {
+        clearTimeout(timeout);
+      });
+  }
 
   // Pages écrites dans une seule langue (politique de confidentialité : /privacy en anglais,
   // /confidentialite en français) : <html data-page-lang="en" data-alt-href="/confidentialite">.
@@ -414,24 +570,18 @@
       setLang("en", false);
     }
 
-    if (typeof fetch === "function" && typeof AbortController !== "undefined") {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 2500);
-      fetch("https://ipapi.co/json/", { signal: controller.signal })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          clearTimeout(timeout);
-          if (!data || !data.country_code) return;
-          let choiceMade = null;
-          try { choiceMade = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-          if (choiceMade) return;
-          if (ANGLOPHONE_COUNTRIES.indexOf(data.country_code) !== -1) {
-            setLang("en", false);
-          }
-        })
-        .catch(() => {
-          clearTimeout(timeout);
-        });
+    const consent = readConsent();
+    if (consent && consent.preferences) {
+      detectByCountry();
+    } else {
+      // Accord donné plus tard, depuis le bandeau : on détecte à ce moment-là.
+      document.addEventListener("forgesafe:consent", function onConsent(e) {
+        if (!e.detail || !e.detail.preferences) return;
+        document.removeEventListener("forgesafe:consent", onConsent);
+        let choiceMade = null;
+        try { choiceMade = localStorage.getItem(STORAGE_KEY); } catch (err) {}
+        if (!choiceMade) detectByCountry();
+      });
     }
   }
 })();

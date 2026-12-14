@@ -6,13 +6,18 @@ d'activité : systèmes de gestion, cybersécurité, consultance digitale.
 ## Structure
 
 ```
-index.html          Page d'accueil (header, hero, marquee, services, démos, à propos, contact, footer)
+index.html          Page d'accueil : hero (les trois métiers et leurs solutions dès l'arrivée),
+                     bandeau « déjà livré », services (#services), solutions (#solutions),
+                     à propos (#apropos), contact (#contact), footer
 carrieres.html       Page carrières : culture, postes ouverts (vide pour l'instant, candidature
                      spontanée en CTA), processus de recrutement. Mêmes header/footer/i18n qu'index.html.
-css/style.css        Design system (couleurs, composants, responsive)
-js/main.js           GSAP ScrollTrigger reveals, curseur custom, boutons magnétiques,
-                     spotlight cartes, nav mobile, compteurs animés, lecture vidéo lazy, formulaire
+confidentialite.html Politique de confidentialité (FR), privacy.html en est la version anglaise
+css/style.css        Design system (couleurs, composants, responsive, bandeau cookies)
+js/main.js           Animations GSAP (ouverture du hero, titres mot à mot, panneaux empilés,
+                     parallaxe), nav mobile, compteurs, lecture vidéo, formulaire
 js/i18n.js           Système bilingue FR/EN (voir section "Langue FR/EN" ci-dessous)
+js/consent.js        Bandeau cookies et gestion du consentement (voir section "Cookies")
+assets/icons.svg     Sprite des icônes (Fluent UI System Icons de Microsoft, licence MIT) + logo CyberBrain
 assets/              Favicons (générés depuis le logo) + posters placeholder pour les démos
 assets/images/       Logo source + déclinaisons découpées, photos de l'équipe
 vercel.json          Config de déploiement Vercel
@@ -62,28 +67,30 @@ ne jamais réintroduire la section.
 
 ## Produits maison (Kuwepo, CyberBrain)
 
-Deux des cartes de la section `#demos` correspondent à de vrais produits développés dans d'autres
+Deux des cartes de la section `#solutions` correspondent à de vrais produits développés dans d'autres
 dossiers du groupe Abayili, pas à des maquettes :
 
 - **Kuwepo** (carte 1, `demos.card1.*`) — pointage anti-fraude (QR + Wi-Fi + reconnaissance faciale) et
   paie automatique, développé dans `../gestion-employees` (landing page complète dans
   `../gestion-employees/landing/`).
-- **CyberBrain** (carte 4, `demos.card4.*`) — le moteur d'audit de cybersécurité mentionné aussi dans
-  `services.card2.desc` (section Services), développé dans `../cyberbrain-v1` (landing page dans
-  `../cyberbrain-v1/landing/`).
+- **CyberBrain** (carte 4, `demos.card4.*`) — le centre de cyberdéfense (SOC) clé en main, présenté
+  aussi dans `services.card2.*` (section Services), développé dans `../cyberbrain-v1` (landing page dans
+  `../cyberbrain-v1/landing/`). Les textes suivent la page publique de CyberBrain : trois offres
+  (scan gratuit, poste, boîtier entreprise, clés `cb.*`), un rapport d'exemple (clés `report.*`) et
+  ce qu'il surveille (clés `scope.*`).
 
-Ni l'un ni l'autre n'a d'URL publique stable pour l'instant (domaines/déploiements pas encore finalisés,
-voir leurs propres README/guides de déploiement) — d'où l'absence de lien direct depuis ce site. Une fois
-une URL stable disponible, l'ajouter en `href` sur le titre ou un bouton de la carte correspondante.
-La carte CyberBrain n'a pas de vidéo (`data-video-src=""`) faute d'enregistrement existant ; en ajouter
-un si disponible.
+CyberBrain a désormais son URL publique, `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clé
+`links.cyberbrain` de `js/i18n.js`, utilisée dans le hero, le panneau cybersécurité et la carte
+solution ; `links.cyberbrain.scan` pointe vers son scan gratuit (`#scan-gratuit`). Kuwepo n'a pas
+encore d'URL publique stable : une fois disponible, l'ajouter en `href` sur la carte `#kuwepo`. La
+carte CyberBrain montre un rapport d'exemple construit en HTML (pas de vidéo pour l'instant).
 
 ## À personnaliser avant mise en ligne
 
 - **Coordonnées** (`index.html`, section `#contact`) : email réel renseigné (2026-10-03). Pas de
   téléphone ni d'adresse affichés pour le moment (retirés à la demande du fondateur) ; à réintroduire si
   besoin.
-- **Vidéos de démonstration** (`index.html`, section `#demos`) : chaque `.demo-media` a un attribut
+- **Vidéos de démonstration** (`index.html`, section `#solutions`) : chaque `.demo-media` a un attribut
   `data-video-src=""`. Renseignez-le avec l'URL du fichier vidéo (mp4 hébergé, ou adaptez `js/main.js`
   pour embarquer un iframe YouTube/Vimeo). Remplacez aussi les posters SVG dans `assets/` par de vraies
   captures d'écran.
@@ -105,10 +112,41 @@ Détection automatique au premier chargement (dans cet ordre) :
 1. Choix déjà mémorisé (`localStorage`, clé `forgesafe-lang`) — un clic sur FR/EN prime toujours sur le
    reste et est mémorisé.
 2. Langue du navigateur (`navigator.language`).
-3. Géolocalisation IP via l'API gratuite `ipapi.co` (pays anglophones : GB, US, CA, AU, NZ, IE) — best
-   effort, timeout 2,5s, silencieux en cas d'échec (pas de clé API requise, mais dépendance à un service
-   tiers externe, comme le CDN GSAP déjà utilisé par le site).
+3. Géolocalisation IP via l'API gratuite `ipapi.co` (pays anglophones : GB, US, CA, AU, NZ, IE),
+   **seulement si le visiteur a accepté la catégorie « Langue automatique »** du bandeau cookies (si
+   l'accord arrive plus tard, la détection part à ce moment-là). Best effort, timeout 2,5 s, silencieux
+   en cas d'échec.
 4. Sinon, français par défaut.
+
+`i18n.js` émet l'événement `forgesafe:lang` à chaque changement de langue, et expose
+`window.forgesafeI18n.refresh()` pour traduire un contenu injecté après coup (le bandeau cookies
+l'utilise).
+
+## Cookies
+
+Le site ne dépose aucun cookie publicitaire. `js/consent.js` affiche un bandeau (en bas à gauche)
+au premier passage, avec « Tout refuser » et « Tout accepter » de même poids, plus un choix par
+catégorie :
+
+- **Nécessaires** (toujours actifs) : langue choisie, choix de cookies.
+- **Langue automatique** : autorise l'appel à `ipapi.co` (voir "Langue FR/EN").
+- **Mesure d'audience** : la ligne n'apparaît que si la page contient un script de mesure en attente
+  (voir ci-dessous). Il n'y en a aucun pour l'instant.
+
+Le choix est stocké dans `localStorage` (clé `forgesafe-consent`, format
+`{ v: 1, t, preferences, analytics }`) et redemandé au bout de 6 mois. Le lien « Gérer les cookies »
+du footer (et tout élément portant `data-cc-open`) rouvre le panneau. API : `window.forgesafeConsent`
+(`get()`, `has("analytics")`, `open(true)`) et événement `forgesafe:consent`.
+
+**Ajouter un outil de mesure d'audience** (GA4, Plausible…) : l'insérer désactivé, il ne sera
+chargé qu'après accord.
+
+```html
+<script type="text/plain" data-consent="analytics" data-src="https://exemple.com/script.js"></script>
+```
+
+Penser à mettre à jour la section « Cookies » des deux politiques (`confidentialite.html#cookies`,
+`privacy.html#cookies`) le jour où un tel outil est ajouté.
 
 Pour ajouter/modifier un texte : éditer la valeur correspondante dans les deux blocs (`fr` et `en`) de
 `js/i18n.js`. Les noms propres (marque, prénoms/noms de l'équipe) ne sont pas dans le dictionnaire, ils
@@ -129,19 +167,34 @@ partenaire (ex. Microsoft for Startups, AWS Activate), sous peine de fausse publ
 
 ## Design
 
-- Palette dérivée du logo : fond quasi-noir, accent or clair (`#e8c572`) + bronze doré (`#c99e48`),
-  cohérente avec l'écusson navy/or de la marque.
-- Polices : Space Grotesk (titres), Inter (texte).
-- Animations : GSAP ScrollTrigger (apparitions en cascade), avec repli automatique en JS natif
-  (IntersectionObserver) si le CDN GSAP ne charge pas. Le défilement est volontairement natif : Lenis
-  (scroll "lissé") a été retiré le 2026-10-26 car il retardait la molette sur ordinateur. Curseur personnalisé, boutons
-  magnétiques et effet spotlight sur les cartes actifs uniquement sur pointeur fin (desktop).
+Refonte du 2026-12-14 (branche `refonte-premium`) : fond blanc et couleurs neutres, quelques touches
+de couleur seulement, comme l'ancien site.
+
+- **Couleurs** (variables dans `:root` de `css/style.css`) : blanc `#FFFFFF`, pierre `#F5F4F0` (gris
+  chaud des sections alternées), traits `#E3E1DA`, texte graphite `#1A1D24`. Le marine du logo
+  `#13294B` sert aux tuiles d'icônes, au pied de page et aux boutons du bandeau cookies (`.btn-ink`).
+  Les boutons d'action (`.btn-primary` : Réserver 15 minutes, Envoyer la demande, Découvrir
+  CyberBrain, candidature) sont en or `#E8A91F` avec texte noir. L'ambre `#E3A21A` (les étincelles du
+  logo) reste rare : étincelles du titre, soulignement du menu, puces du bandeau. Pas de couleur par
+  métier.
+- **Police** : Schibsted Grotesk (Google Fonts), une seule famille, titres en gras serré.
+- **Icônes** : vraies icônes Fluent UI System Icons (Microsoft, licence MIT, les mêmes que l'appli
+  CyberBrain), récupérées depuis `@fluentui/svg-icons` sur jsDelivr et réunies dans
+  `assets/icons.svg`. Utilisation : `<svg class="ic"><use href="assets/icons.svg#i-nom"/></svg>`.
+  Pour en ajouter une, copier le `<path>` de l'icône 24 px dans un nouveau `<symbol id="i-…">`.
+- **Hero** : en un écran, le visiteur voit ce que fait ForgeSafe, les trois métiers (logiciels de
+  gestion, cybersécurité, conseil digital) et les solutions de chacun, chacune avec son icône.
+- **Animations** (GSAP + ScrollTrigger) : les lignes du titre montent à l'ouverture, les étincelles
+  jaillissent, puis les métiers arrivent ; titres de section mot à mot, panneaux de services qui
+  s'empilent au défilement, rapport CyberBrain qui se remplit, compteurs. Sans GSAP, tout reste
+  visible ; `prefers-reduced-motion` coupe les animations. Le défilement reste natif.
+- **Pages légales** : sommaire construit automatiquement à partir des titres `h3` (grand écran).
 - Images/vidéos en lazy loading natif (`loading="lazy"`, vidéo chargée seulement au clic sur "lecture").
 
 ## Dépendances externes (CDN)
 
 Le site charge Google Fonts, GSAP et ScrollTrigger depuis des CDN (jsdelivr/Google Fonts), ainsi
-que `ipapi.co` pour la détection de langue par IP (best effort, voir section "Langue FR/EN").
+que `ipapi.co` pour la détection de langue par IP (avec accord du visiteur, voir section "Langue FR/EN").
 Une connexion Internet est donc nécessaire au runtime pour ces éléments ; le reste du site (contenu,
 navigation, formulaire) fonctionne sans eux grâce aux replis prévus dans `js/main.js`.
 
