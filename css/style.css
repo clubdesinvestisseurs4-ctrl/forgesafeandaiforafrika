@@ -509,6 +509,18 @@ main > .hero { padding: calc(var(--header-h) + 72px) 0 96px; }
   background: var(--stone);
   border-right: 1px solid var(--line);
 }
+/* Trajets CI : le visuel passe à droite, dans un cadre de téléphone. */
+.solution--flip { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+.solution--flip .solution-visual { border-right: 0; border-left: 1px solid var(--line); }
+.phone {
+  width: min(250px, 72%);
+  padding: 9px;
+  border-radius: 34px;
+  background: var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(var(--ink-rgb), 0.45);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 26px; }
+.cb-offers + .solution-actions { margin-top: 26px; }
 .report {
   width: 100%; max-width: 460px;
   padding: 20px 22px 18px;
@@ -874,6 +886,7 @@ label.cc-cat { cursor: pointer; }
   .solution--featured, .solution--wide { grid-template-columns: 1fr; }
   .solution--featured .demo-media { aspect-ratio: 16 / 10; min-height: 0; }
   .solution-visual { border-right: 0; border-bottom: 1px solid var(--line); }
+  .solution--flip .solution-visual { border-left: 0; border-bottom: 0; border-top: 1px solid var(--line); }
   .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
   .why-grid { grid-template-columns: 1fr; max-width: 680px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
