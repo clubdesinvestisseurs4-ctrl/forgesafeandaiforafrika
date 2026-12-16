@@ -27,7 +27,8 @@
     const tarif = T.TARIFS[pick.dataset.offer];
     const qte = pick.querySelector(".qty input");
     const annuel = pick.querySelector('.seg input[value="an"]');
-    const n = qte ? Math.min(9999, Math.max(1, parseInt(qte.value, 10) || 1)) : 1;
+    const max = qte ? Number(qte.max) || 9999 : 9999;
+    const n = qte ? Math.min(max, Math.max(1, parseInt(qte.value, 10) || 1)) : 1;
     const parAn = !!(annuel && annuel.checked);
     return {
       nom: t(pick.dataset.nom),
@@ -86,12 +87,13 @@
     const qte = pick.querySelector(".qty input");
     if (qte) {
       pick.querySelectorAll(".qty button").forEach((b) => b.addEventListener("click", () => {
-        qte.value = Math.min(9999, Math.max(1, (parseInt(qte.value, 10) || 1) + Number(b.dataset.step)));
+        const max = Number(qte.max) || 9999;
+        qte.value = Math.min(max, Math.max(1, (parseInt(qte.value, 10) || 1) + Number(b.dataset.step)));
         coche.checked = true;
         afficher();
       }));
       qte.addEventListener("input", () => { coche.checked = true; afficher(); });
-      qte.addEventListener("blur", () => { qte.value = Math.min(9999, Math.max(1, parseInt(qte.value, 10) || 1)); afficher(); });
+      qte.addEventListener("blur", () => { const max = Number(qte.max) || 9999; qte.value = Math.min(max, Math.max(1, parseInt(qte.value, 10) || 1)); afficher(); });
     }
     pick.querySelectorAll(".seg input").forEach((r) => r.addEventListener("change", () => { coche.checked = true; afficher(); }));
     coche.addEventListener("change", afficher);

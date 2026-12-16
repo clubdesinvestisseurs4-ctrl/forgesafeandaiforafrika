@@ -20,25 +20,30 @@
   const TARIFS = {
     // Logiciels de gestion
     kuwepo:     { prix: 5.99, unite: "employe" },
+    kuwepoPro:  { prix: null },
+    kuwepoEntreprise: { prix: null },
     restaurant: { prix: 49.99, unite: "mois", an: 524.99 },
     erp:        { prix: 37.99, unite: "mois", an: 409.99 },
-    surmesure:  { prix: 3299 },
+    surmesure:  { prix: 3299 }, // petits logiciels métier ; portails et projets complexes sur devis
+    portail:    { prix: null },
 
     // Cybersécurité
     scan:       { prix: 0 },
     poste:      { prix: 8.99, unite: "poste" },
     boitier:    { prix: null },
-    audit:      { prix: 700 },
+    audit:      { prix: 700 }, // diagnostic ciblé ; audits multi-systèmes sur devis
+    auditComplet: { prix: null },
 
     // Conseil digital
-    site:       { prix: 1800 },
+    site:       { prix: 1800 }, // site vitrine compact ; périmètre défini avant démarrage
+    siteSurmesure: { prix: 4500 },
     contenu:    { prix: 390, unite: "mois" },
     outils:     { prix: null },
   };
 
   const MOTS = {
-    fr: { des: "dès", offert: "Offert", devis: "Sur devis", mois: "par mois", poste: "par poste et par mois", employe: "par employé et par mois", ou: "ou", an: "par an", ht: "HT", ttc: "TTC" },
-    en: { des: "from", offert: "Free", devis: "Custom quote", mois: "per month", poste: "per computer, per month", employe: "per employee, per month", ou: "or", an: "per year", ht: "+ VAT", ttc: "inc. VAT" },
+    fr: { des: "dès", offert: "Offert", devis: "Sur devis", mois: "par mois", poste: "par poste et par mois", employe: "par employé et par mois", ou: "ou", an: "par an", ht: "HT", ttc: "TTC", economisez: "Économisez", versusMois: "vs le paiement mensuel" },
+    en: { des: "from", offert: "Free", devis: "Custom quote", mois: "per month", poste: "per computer, per month", employe: "per employee, per month", ou: "or", an: "per year", ht: "+ VAT", ttc: "inc. VAT", economisez: "Save", versusMois: "vs monthly" },
   };
 
   // Les centimes ne s'affichent que s'il y en a : 49.99 -> 49,99 £, mais 700 -> 700 £
@@ -73,6 +78,14 @@
       const unite = t.unite ? m[t.unite] : "";
       const an = t.an ? `${m.ou} ${montant(taxe(t.an), lang)} ${m.an}` : "";
       if (unite || an) parts.push(" ", span("price-unit", [unite, an].filter(Boolean).join(", ")));
+      if (t.an && t.unite === "mois") {
+        const economie = Math.round((t.prix * 12 - t.an) * 100) / 100;
+        if (economie > 0) {
+          const pourcentage = new Intl.NumberFormat(lang === "en" ? "en-GB" : "fr-FR", { maximumFractionDigits: 1 }).format((economie / (t.prix * 12)) * 100);
+          const texte = `${m.economisez} ${montant(taxe(economie), lang, true)} / ${m.an} (${pourcentage} %) ${m.versusMois}`;
+          parts.push(" ", span("price-savings", texte));
+        }
+      }
       el.replaceChildren(...parts);
     });
   }

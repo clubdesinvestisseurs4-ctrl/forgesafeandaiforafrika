@@ -7,12 +7,12 @@
 
 :root {
   --white: #ffffff;
-  --page: #ffffff;
-  --panel: #f3f4f6;        /* fond derrière les écrans */
-  --stone: #f6f7f8;
-  --stone-2: #e9ebee;
-  --line: #e2e5e9;
-  --line-strong: #c9cdd4;
+  --page: #fbfaf7;
+  --panel: #f2f0eb;        /* fond derrière les écrans */
+  --stone: #f6f4ef;
+  --stone-2: #e9e5dc;
+  --line: #e5e1d8;
+  --line-strong: #cfc8b9;
   --ink: #0f141c;
   --ink-2: #474e5a;
   --ink-3: #666d79;
@@ -24,8 +24,8 @@
   --amber: #e3a21a;
   --amber-ink: #8c5c00;
   --amber-soft: #fbf1dc;
-  --gold: #e8a91f;
-  --gold-2: #f4bd47;
+  --gold: #c49a52;
+  --gold-2: #d4ad68;
   --ok: #1d7444;
   --ok-soft: #e6f3eb;
   --warn: #a24f0c;
@@ -367,6 +367,8 @@ html[lang="en"] .soft-name .soft-kind { margin: 18px 0 0; font-size: 1.1rem; }
 .tarifs { padding: calc(var(--header-h) + 96px) 0 150px; }
 .tarifs .sec-head { margin-bottom: 84px; }
 .tarif { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
+.tarif-content { min-width: 0; }
+.tarif-content > .rows { margin-top: 40px; }
 .tarif + .tarif { margin-top: 88px; }
 .tarif-head { position: sticky; top: 110px; align-self: start; padding-top: 32px; font-size: 1.3rem; }
 .rows { border-bottom: 1px solid var(--ink); }
@@ -387,6 +389,31 @@ html[lang="en"] .soft-name .soft-kind { margin: 18px 0 0; font-size: 1.1rem; }
 :root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15 15 5M6.5 5H15v8.5'/%3E%3C/svg%3E"); }
 .row:hover strong, .row:hover .row-desc { transform: translateX(14px); }
 .row:hover .go { background: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); transform: rotate(45deg); }
+
+/* Forfaits : offres comparables en un coup d’œil. */
+.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 24px; }
+.package-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.package-grid + .package-grid { margin-top: 44px; }
+.package-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 24px 24px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--white); box-shadow: var(--shadow-sm);
+}
+.package-card--featured { border: 2px solid var(--gold); box-shadow: var(--shadow); transform: translateY(-8px); }
+.package-badge {
+  position: absolute; top: -15px; left: 50%; transform: translateX(-50%); padding: 5px 14px;
+  border-radius: 999px; background: var(--navy); color: var(--white); font-size: 0.78rem; font-weight: 650; white-space: nowrap;
+}
+.package-name { font-family: var(--serif); font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 600; letter-spacing: -0.03em; }
+.package-price { display: flex; align-items: flex-start; min-height: 72px; margin-top: 16px; }
+.package-price .price { align-items: baseline; }
+.package-price .price-n { font-family: var(--serif); font-size: clamp(1.85rem, 2.6vw, 2.55rem); font-weight: 550; line-height: 1.05; letter-spacing: -0.04em; }
+.package-price .price-unit { flex-basis: 100%; margin-top: 5px; font-size: 0.9rem; line-height: 1.35; }
+.package-price .price-savings { flex-basis: 100%; margin-top: 7px; color: var(--ok); font-size: 0.88rem; font-weight: 650; line-height: 1.35; }
+.package-summary { min-height: 3.2em; margin-top: 8px; color: var(--ink-2); line-height: 1.45; }
+.package-features { margin-top: 20px; padding-left: 1.15em; list-style: disc; color: var(--ink-2); font-size: 0.96rem; line-height: 1.45; }
+.package-features li + li { margin-top: 9px; }
+.package-note { margin-top: 18px; color: var(--ink-3); font-size: 0.85rem; line-height: 1.4; }
+.package-cta { width: 100%; margin-top: auto; padding: 0 16px; white-space: normal; text-align: center; }
 
 /* Choix en pilule : avec ou sans TVA, au mois ou à l'année… */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -740,6 +767,8 @@ label.cc-cat { cursor: pointer; }
   .soft-item, .soft.is-staged, .conseil-grid, .trajets-grid { gap: 48px; }
   .tarif { grid-template-columns: 200px minmax(0, 1fr); }
   .row { grid-template-columns: minmax(0, 1fr) 230px 62px; gap: 8px 24px; }
+  .package-grid { gap: 18px; }
+  .package-card { padding: 24px 18px 20px; }
   .trade + .trade { padding-left: 22px; }
   .picks { padding-inline: 32px; }
   .calc-side { padding-inline: 32px; }
@@ -786,6 +815,8 @@ label.cc-cat { cursor: pointer; }
   .hub-side--r li { flex-direction: row; text-align: left; }
   .tarif { grid-template-columns: 1fr; gap: 20px; }
   .tarif-head { position: static; padding: 0; font-size: 1.35rem; }
+  .package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .package-card--featured { transform: none; }
   .trust { grid-template-columns: 1fr; gap: 30px; }
   .why-grid { grid-template-columns: 1fr; max-width: 680px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
@@ -844,6 +875,10 @@ label.cc-cat { cursor: pointer; }
   .tarif-tools .seg, .tarif-tools .btn { width: 100%; }
   .tarif-tools .seg label { flex: 1; text-align: center; }
   .sans-tva { margin-left: 0; }
+  .package-grid { grid-template-columns: 1fr; gap: 22px; }
+  .package-card { padding: 24px 22px 22px; }
+  .package-summary { min-height: 0; }
+  .package-price { min-height: 0; }
   .calc { margin-top: 100px; scroll-margin-top: 90px; }
   .calc-head { margin-bottom: 32px; }
   .picks { padding: 8px 20px; }
