@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="pricing.meta.title">Tarifs | ForgeSafe</title>
+<meta name="description" content="Les prix de ForgeSafe : logiciels de gestion, cybersécurité, site web et contenu. Cochez ce qu’il vous faut et calculez votre total." data-i18n-attr="content:pricing.meta.description">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="ForgeSafe pricing">
+<meta property="og:description" content="Business software, cybersecurity and digital consulting: our prices, and a calculator for your total.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forgesafeds.org/pricing">
+<meta property="og:image" content="https://forgesafeds.org/assets/images/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ForgeSafe: we build your software, and we keep it safe.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="ForgeSafe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<script>
+  // Le calculateur a besoin du JS : sans lui, il reste caché et les prix restent lisibles.
+  document.documentElement.className = document.documentElement.className.replace("no-js", "js");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#top" data-i18n="a11y.skip">Aller au contenu</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
+      </span>
+      <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="pricing.html" data-i18n="nav.pricing" class="is-current" aria-current="page">Tarifs</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Choix de la langue / Language switch">
+      <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.toggle.open" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= TARIFS : les montants sont dans js/tarifs.js ================= -->
+  <section class="tarifs">
+    <div class="container">
+      <header class="sec-head">
+        <h1 class="h-xxl" data-i18n="pricing.title">Nos services et leurs prix.</h1>
+        <p class="sec-lead" data-i18n="pricing.lead">Ces prix sont des points de départ. Le montant exact est fixé avec vous, avant de commencer.</p>
+      </header>
+
+      <div class="tarif-tools">
+        <fieldset class="seg" hidden><legend class="sr-only" data-i18n="pricing.vat">Affichage des prix</legend><label><input type="radio" name="tva" value="ht" checked><span data-i18n="pricing.ht">Hors TVA</span></label><label><input type="radio" name="tva" value="ttc"><span data-i18n="pricing.ttc">TVA comprise</span></label></fieldset>
+        <a class="btn btn-line" href="#estimation"><span data-i18n="pricing.calc">Calculer mon total</span></a>
+        <p class="sans-tva" data-i18n="pricing.sanstva">Aucune TVA ne s’ajoute à ces prix.</p>
+      </div>
+
+      <div class="tarif">
+        <h2 class="tarif-head"><span data-i18n="trades.gestion.title">Logiciels de gestion</span></h2>
+        <ul class="rows">
+          <li><a class="row" href="contact.html?service=gestion&amp;offre=pricing.kuwepo"><strong data-i18n="pricing.kuwepo">Kuwepo</strong><span class="row-desc" data-i18n="pricing.kuwepo.d">Pointage anti-fraude et paie calculée en fin de mois</span><span class="price" data-price="kuwepo"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=gestion&amp;offre=pricing.resto"><strong data-i18n="pricing.resto">Gestion de restaurant</strong><span class="row-desc" data-i18n="pricing.resto.d">Salle, cuisine, bar et caisse reliés</span><span class="price" data-price="restaurant"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=gestion&amp;offre=pricing.erp"><strong data-i18n="pricing.erp">ERP comptable</strong><span class="row-desc" data-i18n="pricing.erp.d">Comptabilité SYSCOHADA d’une ou plusieurs sociétés</span><span class="price" data-price="erp"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=gestion&amp;offre=pricing.custom"><strong data-i18n="pricing.custom">Logiciel sur mesure</strong><span class="row-desc" data-i18n="pricing.custom.d">Une application construite autour de votre activité</span><span class="price" data-price="surmesure"></span><span class="go" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+
+      <div class="tarif">
+        <h2 class="tarif-head"><span data-i18n="trades.cyber.title">Cybersécurité</span></h2>
+        <ul class="rows">
+          <li><a class="row" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><strong data-i18n="pricing.scan">Scan de votre site</strong><span class="row-desc" data-i18n="pricing.scan.d">Le diagnostic de sécurité de votre site web</span><span class="price" data-price="scan"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=cybersecurite&amp;offre=pricing.poste"><strong data-i18n="pricing.poste">CyberBrain Poste</strong><span class="row-desc" data-i18n="pricing.poste.d">L’application CyberBrain sur vos ordinateurs</span><span class="price" data-price="poste"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=cybersecurite&amp;offre=pricing.box"><strong data-i18n="pricing.box">CyberBrain Entreprise</strong><span class="row-desc" data-i18n="pricing.box.d">Le boîtier CyberBrain installé chez vous</span><span class="price" data-price="boitier"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=cybersecurite&amp;offre=pricing.audit"><strong data-i18n="pricing.audit">Audit de sécurité</strong><span class="row-desc" data-i18n="pricing.audit.d">Vos postes, votre réseau et votre site web</span><span class="price" data-price="audit"></span><span class="go" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+
+      <div class="tarif">
+        <h2 class="tarif-head"><span data-i18n="trades.conseil.title">Conseil digital</span></h2>
+        <ul class="rows">
+          <li><a class="row" href="contact.html?service=consultance&amp;offre=pricing.site"><strong data-i18n="pricing.site">Site web</strong><span class="row-desc" data-i18n="pricing.site.d">Création ou refonte de votre site</span><span class="price" data-price="site"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=consultance&amp;offre=pricing.content"><strong data-i18n="pricing.content">Contenu et réseaux</strong><span class="row-desc" data-i18n="pricing.content.d">Aide à la création pour TikTok, Facebook, Instagram et WhatsApp</span><span class="price" data-price="contenu"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="contact.html?service=consultance&amp;offre=pricing.tools"><strong data-i18n="pricing.tools">Outils internes</strong><span class="row-desc" data-i18n="pricing.tools.d">Organisation de vos processus et mise en place des outils</span><span class="price" data-price="outils"></span><span class="go" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+
+      <section class="calc" id="estimation" aria-labelledby="calcTitle">
+        <header class="calc-head">
+          <h2 class="h-lg" id="calcTitle" data-i18n="calc.title">Calculez votre total.</h2>
+          <p class="sec-lead" data-i18n="calc.lead">Cochez ce qu’il vous faut, le total se met à jour tout seul.</p>
+        </header>
+        <div class="calc-card">
+          <ul class="picks">
+            <li class="pick" data-offer="kuwepo" data-nom="pricing.kuwepo" data-service="gestion">
+              <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.kuwepo">Kuwepo</span><span class="price" data-price="kuwepo"></span></span></label>
+              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="9999" value="10" data-mot="calc.employee" data-mots="calc.employees" aria-label="Nombre d’employés" data-i18n-attr="aria-label:calc.employees.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
+            </li>
+            <li class="pick" data-offer="restaurant" data-nom="pricing.resto" data-service="gestion">
+              <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.resto">Gestion de restaurant</span><span class="price" data-price="restaurant"></span></span></label>
+              <fieldset class="seg seg--sm"><legend class="sr-only" data-i18n="calc.billing">Paiement</legend><label><input type="radio" name="calc-restaurant" value="mois" checked><span data-i18n="calc.monthly">Au mois</span></label><label><input type="radio" name="calc-restaurant" value="an"><span data-i18n="calc.yearly">À l’année</span></label></fieldset>
+            </li>
+            <li class="pick" data-offer="erp" data-nom="pricing.erp" data-service="gestion">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.erp">ERP comptable</span><span class="price" data-price="erp"></span></span></label>
+              <fieldset class="seg seg--sm"><legend class="sr-only" data-i18n="calc.billing">Paiement</legend><label><input type="radio" name="calc-erp" value="mois" checked><span data-i18n="calc.monthly">Au mois</span></label><label><input type="radio" name="calc-erp" value="an"><span data-i18n="calc.yearly">À l’année</span></label></fieldset>
+            </li>
+            <li class="pick" data-offer="surmesure" data-nom="pricing.custom" data-service="gestion">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.custom">Logiciel sur mesure</span><span class="price" data-price="surmesure"></span></span></label>
+            </li>
+            <li class="pick" data-offer="poste" data-nom="pricing.poste" data-service="cybersecurite">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.poste">CyberBrain Poste</span><span class="price" data-price="poste"></span></span></label>
+              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="9999" value="5" data-mot="calc.computer" data-mots="calc.computers" aria-label="Nombre d’ordinateurs" data-i18n-attr="aria-label:calc.computers.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
+            </li>
+            <li class="pick" data-offer="audit" data-nom="pricing.audit" data-service="cybersecurite">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.audit">Audit de sécurité</span><span class="price" data-price="audit"></span></span></label>
+            </li>
+            <li class="pick" data-offer="site" data-nom="pricing.site" data-service="consultance">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.site">Site web</span><span class="price" data-price="site"></span></span></label>
+            </li>
+            <li class="pick" data-offer="contenu" data-nom="pricing.content" data-service="consultance">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.content">Contenu et réseaux</span><span class="price" data-price="contenu"></span></span></label>
+            </li>
+          </ul>
+          <div class="calc-side">
+            <div class="calc-where" hidden>
+              <p class="calc-label" data-i18n="calc.where">Votre entreprise est</p>
+              <fieldset class="seg"><legend class="sr-only" data-i18n="calc.where">Votre entreprise est</legend><label><input type="radio" name="calc-pays" value="ru" checked><span data-i18n="calc.uk">Au Royaume-Uni</span></label><label><input type="radio" name="calc-pays" value="hors"><span data-i18n="calc.abroad">Ailleurs</span></label></fieldset>
+            </div>
+            <div class="calc-out" aria-live="polite"></div>
+            <p class="calc-empty" data-i18n="calc.empty" hidden>Cochez au moins un service pour voir votre total.</p>
+            <a class="btn btn-primary btn-block calc-send" href="contact.html"><span data-i18n="calc.send">Demander ce devis</span></a>
+            <p class="calc-note"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-top">
+    <a href="index.html" class="brand brand-footer">
+      <span class="brand-mark">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
+      </span>
+      <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
+    </a>
+    <nav class="footer-nav" aria-label="Pied de page">
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Tarifs</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <a href="https://www.linkedin.com/company/forgesafeds/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p class="footer-legal">
+      <span>&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd</span>
+      <span><span data-i18n="footer.registered">Immatriculée en Angleterre et au pays de Galles, n°</span> 17546591</span>
+    </p>
+    <p class="footer-links">
+      <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a>
+      <a href="/confidentialite" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacy.href">Politique de confidentialité</a>
+      <button type="button" class="cookie-link" data-cc-open data-i18n="footer.cookies">Gérer les cookies</button>
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/tarifs.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/estimation.js"></script>
+<script src="js/consent.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

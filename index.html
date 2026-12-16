@@ -24,6 +24,9 @@
   // Active les animations seulement si le JS tourne ; filet de sécurité : tout s'affiche au bout de 3 s.
   document.documentElement.className = document.documentElement.className.replace("no-js", "js");
   setTimeout(function () { document.documentElement.classList.add("hero-done"); }, 3000);
+  // Tarifs et contact ont leur propre page : les anciens liens (/#tarifs, /#contact) y mènent.
+  var page = { "#tarifs": "pricing.html", "#services": "pricing.html", "#estimation": "pricing.html#estimation", "#contact": "contact.html" }[location.hash];
+  if (page) location.replace(page);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,10 +49,10 @@
 
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
       <a href="#solutions" data-nav data-i18n="nav.demos">Solutions</a>
-      <a href="#tarifs" data-nav data-i18n="nav.pricing">Tarifs</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Tarifs</a>
       <a href="#apropos" data-nav data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
-      <a href="#contact" data-nav data-i18n="nav.contact">Contact</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
@@ -78,7 +81,7 @@
         <p class="hero-lead" data-i18n="hero.lead">Logiciels de gestion, cybersécurité et conseil digital&nbsp;: une seule équipe, et des outils que nos clients utilisent déjà tous les jours.</p>
         <div class="hero-actions">
           <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
-          <a href="#tarifs" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
+          <a href="pricing.html" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
         </div>
       </div>
 
@@ -146,7 +149,7 @@
                 <p class="price price--md" data-price="kuwepo"></p>
                 <div class="soft-actions">
                   <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo3.mp4" data-poster="assets/posters/kuwepo.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.kuwepo.video">Voir la vidéo, 1 min</span></button>
-                  <a class="btn btn-line only-en" href="#contact" data-service="gestion" data-offre="pricing.kuwepo"><span data-i18n="soft.kuwepo.ask">Parler de Kuwepo</span></a>
+                  <a class="btn btn-line only-en" href="contact.html?service=gestion&amp;offre=pricing.kuwepo"><span data-i18n="soft.kuwepo.ask">Parler de Kuwepo</span></a>
                 </div>
               </div>
             </div>
@@ -167,7 +170,7 @@
                 <p class="price price--md" data-price="restaurant"></p>
                 <div class="soft-actions">
                   <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo1.mp4" data-poster="assets/posters/cookafrica.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.cook.video">Voir la vidéo, 2 min</span></button>
-                  <a class="btn btn-line only-en" href="#contact" data-service="gestion" data-offre="pricing.resto"><span data-i18n="soft.cook.ask">Parler de CookAfrica</span></a>
+                  <a class="btn btn-line only-en" href="contact.html?service=gestion&amp;offre=pricing.resto"><span data-i18n="soft.cook.ask">Parler de CookAfrica</span></a>
                 </div>
               </div>
             </div>
@@ -189,7 +192,7 @@
                 <p class="price price--md" data-price="erp"></p>
                 <div class="soft-actions">
                   <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo2.mp4" data-poster="assets/posters/erp.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.erp.video">Voir la vidéo, 1 min</span></button>
-                  <a class="btn btn-line only-en" href="#contact" data-service="gestion" data-offre="pricing.erp"><span data-i18n="soft.erp.ask">Parler de l’ERP</span></a>
+                  <a class="btn btn-line only-en" href="contact.html?service=gestion&amp;offre=pricing.erp"><span data-i18n="soft.erp.ask">Parler de l’ERP</span></a>
                 </div>
               </div>
             </div>
@@ -264,7 +267,7 @@
         <h2 class="h-xl" data-i18n="conseil.title">Votre site, vos réseaux, vos outils.</h2>
         <p data-i18n="conseil.desc">Nous créons votre site, nous aidons à produire votre contenu et nous mettons en place les outils internes dont votre équipe a besoin.</p>
         <p class="price price--md" data-price="contenu"></p>
-        <a class="btn btn-line" href="#contact" data-service="consultance"><span data-i18n="services.card3.link">Parler de votre présence digitale</span></a>
+        <a class="btn btn-line" href="contact.html?service=consultance"><span data-i18n="services.card3.link">Parler de votre présence digitale</span></a>
       </div>
       <figure class="conseil-visual">
         <div class="web">
@@ -306,100 +309,6 @@
     </div>
   </section>
 
-  <!-- ================= TARIFS : les montants sont dans js/tarifs.js ================= -->
-  <section class="tarifs" id="tarifs">
-    <div class="container" id="services">
-      <header class="sec-head">
-        <h2 class="h-xxl" data-i18n="pricing.title">Nos services et leurs prix.</h2>
-        <p class="sec-lead" data-i18n="pricing.lead">Ces prix sont des points de départ. Le montant exact est fixé avec vous, avant de commencer.</p>
-      </header>
-
-      <div class="tarif-tools">
-        <fieldset class="seg" hidden><legend class="sr-only" data-i18n="pricing.vat">Affichage des prix</legend><label><input type="radio" name="tva" value="ht" checked><span data-i18n="pricing.ht">Hors TVA</span></label><label><input type="radio" name="tva" value="ttc"><span data-i18n="pricing.ttc">TVA comprise</span></label></fieldset>
-        <a class="btn btn-line" href="#estimation"><span data-i18n="pricing.calc">Calculer mon total</span></a>
-        <p class="sans-tva" data-i18n="pricing.sanstva">Aucune TVA ne s’ajoute à ces prix.</p>
-      </div>
-
-      <div class="tarif">
-        <h3 class="tarif-head"><span data-i18n="trades.gestion.title">Logiciels de gestion</span></h3>
-        <ul class="rows">
-          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.kuwepo"><strong data-i18n="pricing.kuwepo">Kuwepo</strong><span class="row-desc" data-i18n="pricing.kuwepo.d">Pointage anti-fraude et paie calculée en fin de mois</span><span class="price" data-price="kuwepo"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.resto"><strong data-i18n="pricing.resto">Gestion de restaurant</strong><span class="row-desc" data-i18n="pricing.resto.d">Salle, cuisine, bar et caisse reliés</span><span class="price" data-price="restaurant"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.erp"><strong data-i18n="pricing.erp">ERP comptable</strong><span class="row-desc" data-i18n="pricing.erp.d">Comptabilité SYSCOHADA d’une ou plusieurs sociétés</span><span class="price" data-price="erp"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.custom"><strong data-i18n="pricing.custom">Logiciel sur mesure</strong><span class="row-desc" data-i18n="pricing.custom.d">Une application construite autour de votre activité</span><span class="price" data-price="surmesure"></span><span class="go" aria-hidden="true"></span></a></li>
-        </ul>
-      </div>
-
-      <div class="tarif">
-        <h3 class="tarif-head"><span data-i18n="trades.cyber.title">Cybersécurité</span></h3>
-        <ul class="rows">
-          <li><a class="row" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><strong data-i18n="pricing.scan">Scan de votre site</strong><span class="row-desc" data-i18n="pricing.scan.d">Le diagnostic de sécurité de votre site web</span><span class="price" data-price="scan"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="cybersecurite" data-offre="pricing.poste"><strong data-i18n="pricing.poste">CyberBrain Poste</strong><span class="row-desc" data-i18n="pricing.poste.d">L’application CyberBrain sur vos ordinateurs</span><span class="price" data-price="poste"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="cybersecurite" data-offre="pricing.box"><strong data-i18n="pricing.box">CyberBrain Entreprise</strong><span class="row-desc" data-i18n="pricing.box.d">Le boîtier CyberBrain installé chez vous</span><span class="price" data-price="boitier"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="cybersecurite" data-offre="pricing.audit"><strong data-i18n="pricing.audit">Audit de sécurité</strong><span class="row-desc" data-i18n="pricing.audit.d">Vos postes, votre réseau et votre site web</span><span class="price" data-price="audit"></span><span class="go" aria-hidden="true"></span></a></li>
-        </ul>
-      </div>
-
-      <div class="tarif">
-        <h3 class="tarif-head"><span data-i18n="trades.conseil.title">Conseil digital</span></h3>
-        <ul class="rows">
-          <li><a class="row" href="#contact" data-service="consultance" data-offre="pricing.site"><strong data-i18n="pricing.site">Site web</strong><span class="row-desc" data-i18n="pricing.site.d">Création ou refonte de votre site</span><span class="price" data-price="site"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="consultance" data-offre="pricing.content"><strong data-i18n="pricing.content">Contenu et réseaux</strong><span class="row-desc" data-i18n="pricing.content.d">Aide à la création pour TikTok, Facebook, Instagram et WhatsApp</span><span class="price" data-price="contenu"></span><span class="go" aria-hidden="true"></span></a></li>
-          <li><a class="row" href="#contact" data-service="consultance" data-offre="pricing.tools"><strong data-i18n="pricing.tools">Outils internes</strong><span class="row-desc" data-i18n="pricing.tools.d">Organisation de vos processus et mise en place des outils</span><span class="price" data-price="outils"></span><span class="go" aria-hidden="true"></span></a></li>
-        </ul>
-      </div>
-
-      <section class="calc" id="estimation" aria-labelledby="calcTitle">
-        <header class="calc-head">
-          <h3 class="h-lg" id="calcTitle" data-i18n="calc.title">Calculez votre total.</h3>
-          <p class="sec-lead" data-i18n="calc.lead">Cochez ce qu’il vous faut, le total se met à jour tout seul.</p>
-        </header>
-        <div class="calc-card">
-          <ul class="picks">
-            <li class="pick" data-offer="kuwepo" data-nom="pricing.kuwepo" data-service="gestion">
-              <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.kuwepo">Kuwepo</span><span class="price" data-price="kuwepo"></span></span></label>
-              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="9999" value="10" data-mot="calc.employee" data-mots="calc.employees" aria-label="Nombre d’employés" data-i18n-attr="aria-label:calc.employees.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
-            </li>
-            <li class="pick" data-offer="restaurant" data-nom="pricing.resto" data-service="gestion">
-              <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.resto">Gestion de restaurant</span><span class="price" data-price="restaurant"></span></span></label>
-              <fieldset class="seg seg--sm"><legend class="sr-only" data-i18n="calc.billing">Paiement</legend><label><input type="radio" name="calc-restaurant" value="mois" checked><span data-i18n="calc.monthly">Au mois</span></label><label><input type="radio" name="calc-restaurant" value="an"><span data-i18n="calc.yearly">À l’année</span></label></fieldset>
-            </li>
-            <li class="pick" data-offer="erp" data-nom="pricing.erp" data-service="gestion">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.erp">ERP comptable</span><span class="price" data-price="erp"></span></span></label>
-              <fieldset class="seg seg--sm"><legend class="sr-only" data-i18n="calc.billing">Paiement</legend><label><input type="radio" name="calc-erp" value="mois" checked><span data-i18n="calc.monthly">Au mois</span></label><label><input type="radio" name="calc-erp" value="an"><span data-i18n="calc.yearly">À l’année</span></label></fieldset>
-            </li>
-            <li class="pick" data-offer="surmesure" data-nom="pricing.custom" data-service="gestion">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.custom">Logiciel sur mesure</span><span class="price" data-price="surmesure"></span></span></label>
-            </li>
-            <li class="pick" data-offer="poste" data-nom="pricing.poste" data-service="cybersecurite">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.poste">CyberBrain Poste</span><span class="price" data-price="poste"></span></span></label>
-              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="9999" value="5" data-mot="calc.computer" data-mots="calc.computers" aria-label="Nombre d’ordinateurs" data-i18n-attr="aria-label:calc.computers.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
-            </li>
-            <li class="pick" data-offer="audit" data-nom="pricing.audit" data-service="cybersecurite">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.audit">Audit de sécurité</span><span class="price" data-price="audit"></span></span></label>
-            </li>
-            <li class="pick" data-offer="site" data-nom="pricing.site" data-service="consultance">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.site">Site web</span><span class="price" data-price="site"></span></span></label>
-            </li>
-            <li class="pick" data-offer="contenu" data-nom="pricing.content" data-service="consultance">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.content">Contenu et réseaux</span><span class="price" data-price="contenu"></span></span></label>
-            </li>
-          </ul>
-          <div class="calc-side">
-            <div class="calc-where" hidden>
-              <p class="calc-label" data-i18n="calc.where">Votre entreprise est</p>
-              <fieldset class="seg"><legend class="sr-only" data-i18n="calc.where">Votre entreprise est</legend><label><input type="radio" name="calc-pays" value="ru" checked><span data-i18n="calc.uk">Au Royaume-Uni</span></label><label><input type="radio" name="calc-pays" value="hors"><span data-i18n="calc.abroad">Ailleurs</span></label></fieldset>
-            </div>
-            <div class="calc-out" aria-live="polite"></div>
-            <p class="calc-empty" data-i18n="calc.empty" hidden>Cochez au moins un service pour voir votre total.</p>
-            <a class="btn btn-primary btn-block calc-send" href="#contact"><span data-i18n="calc.send">Demander ce devis</span></a>
-            <p class="calc-note"></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </section>
-
   <!-- ================= À PROPOS ================= -->
   <section class="about" id="apropos">
     <div class="container">
@@ -432,46 +341,17 @@
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="contact" id="contact">
-    <div class="container contact-inner">
-      <div class="contact-text">
-        <h2 class="h-xxl" data-i18n="contact.title">Dites-nous ce qu’il vous faut.</h2>
-        <p class="contact-lead" data-i18n="contact.lead">Quelques lignes suffisent. Nous répondons généralement sous 24 à 48 h.</p>
-        <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-line" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
-        <p class="contact-mail"><span data-i18n="contact.or">Ou écrivez-nous directement</span><a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a></p>
+  <!-- ================= POUR FINIR : vers la page contact ================= -->
+  <section class="fin" aria-labelledby="finTitle">
+    <div class="container fin-inner">
+      <h2 class="h-xxl" id="finTitle" data-i18n="contact.title">Dites-nous ce qu’il vous faut.</h2>
+      <div class="fin-side">
+        <p data-i18n="contact.lead">Quelques lignes suffisent. Nous répondons généralement sous 24 à 48 h.</p>
+        <div class="fin-actions">
+          <a href="contact.html" class="btn btn-primary"><span data-i18n="contact.write">Nous écrire</span></a>
+          <a href="pricing.html" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
+        </div>
       </div>
-
-      <form class="contact-form" id="contactForm" novalidate>
-        <div class="form-row">
-          <label for="name" data-i18n="contact.form.name">Nom complet</label>
-          <input type="text" id="name" name="name" required autocomplete="name">
-        </div>
-        <div class="form-row">
-          <label for="email" data-i18n="contact.form.email">Email</label>
-          <input type="email" id="email" name="email" required autocomplete="email">
-        </div>
-        <div class="form-row">
-          <label for="service" data-i18n="contact.form.service">Service souhaité</label>
-          <select id="service" name="service">
-            <option value="gestion" data-i18n="contact.form.opt1">Logiciel de gestion</option>
-            <option value="cybersecurite" data-i18n="contact.form.opt2">Cybersécurité (CyberBrain, audit)</option>
-            <option value="consultance" data-i18n="contact.form.opt3">Conseil digital</option>
-            <option value="autre" data-i18n="contact.form.opt4">Autre / je ne sais pas encore</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="message" data-i18n="contact.form.message">Votre message</label>
-          <textarea id="message" name="message" rows="4" required></textarea>
-        </div>
-        <!-- Honeypot anti-spam&nbsp;: invisible pour les humains, seuls les robots le remplissent. -->
-        <div class="form-row" aria-hidden="true" style="position: absolute; left: -9999px;">
-          <label for="website">Site web</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-        <button type="submit" class="btn btn-primary btn-block"><span data-i18n="contact.form.submit">Envoyer la demande</span></button>
-        <p class="form-note" id="formNote" role="status"></p>
-      </form>
     </div>
   </section>
 
@@ -494,10 +374,10 @@
     </a>
     <nav class="footer-nav" aria-label="Pied de page">
       <a href="#solutions" data-i18n="nav.demos">Solutions</a>
-      <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Tarifs</a>
       <a href="#apropos" data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
       <a href="https://www.linkedin.com/company/forgesafeds/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
   </div>
@@ -505,7 +385,6 @@
     <p class="footer-legal">
       <span>&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd</span>
       <span><span data-i18n="footer.registered">Immatriculée en Angleterre et au pays de Galles, n°</span> 17546591</span>
-      <span>128, City Road, London, EC1V 2NX, UNITED KINGDOM</span>
     </p>
     <p class="footer-links">
       <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a>
@@ -519,7 +398,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="js/tarifs.js"></script>
 <script src="js/i18n.js"></script>
-<script src="js/estimation.js"></script>
 <script src="js/consent.js"></script>
 <script src="js/main.js"></script>
 </body>

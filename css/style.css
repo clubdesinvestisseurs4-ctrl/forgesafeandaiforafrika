@@ -364,7 +364,7 @@ html[lang="en"] .soft-name .soft-kind { margin: 18px 0 0; font-size: 1.1rem; }
 .ticks li { padding: 15px 0; border-bottom: 1px solid var(--line); font-weight: 550; }
 
 /* =============== TARIFS =============== */
-.tarifs { padding: 180px 0 0; }
+.tarifs { padding: calc(var(--header-h) + 96px) 0 150px; }
 .tarifs .sec-head { margin-bottom: 84px; }
 .tarif { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
 .tarif + .tarif { margin-top: 88px; }
@@ -463,9 +463,28 @@ html:not(.js) .calc, html:not(.js) .tarif-tools { display: none; }
 .trust li { font-size: 1.4rem; font-weight: 650; letter-spacing: -0.025em; }
 
 /* =============== CONTACT =============== */
-.contact { padding: 170px 0 150px; }
+.contact { padding: calc(var(--header-h) + 96px) 0 110px; }
+
+/* Le plan du siège : le repère est au centre de l'image, l'adresse posée dessus. */
+.plan { padding: 0 0 130px; }
+.plan > .container { position: relative; }
+.plan-map { position: relative; height: 540px; border-radius: var(--r-lg); overflow: hidden; background: #eef0f4; box-shadow: inset 0 0 0 1px var(--line); }
+.plan-map img { width: 100%; height: 100%; object-fit: cover; }
+.plan-pin { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -56px 0 0 -23px; border-radius: 50% 50% 50% 4px; background: var(--navy); transform: rotate(-45deg); box-shadow: -10px 12px 22px -6px rgba(var(--ink-rgb), 0.45); }
+.plan-pin::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--gold); }
+.plan-src { position: absolute; right: 0; bottom: 0; padding: 5px 14px 6px; border-radius: 12px 0 0 0; background: rgba(255, 255, 255, 0.88); font-size: 0.78rem; color: var(--ink-2); }
+.plan-card { position: absolute; left: calc(var(--gutter) + 32px); bottom: 32px; width: 370px; padding: 34px 34px 28px; border-radius: 22px; background: var(--white); box-shadow: var(--shadow-screen); }
+.plan-card h2 { font-family: var(--serif); font-weight: 500; font-size: 2.1rem; letter-spacing: -0.032em; line-height: 1.05; }
+.plan-card address { margin: 16px 0 24px; font-style: normal; font-size: 1.06rem; line-height: 1.6; color: var(--ink-2); }
+.plan-card p { margin-top: 22px; font-size: 0.88rem; color: var(--ink-3); text-wrap: balance; }
+
+/* Fin de l'accueil : l'invitation à écrire. */
+.fin { padding: 170px 0 150px; }
+.fin-inner { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 40px 80px; }
+.fin-side p { max-width: 26em; font-size: 1.2rem; color: var(--ink-2); text-wrap: balance; }
+.fin-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; }
-.contact-lead { margin: 28px 0 32px; font-size: 1.15rem; color: var(--ink-2); max-width: 28em; }
+.contact-lead { margin: 28px 0 32px; font-size: 1.15rem; color: var(--ink-2); max-width: 28em; text-wrap: balance; }
 .contact-mail { display: grid; gap: 4px; margin-top: 56px; font-size: 0.95rem; color: var(--ink-3); }
 .contact-mail a { width: fit-content; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; overflow-wrap: anywhere; }
 .contact-form { padding: 40px; border-radius: var(--r-lg); background: var(--white); box-shadow: var(--shadow-screen); }
@@ -756,7 +775,7 @@ label.cc-cat { cursor: pointer; }
   .trade-text strong { font-size: 2rem; margin-bottom: 4px; }
   .trade + .trade { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .sec-head { grid-template-columns: 1fr; margin-bottom: 56px; }
-  .soft-item, .conseil-grid, .trajets-grid, .contact-inner { grid-template-columns: 1fr; }
+  .soft-item, .conseil-grid, .trajets-grid, .contact-inner, .fin-inner { grid-template-columns: 1fr; }
   .shot { height: 78vw; min-height: 0; max-height: 600px; transform: perspective(1600px) rotateX(5deg) rotateY(-10deg); }
   .trajets-text { order: -1; }
   .hub { grid-template-columns: 1fr 1fr; gap: 44px 32px; }
@@ -808,7 +827,8 @@ label.cc-cat { cursor: pointer; }
   .night-facts dt { font-size: 3rem; }
   .night-facts dd { margin: 0; }
 
-  .conseil, .trajets, .tarifs, .about { padding-top: 110px; }
+  .conseil, .trajets, .about { padding-top: 110px; }
+  .tarifs { padding: calc(var(--header-h) + 64px) 0 96px; }
   .conseil-grid, .trajets-grid { gap: 40px; }
   .web-url { transform: none; font-size: 0.74rem; }
   .nets { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; padding: 26px 4px 0; }
@@ -843,7 +863,13 @@ label.cc-cat { cursor: pointer; }
   .trust { margin-top: 64px; }
   .trust li { font-size: 1.2rem; }
   .trust ul { gap: 6px 24px; }
-  .contact { padding: 110px 0 96px; }
+  .contact { padding: calc(var(--header-h) + 64px) 0 72px; }
+  .plan { padding-bottom: 88px; }
+  .plan-map { height: 340px; }
+  .plan-card { position: relative; left: 0; bottom: 0; width: auto; margin: -44px 12px 0; padding: 28px 24px 24px; }
+  .plan-src { bottom: 44px; border-radius: 12px 0 0 12px; }
+  .fin { padding: 110px 0 96px; }
+  .fin-actions .btn { flex: 1 1 100%; }
   .contact-inner { gap: 48px; }
   .contact-mail { margin-top: 36px; }
   .contact-mail a { font-size: 1.12rem; }

@@ -1,5 +1,5 @@
 /* =========================================================
-   CALCULATEUR DE TOTAL (section #estimation)
+   CALCULATEUR DE TOTAL (pricing.html, section #estimation)
    Les prix et la TVA viennent de js/tarifs.js, les textes de js/i18n.js.
    Tous les calculs se font en pence, pour éviter les erreurs d'arrondi.
    ========================================================= */
@@ -75,6 +75,7 @@
     }));
     vide.hidden = choix.length > 0;
     envoyer.hidden = choix.length === 0;
+    if (choix[0]) envoyer.href = `contact.html?service=${choix[0].service}&devis=1`;
     note.textContent = t(!T.TVA.active ? "calc.note.sanstva" : horsRU() ? "calc.note.hors" : "calc.note");
     picks.forEach((p) => p.classList.toggle("is-on", p.querySelector('input[type="checkbox"]').checked));
   }
@@ -97,19 +98,13 @@
   });
   calc.querySelectorAll('input[name="calc-pays"]').forEach((r) => r.addEventListener("change", afficher));
 
-  // « Demander ce devis » : le formulaire reçoit le détail, sans écraser un message déjà écrit
+  // « Demander ce devis » : le détail est gardé le temps de la visite, la page contact le recopie
   envoyer.addEventListener("click", () => {
     const { choix, totaux } = calculer();
-    const service = document.getElementById("service");
-    const message = document.getElementById("message");
-    if (service && choix[0]) service.value = choix[0].service;
-    if (message && (!message.value.trim() || message.dataset.auto === message.value)) {
-      const liste = choix.map((c) => (c.detail ? `${c.nom} (${c.detail})` : c.nom)).join(", ");
-      const sommes = totaux.map((x) => `${argent(x.ttc)} ${t("calc.msg." + x.rythme)}`).join(" + ");
-      const taxe = T.TVA.active ? " " + t(horsRU() ? "calc.msg.hors" : "calc.msg.ttc") : "";
-      message.value = t("calc.msg").replace("{liste}", liste).replace("{sommes}", sommes + taxe);
-      message.dataset.auto = message.value;
-    }
+    const liste = choix.map((c) => (c.detail ? `${c.nom} (${c.detail})` : c.nom)).join(", ");
+    const sommes = totaux.map((x) => `${argent(x.ttc)} ${t("calc.msg." + x.rythme)}`).join(" + ");
+    const taxe = T.TVA.active ? " " + t(horsRU() ? "calc.msg.hors" : "calc.msg.ttc") : "";
+    try { sessionStorage.setItem("forgesafe-devis", t("calc.msg").replace("{liste}", liste).replace("{sommes}", sommes + taxe)); } catch (err) {}
   });
 
   calc.querySelector(".calc-where").hidden = !T.TVA.active;

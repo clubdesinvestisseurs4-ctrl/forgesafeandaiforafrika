@@ -187,6 +187,15 @@
 
       "team.cert_label": "Nos experts sont certifiés",
 
+      "contact.write": "Nous écrire",
+      "contact.meta.title": "Contact | ForgeSafe",
+      "contact.meta.description": "Écrivez à ForgeSafe ou réservez un appel de 15 minutes. Siège social : 128 City Road, Londres.",
+      "plan.title": "Siège social",
+      "plan.country": "Royaume-Uni",
+      "plan.open": "Ouvrir dans Google Maps",
+      "plan.alt": "Plan du quartier : 128 City Road, près d’Old Street, à Londres",
+      "pricing.meta.title": "Tarifs | ForgeSafe",
+      "pricing.meta.description": "Les prix de ForgeSafe : logiciels de gestion, cybersécurité, site web et contenu. Cochez ce qu’il vous faut et calculez votre total.",
       "contact.or": "Ou écrivez-nous directement",
       "contact.title": "Dites-nous ce qu’il vous faut.",
       "contact.lead": "Quelques lignes suffisent. Nous répondons généralement sous 24 à 48 h.",
@@ -440,6 +449,15 @@
 
       "team.cert_label": "Our experts are certified in",
 
+      "contact.write": "Write to us",
+      "contact.meta.title": "Contact | ForgeSafe",
+      "contact.meta.description": "Write to ForgeSafe or book a 15-minute call. Registered office: 128 City Road, London.",
+      "plan.title": "Registered office",
+      "plan.country": "United Kingdom",
+      "plan.open": "Open in Google Maps",
+      "plan.alt": "Street map: 128 City Road, near Old Street, London",
+      "pricing.meta.title": "Pricing | ForgeSafe",
+      "pricing.meta.description": "ForgeSafe prices: business software, cybersecurity, websites and content. Tick what you need and work out your total.",
       "contact.or": "Or write to us directly",
       "contact.title": "Tell us what you need.",
       "contact.lead": "A few lines are enough. We usually reply within 24 to 48 hours.",

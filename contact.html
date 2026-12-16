@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="contact.meta.title">Contact | ForgeSafe</title>
+<meta name="description" content="Écrivez à ForgeSafe ou réservez un appel de 15 minutes. Siège social : 128 City Road, Londres." data-i18n-attr="content:contact.meta.description">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Contact ForgeSafe">
+<meta property="og:description" content="Write to us or book a 15-minute call. Registered office: 128 City Road, London.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forgesafeds.org/contact">
+<meta property="og:image" content="https://forgesafeds.org/assets/images/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ForgeSafe: we build your software, and we keep it safe.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="ForgeSafe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#top" data-i18n="a11y.skip">Aller au contenu</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
+      </span>
+      <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Tarifs</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
+      <a href="contact.html" data-i18n="nav.contact" class="is-current" aria-current="page">Contact</a>
+    </nav>
+
+    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Choix de la langue / Language switch">
+      <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.toggle.open" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact">
+    <div class="container contact-inner">
+      <div class="contact-text">
+        <h1 class="h-xxl" data-i18n="contact.title">Dites-nous ce qu’il vous faut.</h1>
+        <p class="contact-lead" data-i18n="contact.lead">Quelques lignes suffisent. Nous répondons généralement sous 24 à 48 h.</p>
+        <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-line" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+        <p class="contact-mail"><span data-i18n="contact.or">Ou écrivez-nous directement</span><a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a></p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="name" data-i18n="contact.form.name">Nom complet</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label for="email" data-i18n="contact.form.email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="form-row">
+          <label for="service" data-i18n="contact.form.service">Service souhaité</label>
+          <select id="service" name="service">
+            <option value="gestion" data-i18n="contact.form.opt1">Logiciel de gestion</option>
+            <option value="cybersecurite" data-i18n="contact.form.opt2">Cybersécurité (CyberBrain, audit)</option>
+            <option value="consultance" data-i18n="contact.form.opt3">Conseil digital</option>
+            <option value="autre" data-i18n="contact.form.opt4">Autre / je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="message" data-i18n="contact.form.message">Votre message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <!-- Honeypot anti-spam&nbsp;: invisible pour les humains, seuls les robots le remplissent. -->
+        <div class="form-row" aria-hidden="true" style="position: absolute; left: -9999px;">
+          <label for="website">Site web</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block"><span data-i18n="contact.form.submit">Envoyer la demande</span></button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= PLAN : image servie par le site, donc aucun cookie de Google ================= -->
+  <section class="plan" aria-labelledby="planTitle">
+    <div class="container">
+      <div class="plan-map">
+        <img src="assets/images/plan-londres.webp" alt="Plan du quartier : 128 City Road, près d’Old Street, à Londres" data-i18n-attr="alt:plan.alt" width="2560" height="1120" loading="lazy">
+        <span class="plan-pin" aria-hidden="true"></span>
+        <a class="plan-src" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap</a>
+      </div>
+      <div class="plan-card">
+        <h2 id="planTitle" data-i18n="plan.title">Siège social</h2>
+        <address>ForgeSafe Security &amp; Digital Solutions&nbsp;Ltd<br>128 City Road<br>London EC1V 2NX<br><span data-i18n="plan.country">Royaume-Uni</span></address>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=128+City+Road%2C+London+EC1V+2NX" target="_blank" rel="noopener"><span data-i18n="plan.open">Ouvrir dans Google Maps</span></a>
+        <p><span data-i18n="footer.registered">Immatriculée en Angleterre et au pays de Galles, n°</span> 17546591</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-top">
+    <a href="index.html" class="brand brand-footer">
+      <span class="brand-mark">
+        <img src="assets/images/logo-icon.png" alt="" width="25" height="32">
+      </span>
+      <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
+    </a>
+    <nav class="footer-nav" aria-label="Pied de page">
+      <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Tarifs</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <a href="https://www.linkedin.com/company/forgesafeds/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p class="footer-legal">
+      <span>&copy; <span id="year">2026</span> ForgeSafe Security &amp; Digital Solutions Ltd</span>
+      <span><span data-i18n="footer.registered">Immatriculée en Angleterre et au pays de Galles, n°</span> 17546591</span>
+    </p>
+    <p class="footer-links">
+      <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a>
+      <a href="/confidentialite" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacy.href">Politique de confidentialité</a>
+      <button type="button" class="cookie-link" data-cc-open data-i18n="footer.cookies">Gérer les cookies</button>
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/consent.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

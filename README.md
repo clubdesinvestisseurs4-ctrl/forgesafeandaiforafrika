@@ -1,6 +1,6 @@
 # ForgeSafe Security & Digital Solutions LTD — site vitrine
 
-Site vitrine one-page (HTML/CSS/JS statique, sans build) présentant les trois
+Site vitrine (HTML/CSS/JS statique, sans build) présentant les trois
 métiers : logiciels de gestion, cybersécurité, conseil digital.
 
 ## Structure
@@ -8,8 +8,11 @@ métiers : logiciels de gestion, cybersécurité, conseil digital.
 ```
 index.html          Page d'accueil : hero (titre, les trois métiers et leur premier prix),
                      solutions (#solutions : Kuwepo, CookAfrica, ERP), CyberBrain (#cybersecurite),
-                     conseil digital (#conseil), Trajets CI (#trajets-ci), tarifs (#tarifs),
-                     à propos (#apropos), contact (#contact), footer
+                     conseil digital (#conseil), Trajets CI (#trajets-ci), à propos (#apropos),
+                     invitation à écrire, footer. Les anciens liens #tarifs et #contact renvoient
+                     vers les deux pages ci-dessous.
+pricing.html         Page tarifs : la grille des prix et le calculateur (#estimation)
+contact.html         Page contact : formulaire, appel de 15 minutes, siège social et plan
 carrieres.html       Page carrières : culture, postes ouverts (vide pour l'instant, candidature
                      spontanée en CTA), processus de recrutement. Mêmes header/footer/i18n qu'index.html.
 confidentialite.html Politique de confidentialité (FR), privacy.html en est la version anglaise
@@ -42,12 +45,12 @@ Puis ouvrir `http://localhost:5500`.
 ## Tarifs
 
 Tous les montants sont dans `js/tarifs.js`, et seulement là : changer un nombre met à jour le hero, les
-solutions et la grille `#tarifs`, en français et en anglais. `0` affiche « Offert », `null` affiche
+solutions et la page `pricing.html`, en français et en anglais. `0` affiche « Offert », `null` affiche
 « Sur devis », `an` ajoute le prix à l'année. Les prix sont des points de départ (« dès »), en livres sterling.
 
-Prix fixés par le fondateur le 2026-12-16 : Kuwepo 2,99 £ par employé et par mois, gestion de restaurant
+Prix fixés par le fondateur le 2026-12-16 : Kuwepo 5,99 £ par employé et par mois, gestion de restaurant
 49,99 £ par mois ou 524,99 £ par an, ERP 37,99 £ par mois ou 409,99 £ par an, logiciel sur mesure 3 299 £,
-CyberBrain Poste 5,99 £ par ordinateur et par mois, audit 700 £, site web 1 500 £, contenu 390 £ par mois.
+CyberBrain Poste 8,99 £ par ordinateur et par mois, audit 700 £, site web 1 800 £, contenu 390 £ par mois.
 Le scan gratuit et le boîtier sur devis reprennent la page de CyberBrain.
 
 **TVA : aucune.** ForgeSafe n'est pas enregistrée à la TVA britannique (confirmé par le fondateur le
@@ -107,9 +110,12 @@ De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des
 
 ## À personnaliser avant mise en ligne
 
-- **Coordonnées** (`index.html`, section `#contact`) : email réel renseigné (2026-10-03). Pas de
-  téléphone ni d'adresse affichés pour le moment (retirés à la demande du fondateur) ; à réintroduire si
-  besoin.
+- **Coordonnées** (`contact.html`) : email réel renseigné (2026-10-03), pas de téléphone. L'adresse du siège
+  n'est plus dans le footer (demande du fondateur, 2026-12-16) ; elle est sur la page contact et dans la
+  politique de confidentialité, car une société britannique doit l'afficher sur son site.
+- **Plan du siège** (`assets/images/plan-londres.webp`) : image servie par le site, centrée sur l'adresse, donc
+  sans cookie ni appel à Google. Données OpenStreetMap : garder la mention « © OpenStreetMap ». Si l'adresse
+  change, refaire l'image et le lien Google Maps.
 - **Vidéos de démonstration** (`index.html`, section `#solutions`) : chaque bouton porte `data-video` (le
   fichier mp4) et `data-poster`. La vidéo n'est chargée qu'au clic, dans la fenêtre `#player`.
 - **Formulaire de contact** (`js/main.js`) : envoyé en POST à `https://cyberbrain-api.onrender.com/public/contact`

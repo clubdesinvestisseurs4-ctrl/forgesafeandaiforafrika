@@ -19,19 +19,19 @@
 
   const TARIFS = {
     // Logiciels de gestion
-    kuwepo:     { prix: 2.99, unite: "employe" },
+    kuwepo:     { prix: 5.99, unite: "employe" },
     restaurant: { prix: 49.99, unite: "mois", an: 524.99 },
     erp:        { prix: 37.99, unite: "mois", an: 409.99 },
     surmesure:  { prix: 3299 },
 
     // Cybersécurité
     scan:       { prix: 0 },
-    poste:      { prix: 5.99, unite: "poste" },
+    poste:      { prix: 8.99, unite: "poste" },
     boitier:    { prix: null },
     audit:      { prix: 700 },
 
     // Conseil digital
-    site:       { prix: 1500 },
+    site:       { prix: 1800 },
     contenu:    { prix: 390, unite: "mois" },
     outils:     { prix: null },
   };

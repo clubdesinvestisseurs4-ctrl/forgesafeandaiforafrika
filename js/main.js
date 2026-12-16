@@ -178,19 +178,28 @@
     });
   }
 
-  /* ---------- Un prix cliqué prépare le formulaire ---------- */
-  document.querySelectorAll('a[href="#contact"][data-service]').forEach((link) => {
-    link.addEventListener("click", () => {
-      const service = document.getElementById("service");
-      const message = document.getElementById("message");
-      if (service) service.value = link.dataset.service;
+  /* ---------- Page contact : le formulaire est préparé quand on vient d'un prix (?offre=) ou du
+     calculateur (?devis=, détail gardé le temps de la visite) ---------- */
+  const service = document.getElementById("service");
+  const message = document.getElementById("message");
+  if (service && message) {
+    const demande = new URLSearchParams(window.location.search);
+    const voulu = demande.get("service");
+    if (Array.from(service.options).some((o) => o.value === voulu)) service.value = voulu;
+    const offre = /^pricing\.[a-z]+$/.test(demande.get("offre") || "") ? demande.get("offre") : "";
+    let devis = "";
+    if (demande.has("devis")) { try { devis = sessionStorage.getItem("forgesafe-devis") || ""; } catch (e) {} }
+    const preparer = () => {
+      const nom = offre ? t(offre, offre) : "";
+      const texte = devis || (nom && nom !== offre ? t("contact.about", "").replace("{offre}", nom) : "");
       // On ne touche jamais à un message déjà écrit par le visiteur.
-      if (message && link.dataset.offre && (!message.value.trim() || message.dataset.auto === message.value)) {
-        message.value = t("contact.about", "").replace("{offre}", t(link.dataset.offre, ""));
-        message.dataset.auto = message.value;
-      }
-    });
-  });
+      if (!texte || (message.value.trim() && message.dataset.auto !== message.value)) return;
+      message.value = texte;
+      message.dataset.auto = texte;
+    };
+    preparer();
+    document.addEventListener("forgesafe:lang", preparer);
+  }
 
   /* ---------- Pages légales : sommaire construit à partir des titres ---------- */
   const toc = document.querySelector(".legal-toc");
