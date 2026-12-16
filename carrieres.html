@@ -6,21 +6,26 @@
 <title data-i18n="careers.meta.title">Carrières | ForgeSafe Security &amp; Digital Solutions</title>
 <meta name="description" content="Rejoignez ForgeSafe Security & Digital Solutions. Découvrez notre culture, notre façon de recruter, et envoyez-nous une candidature spontanée." data-i18n-attr="content:careers.meta.description">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="ForgeSafe : carrières">
-<meta property="og:description" content="Aucun poste ouvert pour le moment, mais nous sommes toujours curieux de rencontrer des talents.">
+<meta property="og:title" content="Careers at ForgeSafe">
+<meta property="og:description" content="No open roles right now, but we are always curious to meet talented people.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://forgesafeds.org/assets/images/logo-full.png">
+<meta property="og:image" content="https://forgesafeds.org/assets/images/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ForgeSafe: we build your software, and we keep it safe.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="ForgeSafe">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <a class="skip-link" href="#top" data-i18n="a11y.skip">Aller au contenu</a>
-<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="header">
@@ -33,14 +38,14 @@
     </a>
 
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-      <a href="index.html#services" data-i18n="nav.services">Services</a>
       <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="index.html#tarifs" data-i18n="nav.pricing">Tarifs</a>
       <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers" class="is-current" aria-current="page">Carrières</a>
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
     </nav>
 
-    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
 
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Choix de la langue / Language switch">
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
@@ -58,11 +63,11 @@
   <!-- ================= EN-TÊTE DE PAGE ================= -->
   <section class="page-hero">
     <div class="container">
-      <p class="page-crumb reveal"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-briefcase"/></svg></span><span data-i18n="careers.hero.eyebrow">Carrières</span></p>
+      <p class="page-crumb reveal"><span data-i18n="careers.hero.eyebrow">Carrières</span></p>
       <h1 class="page-title section-title" data-i18n="careers.hero.title">Construisez avec nous les outils numériques de demain.</h1>
-      <p class="page-lead reveal" data-i18n="careers.hero.lead">Nous sommes une équipe restreinte, directement impliquée dans chaque projet, de la conception au déploiement chez le client. Si cette façon de travailler vous parle, nous voulons vous rencontrer, même sans poste ouvert aujourd'hui.</p>
+      <p class="page-lead reveal" data-i18n="careers.hero.lead">Nous sommes une équipe restreinte, directement impliquée dans chaque projet, de la conception au déploiement chez le client. Si cette façon de travailler vous parle, nous voulons vous rencontrer, même sans poste ouvert aujourd’hui.</p>
       <div class="page-actions reveal">
-        <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-mail"/></svg><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
+        <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
         <a href="#postes" class="btn btn-line magnetic"><span data-i18n="careers.jobs.title">Postes ouverts</span></a>
       </div>
     </div>
@@ -77,19 +82,16 @@
 
       <div class="why-grid">
         <article class="why-card reveal">
-          <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-target"/></svg></span>
           <h3 data-i18n="careers.why.card1.title">Un impact concret et visible</h3>
-          <p data-i18n="careers.why.card1.desc">Nos outils tournent en production chez nos clients dès les premières semaines. Vous voyez directement l'effet de votre travail sur le terrain, pas seulement dans un backlog.</p>
+          <p data-i18n="careers.why.card1.desc">Nos outils tournent en production chez nos clients dès les premières semaines. Vous voyez directement l’effet de votre travail sur le terrain, pas seulement dans un backlog.</p>
         </article>
         <article class="why-card reveal">
-          <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-people"/></svg></span>
           <h3 data-i18n="careers.why.card2.title">Une équipe restreinte, responsabilisante</h3>
           <p data-i18n="careers.why.card2.desc">Pas de hiérarchie lourde. Chacun porte ses projets de bout en bout, échange directement avec les clients, et voit ses décisions compter réellement.</p>
         </article>
         <article class="why-card reveal">
-          <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-apps"/></svg></span>
           <h3 data-i18n="careers.why.card3.title">Des sujets variés, un terrain exigeant</h3>
-          <p data-i18n="careers.why.card3.desc">Gestion d'activités, cybersécurité, IA, consultance&nbsp;: vous touchez à plusieurs disciplines, sur des infrastructures où la connectivité et le contexte imposent de vraies contraintes d'ingénierie.</p>
+          <p data-i18n="careers.why.card3.desc">Gestion d’activités, cybersécurité, conseil digital&nbsp;: vous touchez à plusieurs disciplines, sur des infrastructures où la connectivité et le contexte imposent de vraies contraintes d’ingénierie.</p>
         </article>
       </div>
     </div>
@@ -100,16 +102,15 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title" data-i18n="careers.jobs.title">Postes ouverts</h2>
-        <p class="section-lead reveal" data-i18n="careers.jobs.lead">L'état actuel, en toute transparence.</p>
+        <p class="section-lead reveal" data-i18n="careers.jobs.lead">L’état actuel, en toute transparence.</p>
       </div>
 
       <div class="jobs-empty reveal">
-        <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-briefcase"/></svg></span>
         <div>
           <h3 data-i18n="careers.jobs.empty.title">Aucun poste ouvert pour le moment</h3>
-          <p data-i18n="careers.jobs.empty.desc">Notre équipe est encore petite et nous recrutons rarement, mais toujours avec soin. Quand un poste s'ouvrira, il sera publié ici en premier. En attendant, une candidature spontanée reste le meilleur moyen d'entrer en contact avec nous.</p>
+          <p data-i18n="careers.jobs.empty.desc">Notre équipe est encore petite et nous recrutons rarement, mais toujours avec soin. Quand un poste s’ouvrira, il sera publié ici en premier. En attendant, une candidature spontanée reste le meilleur moyen d’entrer en contact avec nous.</p>
           <div class="jobs-empty-actions">
-            <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-mail"/></svg><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
+            <a href="mailto:enquiries@forgesafeds.org?subject=Candidature%20spontan%C3%A9e" class="btn btn-primary magnetic"><span data-i18n="careers.jobs.empty.cta1">Envoyer une candidature spontanée</span></a>
             <a href="index.html#contact" class="btn btn-line magnetic"><span data-i18n="careers.jobs.empty.cta2">Nous contacter</span></a>
           </div>
           <p class="jobs-empty-note" data-i18n="careers.jobs.empty.note">Joignez un bref message sur ce que vous aimeriez construire avec nous, et votre CV ou portfolio.</p>
@@ -140,7 +141,7 @@
         </li>
         <li class="step reveal">
           <h3 data-i18n="careers.process.step4.title">Décision rapide</h3>
-          <p data-i18n="careers.process.step4.desc">Nous revenons vers vous avec une réponse claire, dans un délai raisonnable, qu'il y ait un poste ouvert ou non.</p>
+          <p data-i18n="careers.process.step4.desc">Nous revenons vers vous avec une réponse claire, dans un délai raisonnable, qu’il y ait un poste ouvert ou non.</p>
         </li>
       </ol>
     </div>
@@ -158,8 +159,8 @@
       <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
     </a>
     <nav class="footer-nav" aria-label="Pied de page">
-      <a href="index.html#services" data-i18n="nav.services">Services</a>
       <a href="index.html#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="index.html#tarifs" data-i18n="nav.pricing">Tarifs</a>
       <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>

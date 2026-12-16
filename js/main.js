@@ -10,28 +10,22 @@
   const t = (key, fallback) => (window.forgesafeI18n ? window.forgesafeI18n.t(key) : fallback);
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- En-tête : bordure, masquage au défilement, barre de progression ---------- */
+  /* ---------- Barre flottante : elle se cache en descendant, revient en remontant ---------- */
   const header = document.getElementById("header");
-  const progressBar = document.getElementById("progressBar");
   const mainNav = document.getElementById("main-nav");
   let lastY = window.scrollY;
   const onScroll = () => {
     const y = window.scrollY;
     if (header) {
-      header.classList.toggle("scrolled", y > 12);
       const navOpen = mainNav && mainNav.classList.contains("open");
-      if (!navOpen && y > 320 && y > lastY + 4) header.classList.add("is-hidden");
-      else if (y < lastY - 4 || y <= 320) header.classList.remove("is-hidden");
-    }
-    if (progressBar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      if (!navOpen && y > 500 && y > lastY + 4) header.classList.add("is-hidden");
+      else if (y < lastY - 4 || y <= 500) header.classList.remove("is-hidden");
     }
     lastY = y;
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-  // Le focus clavier fait toujours réapparaître l'en-tête.
+  // Le focus clavier fait toujours réapparaître la barre.
   if (header) header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
 
   /* ---------- Menu mobile ---------- */
@@ -62,184 +56,141 @@
     navTargets.forEach((el) => spy.observe(el));
   }
 
-  /* ---------- Séquence d'ouverture ---------- */
-  // Les deux lignes du titre montent depuis leur cache, les étincelles du logo jaillissent
-  // au bout de la 1re ligne, puis les trois métiers et leurs solutions arrivent.
-  const heroTitle = document.querySelector(".hero-title");
+  /* ---------- Accueil : le titre, puis les trois métiers ---------- */
+  const hero = document.querySelector(".hero");
   const heroDone = () => root.classList.add("hero-done");
 
-  const splitWords = (el, wordClass) => {
-    const words = el.textContent.trim().split(/\s+/);
-    el.textContent = "";
-    words.forEach((w, i) => {
-      const span = document.createElement("span");
-      span.className = wordClass;
-      span.textContent = w;
-      el.appendChild(span);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
-    });
-    return Array.from(el.querySelectorAll("." + wordClass));
-  };
-
-  let sparks = null;
-  const placeSparks = () => {
-    if (!sparks || !heroTitle) return;
-    const firstLine = heroTitle.querySelector(".hero-line");
-    if (!firstLine) return;
-    const range = document.createRange();
-    range.selectNodeContents(firstLine);
-    const rects = range.getClientRects();
-    if (!rects.length) return;
-    const last = rects[rects.length - 1];
-    const box = heroTitle.getBoundingClientRect();
-    const fs = parseFloat(getComputedStyle(heroTitle).fontSize) || 60;
-    // Le coin bas-gauche des étincelles touche le point final, comme le marteau sur l'enclume.
-    sparks.style.left = `${last.right - box.left + fs * 0.02}px`;
-    sparks.style.top = `${last.top - box.top + last.height * 0.6 - fs * 0.72}px`;
-  };
-
-  if (heroTitle) {
-    sparks = document.createElement("span");
-    sparks.className = "sparks";
-    sparks.setAttribute("aria-hidden", "true");
-    sparks.innerHTML =
-      '<svg viewBox="0 0 40 40" width="100%" height="100%">' +
-      '<path d="M9 35 L32 30 L33 36 Z" fill="currentColor"/>' +
-      '<path d="M9 29 L27 10 L32 15 Z" fill="currentColor"/>' +
-      '<path d="M5 28 L7 3 L13 4 Z" fill="currentColor"/>' +
-      "</svg>";
-    heroTitle.appendChild(sparks);
-    // Position recalculée quand la largeur ou la langue change la longueur de la 1re ligne.
-    window.addEventListener("resize", placeSparks);
-    document.addEventListener("forgesafe:lang", () => requestAnimationFrame(placeSparks));
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSparks);
-  }
-
-  const runHero = () => {
-    if (!heroTitle) { heroDone(); return; }
-    placeSparks();
-    if (!animate) { heroDone(); return; }
-
-    const intro = document.querySelector(".hero-intro");
-    const trades = gsap.utils.toArray(".trade");
-    const lines = Array.from(heroTitle.querySelectorAll(".hero-line-i"));
-
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => { heroDone(); placeSparks(); } });
-    tl.set([...lines, intro, ...trades], { opacity: 1 });
-    tl.fromTo(lines, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.14, clearProps: "transform" });
-
-    if (sparks) {
-      const strokes = sparks.querySelectorAll("path");
-      tl.fromTo(strokes, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.06, ease: "back.out(3)" }, 0.55);
-    }
-
-    if (intro) tl.fromTo(intro.children, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, clearProps: "transform" }, "-=0.6");
-    if (trades.length) {
-      tl.fromTo(trades, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, clearProps: "transform" }, "-=0.6");
-      tl.fromTo(".trade-item", { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.035, clearProps: "transform" }, "-=0.6");
-    }
-  };
-
-  // On attend la police : les étincelles se placent sur la largeur réelle de la 1re ligne.
-  if (heroTitle && animate && document.fonts && document.fonts.ready) {
+  if (hero && animate) {
+    const play = () => {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: heroDone });
+      tl.fromTo(".hero-line", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.14, clearProps: "transform" }, 0)
+        .fromTo([".hero-lead", ".hero-actions"], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, clearProps: "transform" }, 0.4)
+        .fromTo(".trade", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, clearProps: "transform" }, 0.6);
+    };
+    // On attend la police pour que le titre ne saute pas pendant l'animation.
     let started = false;
-    const start = () => { if (!started) { started = true; runHero(); } };
-    document.fonts.ready.then(start);
+    const start = () => { if (!started) { started = true; play(); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
     setTimeout(start, 1200);
   } else {
-    runHero();
+    heroDone();
   }
 
-  /* ---------- Titres de section : les mots montent un par un ---------- */
-  if (animate) {
-    document.querySelectorAll(".section-title").forEach((title) => {
-      if (title.closest(".hero")) return;
-      const words = splitWords(title, "sw");
-      const inners = words.map((w) => {
-        const inner = document.createElement("span");
-        inner.className = "sw-i";
-        inner.textContent = w.textContent;
-        w.textContent = "";
-        w.appendChild(inner);
-        return inner;
+  /* ---------- Phrase : les mots passent du gris au noir au rythme du défilement ---------- */
+  const say = document.querySelector(".say-text");
+  if (say && animate) {
+    let st = null;
+    const build = () => {
+      if (st) { st.scrollTrigger.kill(); st.kill(); }
+      const bits = [];
+      Array.from(say.children).forEach((node) => {
+        if (node.tagName !== "SPAN") { bits.push(node); return; }
+        const words = node.textContent.trim().split(/\s+/);
+        node.replaceChildren(...words.flatMap((w, i) => {
+          const s = document.createElement("span");
+          s.className = "say-w";
+          s.textContent = w;
+          bits.push(s);
+          return i ? [" ", s] : [s];
+        }));
       });
-      gsap.fromTo(inners, { yPercent: 115 }, {
-        yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.05,
-        scrollTrigger: { trigger: title, start: "top 88%", once: true },
+      st = gsap.fromTo(bits, { opacity: 0.16 }, { opacity: 1, stagger: 0.5, duration: 1, ease: "none", scrollTrigger: { trigger: say, start: "top 82%", end: "bottom 52%", scrub: true } });
+    };
+    build();
+    // Le changement de langue réécrit les textes : on redécoupe.
+    document.addEventListener("forgesafe:lang", build);
+  }
+
+  /* ---------- Logiciels : une scène fixe, l'écran change avec le texte (en français seulement :
+     ces applications n'existent qu'en français, la version anglaise n'en montre pas les écrans) ---------- */
+  const soft = document.getElementById("soft");
+  const softStage = document.getElementById("softStage");
+  if (soft && softStage && "IntersectionObserver" in window) {
+    const items = Array.from(soft.querySelectorAll(".soft-item"));
+    const shots = items.map((item) => item.querySelector(".shot"));
+    const wide = window.matchMedia("(min-width: 961px) and (min-height: 600px)");
+    let spy = null;
+    const show = (i) => shots.forEach((s, n) => s.classList.toggle("is-on", n === i));
+    const arrange = () => {
+      if (spy) { spy.disconnect(); spy = null; }
+      const staged = wide.matches && root.lang !== "en";
+      soft.classList.toggle("is-staged", staged);
+      if (!staged) {
+        items.forEach((item, i) => item.appendChild(shots[i]));
+      } else {
+        shots.forEach((s) => softStage.appendChild(s));
+        show(0);
+        spy = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) show(items.indexOf(en.target)); });
+        }, { rootMargin: "-49% 0px -50% 0px" });
+        items.forEach((item) => spy.observe(item));
+      }
+      if (hasGSAP) ScrollTrigger.refresh();
+    };
+    arrange();
+    wide.addEventListener("change", arrange);
+    document.addEventListener("forgesafe:lang", arrange);
+  }
+
+  /* ---------- Vidéos de démonstration, dans une fenêtre ---------- */
+  const player = document.getElementById("player");
+  if (player && typeof player.showModal === "function") {
+    const video = player.querySelector("video");
+    document.querySelectorAll("[data-video]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        video.poster = btn.dataset.poster || "";
+        video.src = btn.dataset.video;
+        player.showModal();
+        video.play().catch(() => {});
       });
+    });
+    player.querySelector(".player-close").addEventListener("click", () => player.close());
+    player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
+    player.addEventListener("close", () => { video.pause(); video.removeAttribute("src"); video.load(); });
+  }
+
+  /* ---------- Rapport CyberBrain : il se remplit quand on arrive dessus ---------- */
+  const report = document.querySelector(".report");
+  if (report && animate) {
+    const arc = report.querySelector(".score-arc");
+    const tl = gsap.timeline({ scrollTrigger: { trigger: report, start: "top 72%", once: true } });
+    tl.fromTo(report.querySelectorAll(".chip"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.16, ease: "back.out(2)" }, 0.1)
+      .fromTo(arc, { attr: { "stroke-dashoffset": 213.6 } }, { attr: { "stroke-dashoffset": 81.2 }, duration: 1.3, ease: "power2.out" }, 0.1)
+      .fromTo(report.querySelector(".report-incident"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.8);
+  }
+
+  /* ---------- Trajets CI : les téléphones montent à des vitesses différentes ---------- */
+  const phones = document.querySelector(".phones");
+  if (phones && animate) {
+    [[".tel--l", 90], [".tel--m", 40], [".tel--r", 130]].forEach(([sel, y]) => {
+      gsap.fromTo(phones.querySelector(sel), { y }, { y: -y / 3, ease: "none", scrollTrigger: { trigger: phones, start: "top bottom", end: "bottom top", scrub: 0.4 } });
     });
   }
 
-  /* ---------- Apparition des blocs .reveal ---------- */
+  /* ---------- Pages secondaires : apparition des blocs .reveal ---------- */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  if (animate) {
-    gsap.set(revealEls, { opacity: 0, y: 28 });
+  if (animate && revealEls.length) {
+    gsap.set(revealEls, { opacity: 0, y: 24 });
     ScrollTrigger.batch(revealEls, {
-      start: "top 90%",
+      start: "top 92%",
       once: true,
       onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", overwrite: true }),
     });
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Services : panneaux qui s'empilent ---------- */
-  const panels = animate ? gsap.utils.toArray(".panel") : [];
-  if (panels.length) {
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 901px) and (min-height: 641px)", () => {
-      panels.forEach((panel, i) => {
-        const next = panels[i + 1];
-        if (!next) return;
-        gsap.fromTo(panel, { scale: 1, "--shade": 0 }, {
-          scale: 0.92, "--shade": 0.35, ease: "none",
-          scrollTrigger: { trigger: next, start: "top bottom", end: "top 30%", scrub: true },
-        });
-      });
-    });
-    panels.forEach((panel) => {
-      const items = panel.querySelectorAll(".panel-text > .tile, .panel-title, .panel-desc, .panel-list li, .panel-link");
-      gsap.fromTo(items, { y: 30, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: "power3.out",
-        scrollTrigger: { trigger: panel, start: "top 75%", once: true },
-      });
-      const img = panel.querySelector(".panel-visual img");
-      if (img) {
-        gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "top 20%", scrub: true } });
-      }
-      const bars = panel.querySelectorAll(".illu-bar, .illu-block");
-      if (bars.length) {
-        gsap.fromTo(bars, { scaleX: 0, transformOrigin: "0% 50%" }, {
-          scaleX: 1, duration: 0.9, stagger: 0.08, ease: "expo.out",
-          scrollTrigger: { trigger: panel, start: "top 65%", once: true },
-        });
-      }
-      const cells = panel.querySelectorAll(".scope-cell");
-      if (cells.length) {
-        gsap.fromTo(cells, { y: 24, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.7, stagger: 0.07, ease: "power3.out",
-          scrollTrigger: { trigger: panel, start: "top 65%", once: true },
-        });
+  /* ---------- Un prix cliqué prépare le formulaire ---------- */
+  document.querySelectorAll('a[href="#contact"][data-service]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const service = document.getElementById("service");
+      const message = document.getElementById("message");
+      if (service) service.value = link.dataset.service;
+      // On ne touche jamais à un message déjà écrit par le visiteur.
+      if (message && link.dataset.offre && (!message.value.trim() || message.dataset.auto === message.value)) {
+        message.value = t("contact.about", "").replace("{offre}", t(link.dataset.offre, ""));
+        message.dataset.auto = message.value;
       }
     });
-  }
-
-  /* ---------- CyberBrain : le rapport d'exemple se remplit comme une analyse ---------- */
-  const report = document.querySelector(".report");
-  if (report && animate) {
-    const rows = report.querySelectorAll(".checks li");
-    const chips = report.querySelectorAll(".chip");
-    const arc = report.querySelector(".score-arc");
-    const tl = gsap.timeline({ scrollTrigger: { trigger: report, start: "top 75%", once: true } });
-    tl.fromTo(rows, { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: "power3.out" })
-      .fromTo(chips, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.12, ease: "back.out(2.5)" }, 0.25);
-    if (arc) {
-      const full = parseFloat(arc.getAttribute("stroke-dasharray")) || 213.6;
-      const target = parseFloat(arc.getAttribute("stroke-dashoffset")) || 0;
-      tl.fromTo(arc, { attr: { "stroke-dashoffset": full } }, { attr: { "stroke-dashoffset": target }, duration: 1.2, ease: "power2.out" }, 0.6);
-    }
-    tl.fromTo(report.querySelectorAll(".report-score-row, .report-incident"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: "power3.out" }, 0.9);
-  }
+  });
 
   /* ---------- Pages légales : sommaire construit à partir des titres ---------- */
   const toc = document.querySelector(".legal-toc");
@@ -268,98 +219,6 @@
       heads.forEach((h) => tocSpy.observe(h));
     }
   }
-
-  /* ---------- Solutions : cartes en cascade, images en parallaxe ---------- */
-  if (animate) {
-    const solutions = gsap.utils.toArray(".solution");
-    if (solutions.length) {
-      gsap.set(solutions, { opacity: 0, y: 48 });
-      ScrollTrigger.batch(solutions, {
-        start: "top 88%",
-        once: true,
-        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "expo.out", overwrite: true }),
-      });
-    }
-    gsap.utils.toArray(".solution .demo-poster").forEach((img) => {
-      gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
-    });
-  }
-
-  /* ---------- Compteurs ---------- */
-  const counters = document.querySelectorAll(".stat-num[data-count]");
-  const animateCounter = (el) => {
-    const target = parseInt(el.dataset.count, 10) || 0;
-    const duration = 1400;
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      el.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * target));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if (!prefersReducedMotion && "IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((el) => { el.textContent = "0"; counterObserver.observe(el); });
-  }
-
-  /* ---------- Vidéos de démonstration : aperçu au survol, lecture au clic ---------- */
-  document.querySelectorAll(".demo-media").forEach((media) => {
-    const playBtn = media.querySelector(".play-btn");
-    const videoSrc = media.dataset.videoSrc;
-    if (!playBtn) return;
-
-    if (!videoSrc) {
-      playBtn.addEventListener("click", () => {
-        playBtn.disabled = true;
-        playBtn.setAttribute("aria-label", t("demos.soonAria", "Vidéo bientôt disponible"));
-      });
-      return;
-    }
-
-    let previewVideo = null;
-    if (isFinePointer && !prefersReducedMotion) {
-      media.addEventListener("mouseenter", () => {
-        if (!previewVideo) {
-          previewVideo = document.createElement("video");
-          previewVideo.src = videoSrc;
-          previewVideo.muted = true;
-          previewVideo.loop = true;
-          previewVideo.playsInline = true;
-          previewVideo.preload = "metadata";
-          previewVideo.classList.add("demo-preview");
-          media.insertBefore(previewVideo, playBtn);
-        }
-        media.classList.add("is-previewing");
-        previewVideo.currentTime = 0;
-        previewVideo.play().catch(() => {});
-      });
-      media.addEventListener("mouseleave", () => {
-        media.classList.remove("is-previewing");
-        if (previewVideo) previewVideo.pause();
-      });
-    }
-
-    playBtn.addEventListener("click", () => {
-      if (previewVideo) previewVideo.remove();
-      media.classList.remove("is-previewing");
-      const video = document.createElement("video");
-      video.src = videoSrc;
-      video.controls = true;
-      video.autoplay = true;
-      video.playsInline = true;
-      const poster = media.querySelector(".demo-poster");
-      if (poster) poster.remove();
-      playBtn.remove();
-      media.appendChild(video);
-      video.focus();
-    });
-  });
-
   /* ---------- Formulaire de contact ---------- */
   // Envoyé via l'API CyberBrain (Render), qui relaie vers enquiries@ par Resend. Si l'API ne
   // répond pas, on bascule sur un mailto pré-rempli pour ne jamais perdre une demande.
@@ -426,24 +285,6 @@
   /* ---------- Année du pied de page ---------- */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-
-  /* ---------- Boutons magnétiques ---------- */
-  if (isFinePointer && !prefersReducedMotion) {
-    document.querySelectorAll(".magnetic").forEach((btn) => {
-      const inner = btn.querySelector("span");
-      btn.addEventListener("mousemove", (e) => {
-        const rect = btn.getBoundingClientRect();
-        const relX = e.clientX - rect.left - rect.width / 2;
-        const relY = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${relX * 0.16}px, ${relY * 0.3}px)`;
-        if (inner) inner.style.transform = `translate(${relX * 0.08}px, ${relY * 0.14}px)`;
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "";
-        if (inner) inner.style.transform = "";
-      });
-    });
-  }
 
   // Les polices et images changent les hauteurs : on recalcule les déclencheurs une fois tout chargé.
   if (hasGSAP) window.addEventListener("load", () => ScrollTrigger.refresh());

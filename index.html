@@ -6,11 +6,18 @@
 <title data-i18n="meta.title">ForgeSafe | Logiciels de gestion, cybersécurité, conseil digital</title>
 <meta name="description" content="ForgeSafe construit vos logiciels de gestion et les sécurise. Pointage, restauration, comptabilité SYSCOHADA, cyberdéfense avec CyberBrain : déjà en production chez nos clients." data-i18n-attr="content:meta.description">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="ForgeSafe : on construit vos logiciels, et on les sécurise">
-<meta property="og:description" content="Logiciels de gestion, cybersécurité avec CyberBrain et conseil digital. Déjà en production chez nos clients.">
+<!-- Aperçu du lien (WhatsApp, LinkedIn…) : un seul pour tout le monde, donc en anglais. -->
+<meta property="og:title" content="ForgeSafe: we build your software, and we keep it safe">
+<meta property="og:description" content="Business software, cybersecurity with CyberBrain and digital consulting. Our services and their prices.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://forgesafeds.org/">
-<meta property="og:image" content="https://forgesafeds.org/assets/posters/cookafrica.jpg">
+<meta property="og:image" content="https://forgesafeds.org/assets/images/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ForgeSafe: we build your software, and we keep it safe.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="ForgeSafe">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <script>
@@ -20,13 +27,12 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <a class="skip-link" href="#top" data-i18n="a11y.skip">Aller au contenu</a>
-<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="header">
@@ -39,14 +45,14 @@
     </a>
 
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-      <a href="#services" data-nav data-i18n="nav.services">Services</a>
       <a href="#solutions" data-nav data-i18n="nav.demos">Solutions</a>
+      <a href="#tarifs" data-nav data-i18n="nav.pricing">Tarifs</a>
       <a href="#apropos" data-nav data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
       <a href="#contact" data-nav data-i18n="nav.contact">Contact</a>
     </nav>
 
-    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+    <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary btn-sm nav-book" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
 
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Choix de la langue / Language switch">
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
@@ -61,366 +67,366 @@
 
 <main id="top">
 
-  <!-- ================= HERO : qui on est, nos métiers, nos solutions ================= -->
+  <!-- ================= ACCUEIL&nbsp;: qui on est, les vrais écrans, les trois métiers ================= -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <h1 class="hero-title" id="hero-title">
-        <span class="hero-line"><span class="hero-line-i" data-i18n="hero.title.l1">On construit vos logiciels.</span></span>
-        <span class="hero-line"><span class="hero-line-i" data-i18n="hero.title.l2">Et on les sécurise.</span></span>
+        <span class="hero-line" data-i18n="hero.title.l1">On construit vos logiciels.</span>
+        <span class="hero-line" data-i18n="hero.title.l2">Et on les sécurise.</span>
       </h1>
-
-      <div class="hero-intro">
-        <p class="hero-lead" data-i18n="hero.lead">ForgeSafe réunit trois métiers : des logiciels de gestion sur mesure, la cybersécurité avec CyberBrain, notre centre de cyberdéfense, et le conseil digital. Nos outils tournent déjà chez nos clients, tous les jours.</p>
+      <div class="hero-row">
+        <p class="hero-lead" data-i18n="hero.lead">Logiciels de gestion, cybersécurité et conseil digital&nbsp;: une seule équipe, et des outils que nos clients utilisent déjà tous les jours.</p>
         <div class="hero-actions">
-          <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary magnetic" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="cta.book">Réserver 15 minutes</span></a>
-          <a href="#solutions" class="btn btn-line magnetic"><span data-i18n="hero.cta.primary">Voir nos solutions</span></a>
+          <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+          <a href="#tarifs" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
         </div>
       </div>
 
+    </div>
+
+    <div class="container">
       <div class="trades" aria-label="Nos métiers et nos solutions" data-i18n-attr="aria-label:trades.aria">
-
-        <article class="trade">
-          <div class="trade-head">
-            <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-board"/></svg></span>
-            <h2 class="trade-title"><a href="#gestion" data-i18n="trades.gestion.title">Logiciels de gestion</a></h2>
-          </div>
-          <p class="trade-desc" data-i18n="trades.gestion.desc">Des applications métiers et ERP construits autour de votre activité.</p>
-          <ul class="trade-list">
-            <li><a class="trade-item" href="#kuwepo"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-person-clock"/></svg></span><span><strong>Kuwepo</strong><small data-i18n="trades.gestion.i1">Pointage et paie</small></span></a></li>
-            <li><a class="trade-item" href="#cookafrica"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-food"/></svg></span><span><strong>CookAfrica</strong><small data-i18n="trades.gestion.i2">Gestion de restaurant</small></span></a></li>
-            <li><a class="trade-item" href="#erp"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-calculator"/></svg></span><span><strong>ERP SYSCOHADA</strong><small data-i18n="trades.gestion.i3">Comptabilité multi-société</small></span></a></li>
-          </ul>
-        </article>
-
-        <article class="trade">
-          <div class="trade-head">
-            <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-shield-check"/></svg></span>
-            <h2 class="trade-title"><a href="#cybersecurite" data-i18n="trades.cyber.title">Cybersécurité</a></h2>
-          </div>
-          <p class="trade-desc" data-i18n="trades.cyber.desc">On surveille vos systèmes, on corrige les failles et on riposte aux attaques.</p>
-          <ul class="trade-list">
-            <li><a class="trade-item" href="#cyberbrain"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-cyberbrain"/></svg></span><span><strong>CyberBrain</strong><small data-i18n="trades.cyber.i1">Centre de cyberdéfense (SOC)</small></span></a></li>
-            <li><a class="trade-item" href="#cybersecurite"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-doc-search"/></svg></span><span><strong data-i18n="trades.cyber.i2n">Audit de sécurité</strong><small data-i18n="trades.cyber.i2">Postes, réseau et site web</small></span></a></li>
-            <li><a class="trade-item" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-eye"/></svg></span><span><strong data-i18n="trades.cyber.i3n">Scan gratuit</strong><small data-i18n="trades.cyber.i3">Diagnostic de votre site web</small></span></a></li>
-          </ul>
-        </article>
-
-        <article class="trade">
-          <div class="trade-head">
-            <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-globe"/></svg></span>
-            <h2 class="trade-title"><a href="#conseil" data-i18n="trades.conseil.title">Conseil digital</a></h2>
-          </div>
-          <p class="trade-desc" data-i18n="trades.conseil.desc">Une présence en ligne et des outils internes qui tiennent la route.</p>
-          <ul class="trade-list">
-            <li><a class="trade-item" href="#conseil"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-laptop"/></svg></span><span><strong data-i18n="trades.conseil.i1n">Sites web</strong><small data-i18n="trades.conseil.i1">Création et refonte</small></span></a></li>
-            <li><a class="trade-item" href="#conseil"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-pen"/></svg></span><span><strong data-i18n="trades.conseil.i2n">Contenu</strong><small data-i18n="trades.conseil.i2">Aide à la création</small></span></a></li>
-            <li><a class="trade-item" href="#conseil"><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-toolbox"/></svg></span><span><strong data-i18n="trades.conseil.i3n">Outils internes</strong><small data-i18n="trades.conseil.i3">Organisation et processus</small></span></a></li>
-          </ul>
-        </article>
-
+        <a class="trade" href="#gestion">
+          <span class="trade-text">
+            <strong data-i18n="trades.gestion.title">Logiciels de gestion</strong>
+            <span data-i18n="trades.gestion.list">Kuwepo, CookAfrica, ERP SYSCOHADA</span>
+            <span class="price" data-price="kuwepo"></span>
+          </span>
+        </a>
+        <a class="trade" href="#cybersecurite">
+          <span class="trade-text">
+            <strong data-i18n="trades.cyber.title">Cybersécurité</strong>
+            <span data-i18n="trades.cyber.list">CyberBrain, audit, scan de votre site</span>
+            <span class="price" data-price="poste"></span>
+          </span>
+        </a>
+        <a class="trade" href="#conseil">
+          <span class="trade-text">
+            <strong data-i18n="trades.conseil.title">Conseil digital</strong>
+            <span data-i18n="trades.conseil.list">Sites web, contenu, outils internes</span>
+            <span class="price" data-price="contenu"></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ================= DÉJÀ LIVRÉ (bandeau défilant) ================= -->
-  <section class="ticker" aria-labelledby="ticker-title">
-    <p class="ticker-title" id="ticker-title"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="proof.title">Déjà livré, déjà utilisé</span></p>
-    <div class="ticker-track">
-      <ul class="ticker-list">
-        <li><strong>Kuwepo</strong><span data-i18n="proof.1">Pointage anti-fraude, déployé sur plusieurs sites</span></li>
-        <li><strong>CookAfrica</strong><span data-i18n="proof.2">Salle, cuisine, bar et caisse reliés, en production chaque jour</span></li>
-        <li><strong>ERP SYSCOHADA</strong><span data-i18n="proof.3">Comptabilité multi-société, consolidée automatiquement</span></li>
-        <li><strong>CyberBrain</strong><span data-i18n="proof.4">Surveillance, détection et riposte en temps réel</span></li>
-      </ul>
-      <ul class="ticker-list" aria-hidden="true">
-        <li><strong>Kuwepo</strong><span data-i18n="proof.1">Pointage anti-fraude, déployé sur plusieurs sites</span></li>
-        <li><strong>CookAfrica</strong><span data-i18n="proof.2">Salle, cuisine, bar et caisse reliés, en production chaque jour</span></li>
-        <li><strong>ERP SYSCOHADA</strong><span data-i18n="proof.3">Comptabilité multi-société, consolidée automatiquement</span></li>
-        <li><strong>CyberBrain</strong><span data-i18n="proof.4">Surveillance, détection et riposte en temps réel</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= SERVICES (panneaux qui s'empilent au défilement) ================= -->
-  <section class="services bg-stone" id="services">
+  <!-- ================= PHRASE&nbsp;: se remplit au défilement ================= -->
+  <section class="say" aria-label="Ce que font nos logiciels" data-i18n-attr="aria-label:say.aria">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title" data-i18n="services.title">Trois métiers, une seule équipe.</h2>
-        <p class="section-lead reveal" data-i18n="services.lead">Nous construisons, nous sécurisons, nous accompagnons : un seul interlocuteur, du premier échange au suivi après le déploiement.</p>
-      </div>
-
-      <div class="panels">
-
-        <article class="panel" id="gestion">
-          <div class="panel-text">
-            <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-board"/></svg></span>
-            <h3 class="panel-title" data-i18n="services.card1.title">Logiciels de gestion</h3>
-            <p class="panel-desc" data-i18n="services.card1.desc">Des applications métiers et ERP pensés pour votre réalité : gestion sur place ou à distance, plusieurs sites, plusieurs utilisateurs. De la prise de commande à la compta, en passant par les stocks et les RH.</p>
-            <ul class="panel-list">
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card1.li1">Applications métiers &amp; ERP sur mesure</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card1.li2">Gestion multi-sites, en ligne ou hors-ligne</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card1.li3">Tableaux de bord &amp; reporting en temps réel</span></li>
-            </ul>
-            <a class="text-link panel-link" href="#solutions" data-i18n="services.card1.link">Voir Kuwepo, CookAfrica et l'ERP</a>
-          </div>
-          <figure class="panel-visual">
-            <img src="assets/posters/erp.jpg" alt="" width="1280" height="720" loading="lazy">
-          </figure>
-        </article>
-
-        <article class="panel" id="cybersecurite">
-          <div class="panel-text">
-            <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-shield-check"/></svg></span>
-            <h3 class="panel-title" data-i18n="services.card2.title">Cybersécurité et cyberdéfense</h3>
-            <p class="panel-desc" data-i18n="services.card2.desc">Nous protégeons vos ordinateurs, vos serveurs et votre réseau avec CyberBrain, notre centre de cyberdéfense (SOC) clé en main. Il repère les failles, les corrige et riposte aux attaques ; nos experts confirment chaque incident et vous l'expliquent en langage clair.</p>
-            <ul class="panel-list">
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card2.li1">Surveillance en temps réel de vos postes, serveurs et réseau</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card2.li2">Audit de sécurité et scan gratuit de votre site web</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card2.li3">Riposte aux attaques, validée par un expert</span></li>
-            </ul>
-            <a class="text-link panel-link" href="https://cyberbrain.forgesafeds.org/fr" data-i18n-attr="href:links.cyberbrain" target="_blank" rel="noopener" data-i18n="services.card2.link">Découvrir CyberBrain</a>
-          </div>
-          <figure class="panel-visual">
-            <div class="scope">
-              <p class="scope-head"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-cyberbrain"/></svg><span data-i18n="scope.title">Ce que CyberBrain surveille</span></p>
-              <ul class="scope-grid">
-                <li class="scope-cell"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield-task"/></svg><span data-i18n="scope.1">Antivirus</span></li>
-                <li class="scope-cell"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield-lock"/></svg><span data-i18n="scope.2">Pare-feu et réglages</span></li>
-                <li class="scope-cell"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-arrow-sync"/></svg><span data-i18n="scope.3">Mises à jour et logiciels</span></li>
-                <li class="scope-cell"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-lock"/></svg><span data-i18n="scope.4">Connexions et comptes</span></li>
-                <li class="scope-cell"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-router"/></svg><span data-i18n="scope.5">Trafic réseau</span></li>
-                <li class="scope-cell"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-globe"/></svg><span data-i18n="scope.6">Votre site exposé sur Internet</span></li>
-              </ul>
-            </div>
-          </figure>
-        </article>
-
-        <article class="panel" id="conseil">
-          <div class="panel-text">
-            <span class="tile" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-globe"/></svg></span>
-            <h3 class="panel-title" data-i18n="services.card3.title">Conseil digital</h3>
-            <p class="panel-desc" data-i18n="services.card3.desc">Une présence digitale complète et cohérente : site web, contenu, outils internes. Nous vous aidons à structurer votre communication et vos processus pour gagner en efficacité et en crédibilité.</p>
-            <ul class="panel-list">
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card3.li1">Création de sites web &amp; présence digitale</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card3.li2">Aide à la création de contenu</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg><span data-i18n="services.card3.li3">Mise en place de systèmes de gestion interne</span></li>
-            </ul>
-            <a class="text-link panel-link" href="#contact" data-i18n="services.card3.link">Parler de votre présence digitale</a>
-          </div>
-          <figure class="panel-visual" aria-hidden="true">
-            <svg class="site-illu" viewBox="0 0 400 290" preserveAspectRatio="xMidYMid meet">
-              <rect x="1" y="1" width="398" height="288" rx="16" fill="#F5F4F0" stroke="#E3E1DA" stroke-width="2"/>
-              <path d="M1 40H399" stroke="#E3E1DA" stroke-width="2"/>
-              <circle cx="24" cy="21" r="5" fill="#CBC8BF"/>
-              <circle cx="42" cy="21" r="5" fill="#CBC8BF"/>
-              <circle cx="60" cy="21" r="5" fill="#CBC8BF"/>
-              <rect x="90" y="13" width="220" height="16" rx="8" fill="#FFFFFF" stroke="#E3E1DA"/>
-              <rect class="illu-bar" x="28" y="70" width="200" height="20" rx="4" fill="#13294B"/>
-              <rect class="illu-bar" x="28" y="98" width="148" height="20" rx="4" fill="#13294B"/>
-              <rect class="illu-bar" x="28" y="138" width="220" height="8" rx="4" fill="#CBC8BF"/>
-              <rect class="illu-bar" x="28" y="154" width="184" height="8" rx="4" fill="#CBC8BF"/>
-              <rect class="illu-bar" x="28" y="186" width="108" height="32" rx="8" fill="#13294B"/>
-              <rect class="illu-block" x="270" y="70" width="102" height="148" rx="12" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="2"/>
-              <rect class="illu-block" x="286" y="88" width="70" height="56" rx="8" fill="#FBF1DC"/>
-              <rect class="illu-bar" x="286" y="160" width="62" height="8" rx="4" fill="#CBC8BF"/>
-              <rect class="illu-bar" x="286" y="176" width="44" height="8" rx="4" fill="#CBC8BF"/>
-              <rect class="illu-bar" x="28" y="246" width="344" height="18" rx="6" fill="#ECEBE5"/>
-            </svg>
-          </figure>
-        </article>
-
-      </div>
+      <p class="say-text">
+        <span data-i18n="say.0">Nos logiciels</span>
+        <span data-i18n="say.1">prennent les commandes au restaurant,</span>
+        <span data-i18n="say.2">font pointer les équipes,</span>
+        <span data-i18n="say.3">tiennent la comptabilité et</span>
+        <span data-i18n="say.4">surveillent les ordinateurs de l’entreprise.</span>
+      </p>
     </div>
   </section>
 
-  <!-- ================= SOLUTIONS ================= -->
-  <section class="solutions" id="solutions">
+  <!-- ================= LOGICIELS DE GESTION ================= -->
+  <section class="soft-sec" id="solutions">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title" data-i18n="demos.title">Nos solutions, en production.</h2>
-        <p class="section-lead reveal" data-i18n="demos.lead">Un aperçu concret de ce qu'on construit : nos propres produits, et les systèmes livrés à nos clients.</p>
-      </div>
+      <header class="sec-head" id="gestion">
+        <h2 class="h-xl" data-i18n="demos.title">Nos solutions, en production.</h2>
+        <p class="sec-lead" data-i18n="demos.lead">Nos propres produits et les systèmes livrés à nos clients. Les écrans et les vidéos viennent des vraies applications.</p>
+      </header>
 
-      <div class="solutions-grid">
+      <div class="soft" id="soft">
+        <div class="soft-list">
 
-        <article class="solution solution--featured" id="kuwepo">
-          <div class="demo-media" data-video-src="assets/data-video-src/demo3.mp4">
-            <img class="demo-poster" src="assets/posters/kuwepo.jpg" alt="Aperçu de la démonstration : Kuwepo, pointage et gestion RH anti-fraude" data-i18n-attr="alt:demos.card1.alt" loading="lazy" width="1280" height="720">
-            <button class="play-btn" type="button" aria-label="Lire la démonstration vidéo" data-i18n-attr="aria-label:demos.playAria"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg></button>
-          </div>
-          <div class="solution-body">
-            <div class="solution-meta">
-              <span class="tag"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-person-clock"/></svg><span data-i18n="trades.gestion.title">Logiciels de gestion</span></span>
-              <span class="status status--own" data-i18n="demos.tag1">Notre produit</span>
-            </div>
-            <h3 data-i18n="demos.card1.title">Kuwepo : pointage &amp; RH anti-fraude</h3>
-            <p data-i18n="demos.card1.desc">Fini les feuilles de présence papier : chaque employé pointe avec son téléphone, en croisant QR du site, Wi-Fi de l'entreprise et reconnaissance faciale, impossible de pointer pour un collègue absent. La paie se calcule automatiquement en fin de mois. C'est Kuwepo, notre propre produit, déjà déployé sur plusieurs sites, pour plusieurs entreprises.</p>
-          </div>
-        </article>
-
-        <article class="solution" id="cookafrica">
-          <div class="demo-media" data-video-src="assets/data-video-src/demo1.mp4">
-            <img class="demo-poster" src="assets/posters/cookafrica.jpg" alt="Aperçu de la démonstration : gestion de restaurant CookAfrica" data-i18n-attr="alt:demos.card3.alt" loading="lazy" width="1280" height="720">
-            <button class="play-btn" type="button" aria-label="Lire la démonstration vidéo" data-i18n-attr="aria-label:demos.playAria"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg></button>
-          </div>
-          <div class="solution-body">
-            <div class="solution-meta">
-              <span class="tag"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-food"/></svg><span data-i18n="trades.gestion.title">Logiciels de gestion</span></span>
-              <span class="status status--live" data-i18n="demos.tag3">En production</span>
-            </div>
-            <h3 data-i18n="demos.card3.title">Gestion de restaurant pour CookAfrica</h3>
-            <p data-i18n="demos.card3.desc">Une commande prise en salle arrive instantanément en cuisine et au bar, chaque poste facture sa part, et tout se recoupe à la caisse sans ressaisie. C'est l'outil que CookAfrica utilise chaque jour en production.</p>
-          </div>
-        </article>
-
-        <article class="solution" id="erp">
-          <div class="demo-media" data-video-src="assets/data-video-src/demo2.mp4">
-            <img class="demo-poster" src="assets/posters/erp.jpg" alt="Aperçu de la démonstration : ERP comptable multi-société" data-i18n-attr="alt:demos.card2.alt" loading="lazy" width="1280" height="720">
-            <button class="play-btn" type="button" aria-label="Lire la démonstration vidéo" data-i18n-attr="aria-label:demos.playAria"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg></button>
-          </div>
-          <div class="solution-body">
-            <div class="solution-meta">
-              <span class="tag"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calculator"/></svg><span data-i18n="trades.gestion.title">Logiciels de gestion</span></span>
-              <span class="status">SYSCOHADA</span>
-            </div>
-            <h3 data-i18n="demos.card2.title">ERP comptable multi-société</h3>
-            <p data-i18n="demos.card2.desc">Deux entreprises, une seule comptabilité normée SYSCOHADA. Journaux, balances et états financiers se consolident automatiquement par société. Ce qui prenait des jours de rapprochement tient désormais dans un tableau de bord.</p>
-          </div>
-        </article>
-
-        <article class="solution solution--wide" id="cyberbrain">
-          <div class="solution-visual">
-            <div class="report" role="img" aria-label="Exemple de rapport CyberBrain : antivirus actif, pare-feu à corriger, mises à jour à planifier, un incident confirmé par un expert." data-i18n-attr="aria-label:report.aria">
-              <div class="report-head" aria-hidden="true">
-                <svg class="ic"><use href="assets/icons.svg#i-cyberbrain"/></svg>
-                <span class="report-org" data-i18n="report.org">Votre entreprise</span>
-                <span class="report-tag" data-i18n="report.example">Exemple de rapport</span>
-                <span class="report-score">62/100</span>
+          <article class="soft-item" id="kuwepo">
+            <div class="soft-text">
+              <div class="soft-name">
+                <h3 class="h-lg">Kuwepo</h3>
+                <p class="soft-kind" data-i18n="soft.kuwepo.kind">Pointage et RH, notre produit</p>
               </div>
-              <ul class="checks" aria-hidden="true">
-                <li><span data-i18n="report.c1">Antivirus en temps réel</span><span class="chip chip-ok" data-i18n="report.ok">Actif</span></li>
-                <li><span data-i18n="report.c2">Pare-feu désactivé sur 2 postes</span><span class="chip chip-fix" data-i18n="report.fix">À corriger</span></li>
-                <li><span data-i18n="report.c3">Mises à jour Windows en retard</span><span class="chip chip-plan" data-i18n="report.plan">À planifier</span></li>
-                <li><span data-i18n="report.c4">Essais de mots de passe sur un serveur</span><span class="chip chip-alert" data-i18n="report.incident">Incident</span></li>
-                <li><span data-i18n="report.c5">Clé USB inconnue</span><span class="chip chip-ok" data-i18n="report.blocked">Bloquée</span></li>
-              </ul>
-              <div class="report-score-row" aria-hidden="true">
-                <svg class="score-ring" viewBox="0 0 80 80"><circle class="score-track" cx="40" cy="40" r="34"/><circle class="score-arc" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="81.2"/></svg>
-                <div>
-                  <p class="score-label"><span data-i18n="report.score">Score de sécurité</span> <strong>62/100</strong></p>
-                  <p class="score-hint" data-i18n="report.hint">100 = rien à corriger</p>
+              <div class="soft-body">
+                <p data-i18n="soft.kuwepo.desc">Chaque employé pointe avec son téléphone. Kuwepo croise le QR code du site, le Wi-Fi de l’entreprise et la reconnaissance faciale&nbsp;: impossible de pointer pour un collègue absent. La paie se calcule en fin de mois.</p>
+                <p class="price price--md" data-price="kuwepo"></p>
+                <div class="soft-actions">
+                  <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo3.mp4" data-poster="assets/posters/kuwepo.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.kuwepo.video">Voir la vidéo, 1 min</span></button>
+                  <a class="btn btn-line only-en" href="#contact" data-service="gestion" data-offre="pricing.kuwepo"><span data-i18n="soft.kuwepo.ask">Parler de Kuwepo</span></a>
                 </div>
               </div>
-              <div class="report-incident" aria-hidden="true">
-                <p class="kicker"><svg class="ic"><use href="assets/icons.svg#i-shield-check"/></svg><span data-i18n="report.kicker">Incident confirmé par votre expert</span></p>
-                <p data-i18n="report.story">Essais de mots de passe répétés sur le serveur de fichiers : adresse source bloquée, gravité élevée.</p>
+            </div>
+            <figure class="shot shot--kuwepo">
+              <img class="shot-tel" src="assets/screens/kuwepo-connexion.webp" alt="Écran de connexion de Kuwepo sur téléphone" data-i18n-attr="alt:soft.kuwepo.alt" width="720" height="1275" loading="lazy">
+              <img class="shot-card" src="assets/screens/kuwepo-enregistre.webp" alt="" width="720" height="632" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="soft-item" id="cookafrica">
+            <div class="soft-text">
+              <div class="soft-name">
+                <h3 class="h-lg">CookAfrica</h3>
+                <p class="soft-kind" data-i18n="soft.cook.kind">Gestion de restaurant, utilisée chaque jour</p>
+              </div>
+              <div class="soft-body">
+                <p data-i18n="soft.cook.desc">La commande prise en salle arrive aussitôt en cuisine et au bar. Chaque poste traite sa part, et tout se retrouve à la caisse sans rien ressaisir.</p>
+                <p class="price price--md" data-price="restaurant"></p>
+                <div class="soft-actions">
+                  <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo1.mp4" data-poster="assets/posters/cookafrica.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.cook.video">Voir la vidéo, 2 min</span></button>
+                  <a class="btn btn-line only-en" href="#contact" data-service="gestion" data-offre="pricing.resto"><span data-i18n="soft.cook.ask">Parler de CookAfrica</span></a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="solution-body">
-            <div class="solution-meta">
-              <span class="tag"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"/></svg><span data-i18n="trades.cyber.title">Cybersécurité</span></span>
-              <span class="status status--own" data-i18n="demos.tag1">Notre produit</span>
-            </div>
-            <h3 data-i18n="demos.card4.title">CyberBrain : votre centre de cyberdéfense, clé en main</h3>
-            <p data-i18n="demos.card4.desc">CyberBrain surveille vos ordinateurs, serveurs et réseau en temps réel, vérifie l'antivirus et les mises à jour, applique votre politique de sécurité et riposte aux attaques. Nos experts confirment chaque incident avant de vous le présenter.</p>
-            <ul class="cb-offers">
-              <li><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-globe"/></svg></span><span><strong data-i18n="cb.o1">Scan gratuit</strong><small data-i18n="cb.o1d">Le diagnostic de sécurité de votre site web</small></span><span class="cb-price" data-i18n="cb.o1p">Offert</span></li>
-              <li><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-laptop"/></svg></span><span><strong data-i18n="cb.o2">Poste</strong><small data-i18n="cb.o2d">L'application CyberBrain sur vos ordinateurs</small></span><span class="cb-price" data-i18n="cb.o2p">Abonnement</span></li>
-              <li><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-router"/></svg></span><span><strong data-i18n="cb.o3">Entreprise</strong><small data-i18n="cb.o3d">Le boîtier CyberBrain installé chez vous</small></span><span class="cb-price" data-i18n="cb.o3p">Sur devis</span></li>
-            </ul>
-            <dl class="solution-facts">
-              <div><dt class="stat-num" data-count="15">15</dt><dd data-i18n="cb.f1">actions de correction et de riposte</dd></div>
-              <div><dt><span class="stat-num" data-count="6">6</span> h</dt><dd data-i18n="cb.f2">entre deux analyses de chaque ordinateur</dd></div>
-              <div><dt><span class="stat-num" data-count="100">100</span> %</dt><dd data-i18n="cb.f3">des incidents confirmés par un expert</dd></div>
-            </dl>
-            <div class="solution-actions">
-              <a class="btn btn-primary" href="https://cyberbrain.forgesafeds.org/fr" data-i18n-attr="href:links.cyberbrain" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta">Découvrir CyberBrain</span></a>
-              <a class="text-link" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener" data-i18n="demos.card4.cta2">Scanner mon site gratuitement</a>
-            </div>
-          </div>
-        </article>
+            <figure class="shot shot--cook">
+              <img class="shot-a" src="assets/screens/cook-salle.webp" alt="Une commande de la table 5&nbsp;: saisie en salle, puis affichée en cuisine, au bar et à la caisse" data-i18n-attr="alt:soft.cook.alt" width="1014" height="840" loading="lazy">
+              <img class="shot-b" src="assets/screens/cook-cuisine.webp" alt="" width="728" height="580" loading="lazy">
+              <img class="shot-c" src="assets/screens/cook-caisse.webp" alt="" width="844" height="536" loading="lazy">
+            </figure>
+          </article>
 
-        <article class="solution solution--wide solution--flip" id="trajets-ci">
-          <div class="solution-body">
-            <div class="solution-meta">
-              <span class="tag"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-location"/></svg><span data-i18n="tc.cat">Mobilité</span></span>
-              <span class="status status--own" data-i18n="demos.tag1">Notre produit</span>
-              <span class="status" data-i18n="tc.status">Version bêta</span>
+          <article class="soft-item" id="erp">
+            <div class="soft-text">
+              <div class="soft-name">
+                <h3 class="h-lg">ERP SYSCOHADA</h3>
+                <p class="soft-kind" data-i18n="soft.erp.kind">Comptabilité de plusieurs sociétés</p>
+              </div>
+              <div class="soft-body">
+                <p data-i18n="soft.erp.desc">Journaux, balances et états financiers, par société et consolidés automatiquement, aux normes SYSCOHADA. Ce qui demandait des jours de rapprochement tient dans un tableau de bord.</p>
+                <p class="price price--md" data-price="erp"></p>
+                <div class="soft-actions">
+                  <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo2.mp4" data-poster="assets/posters/erp.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.erp.video">Voir la vidéo, 1 min</span></button>
+                  <a class="btn btn-line only-en" href="#contact" data-service="gestion" data-offre="pricing.erp"><span data-i18n="soft.erp.ask">Parler de l’ERP</span></a>
+                </div>
+              </div>
             </div>
-            <h3 data-i18n="tc.title">Trajets CI : se déplacer en Côte d'Ivoire, étape par étape</h3>
-            <p data-i18n="tc.desc">De A à B, Trajets CI combine gbaka, woro-woro, taxi, bus SOTRA et bateau-bus, avec le prix de chaque tronçon et le total. Pendant le trajet, l'appli guide à l'écran et à voix haute, et cherche un autre chemin si on s'écarte.</p>
-            <ul class="cb-offers">
-              <li><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-branch"/></svg></span><span><strong data-i18n="tc.p1">Tous les transports</strong><small data-i18n="tc.p1d">Gbaka, woro-woro, taxi, bus SOTRA et bateau-bus comparés</small></span></li>
-              <li><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-chat"/></svg></span><span><strong data-i18n="tc.p2">Guidage à voix haute</strong><small data-i18n="tc.p2d">Utilisable même sans savoir lire</small></span></li>
-              <li><span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-wifi"/></svg></span><span><strong data-i18n="tc.p3">Hors ligne</strong><small data-i18n="tc.p3d">Les trajets déjà consultés restent disponibles</small></span></li>
-            </ul>
-            <div class="solution-actions">
-              <a class="btn btn-primary" href="https://trajetsci.forgesafeds.org" target="_blank" rel="noopener"><span data-i18n="tc.cta">Découvrir Trajets CI</span></a>
-              <a class="text-link" href="https://trajetsci.web.app" target="_blank" rel="noopener" data-i18n="tc.cta2">Ouvrir l'appli</a>
-            </div>
-          </div>
-          <div class="solution-visual">
-            <div class="phone"><img src="assets/posters/trajets-ci.webp" alt="Écran de recherche de Trajets CI sur la carte d'Abidjan" data-i18n-attr="alt:tc.alt" loading="lazy" width="563" height="1174"></div>
-          </div>
-        </article>
+            <figure class="shot shot--erp">
+              <img src="assets/screens/erp-balance.webp" alt="Balance générale dans l'ERP comptable" data-i18n-attr="alt:soft.erp.alt" width="1330" height="680" loading="lazy">
+            </figure>
+          </article>
 
+        </div>
+        <div class="soft-stage" id="softStage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CYBERBRAIN&nbsp;: la section sombre ================= -->
+  <section class="night" id="cybersecurite">
+    <div class="container" id="cyberbrain">
+      <header class="night-head">
+        <h2 class="h-xl"><span data-i18n="night.title.l1">CyberBrain surveille.</span> <span data-i18n="night.title.l2">Nos experts confirment.</span></h2>
+        <p data-i18n="night.lead">Notre centre de cyberdéfense suit vos ordinateurs, vos serveurs et votre réseau en temps réel, et riposte aux attaques. Un expert vérifie chaque incident, puis vous l’explique en langage clair.</p>
+        <div class="night-actions">
+          <a class="btn btn-primary" href="https://cyberbrain.forgesafeds.org/fr" data-i18n-attr="href:links.cyberbrain" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta">Découvrir CyberBrain</span></a>
+          <a class="btn btn-night" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta2">Scanner mon site gratuitement</span></a>
+        </div>
+      </header>
+
+      <!-- Ce que CyberBrain surveille, de chaque côté du rapport qu'il en tire. -->
+      <div class="hub">
+        <ul class="hub-side hub-side--l">
+          <li><span data-i18n="scope.1">Antivirus</span></li>
+          <li><span data-i18n="scope.2">Pare-feu et réglages</span></li>
+          <li><span data-i18n="scope.3">Mises à jour et logiciels</span></li>
+        </ul>
+
+        <div class="report" role="img" aria-label="Exemple de rapport CyberBrain&nbsp;: antivirus actif, pare-feu à corriger, mises à jour à planifier, un incident confirmé par un expert." data-i18n-attr="aria-label:report.aria">
+          <div class="report-head" aria-hidden="true">
+            <span class="report-org"><strong data-i18n="report.org">Votre entreprise</strong><small data-i18n="report.example">Exemple de rapport</small></span>
+            <svg class="score-ring" viewBox="0 0 80 80"><circle class="score-track" cx="40" cy="40" r="34"/><circle class="score-arc" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="81.2"/></svg>
+            <span class="report-score"><b>62</b>/100</span>
+          </div>
+          <ul class="checks" aria-hidden="true">
+            <li><span data-i18n="report.c1">Antivirus en temps réel</span><span class="chip chip-ok" data-i18n="report.ok">Actif</span></li>
+            <li><span data-i18n="report.c2">Pare-feu désactivé sur 2 postes</span><span class="chip chip-fix" data-i18n="report.fix">À corriger</span></li>
+            <li><span data-i18n="report.c3">Mises à jour Windows en retard</span><span class="chip chip-plan" data-i18n="report.plan">À planifier</span></li>
+            <li><span data-i18n="report.c5">Clé USB inconnue</span><span class="chip chip-ok" data-i18n="report.blocked">Bloquée</span></li>
+          </ul>
+          <div class="report-incident" aria-hidden="true">
+            <p class="kicker" data-i18n="report.kicker">Incident confirmé par votre expert</p>
+            <p data-i18n="report.story">Essais de mots de passe répétés sur le serveur de fichiers&nbsp;: adresse source bloquée, gravité élevée.</p>
+          </div>
+        </div>
+
+        <ul class="hub-side hub-side--r">
+          <li><span data-i18n="scope.4">Connexions et comptes</span></li>
+          <li><span data-i18n="scope.5">Trafic réseau</span></li>
+          <li><span data-i18n="scope.6">Votre site exposé sur Internet</span></li>
+        </ul>
       </div>
 
-      <p class="solutions-note reveal" data-i18n="demos.note">Les vidéos sont de vrais extraits, filmés chez nos clients pendant qu'ils utilisent l'appli au quotidien. Survolez une carte pour un aperçu, cliquez pour la voir en entier.</p>
+      <dl class="night-facts">
+        <div><dt>15</dt><dd data-i18n="cb.f1">actions de correction et de riposte</dd></div>
+        <div><dt>6 h</dt><dd data-i18n="cb.f2">entre deux analyses de chaque ordinateur</dd></div>
+        <div><dt>100 %</dt><dd data-i18n="cb.f3">des incidents confirmés par un expert</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= CONSEIL DIGITAL ================= -->
+  <section class="conseil" id="conseil">
+    <div class="container conseil-grid">
+      <div class="conseil-text">
+        <h2 class="h-xl" data-i18n="conseil.title">Votre site, vos réseaux, vos outils.</h2>
+        <p data-i18n="conseil.desc">Nous créons votre site, nous aidons à produire votre contenu et nous mettons en place les outils internes dont votre équipe a besoin.</p>
+        <p class="price price--md" data-price="contenu"></p>
+        <a class="btn btn-line" href="#contact" data-service="consultance"><span data-i18n="services.card3.link">Parler de votre présence digitale</span></a>
+      </div>
+      <figure class="conseil-visual">
+        <div class="web">
+          <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span class="web-url" data-i18n="conseil.url">trajetsci.forgesafeds.org</span></div>
+          <img src="assets/images/site-trajets-ci.webp" data-src-en="assets/images/site-cyberbrain-en.webp" alt="Le site de Trajets CI, conçu par ForgeSafe" data-i18n-attr="alt:services.card3.alt" width="1200" height="780" loading="lazy">
+        </div>
+        <ul class="nets">
+          <li><img src="assets/reseaux/tiktok.svg" alt="" width="34" height="34" loading="lazy">TikTok</li>
+          <li><img src="assets/reseaux/facebook.svg" alt="" width="34" height="34" loading="lazy">Facebook</li>
+          <li><img src="assets/reseaux/instagram.svg" alt="" width="34" height="34" loading="lazy">Instagram</li>
+          <li><img src="assets/reseaux/whatsapp.svg" alt="" width="34" height="34" loading="lazy">WhatsApp</li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= TRAJETS CI ================= -->
+  <section class="trajets" id="trajets-ci">
+    <div class="container trajets-grid">
+      <figure class="phones">
+        <img class="tel tel--l" src="assets/posters/trajets-ci.webp" data-src-en="assets/screens/en/trajets-accueil.webp" alt="" width="563" height="1170" loading="lazy">
+        <img class="tel tel--m" src="assets/screens/trajets-resultats.webp" data-src-en="assets/screens/en/trajets-resultats.webp" alt="Trajets CI&nbsp;: les moyens de transport comparés entre Angré et Gare Sud, avec leur prix" data-i18n-attr="alt:tc.alt" width="563" height="1170" loading="lazy">
+        <img class="tel tel--r" src="assets/screens/trajets-guidage.webp" data-src-en="assets/screens/en/trajets-guidage.webp" alt="" width="563" height="1170" loading="lazy">
+      </figure>
+      <div class="trajets-text">
+        <h2 class="h-xl">Trajets CI</h2>
+        <p class="soft-kind" data-i18n="tc.kind">Se déplacer en Côte d’Ivoire, notre produit en version bêta</p>
+        <p data-i18n="tc.desc">De A à B, Trajets CI combine gbaka, woro-woro, taxi, bus SOTRA et bateau-bus, avec le prix de chaque tronçon. Pendant le trajet, l’appli guide à l’écran et à voix haute.</p>
+        <ul class="ticks">
+          <li><span data-i18n="tc.p1">Tous les transports comparés</span></li>
+          <li><span data-i18n="tc.p2">Guidage à voix haute, même sans savoir lire</span></li>
+          <li><span data-i18n="tc.p3">Trajets déjà consultés disponibles hors ligne</span></li>
+        </ul>
+        <div class="soft-actions">
+          <a class="btn btn-primary" href="https://trajetsci.forgesafeds.org" target="_blank" rel="noopener"><span data-i18n="tc.cta">Découvrir Trajets CI</span></a>
+          <a class="btn btn-line" href="https://trajetsci.web.app" target="_blank" rel="noopener"><span data-i18n="tc.cta2">Ouvrir l’appli</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TARIFS : les montants sont dans js/tarifs.js ================= -->
+  <section class="tarifs" id="tarifs">
+    <div class="container" id="services">
+      <header class="sec-head">
+        <h2 class="h-xxl" data-i18n="pricing.title">Nos services et leurs prix.</h2>
+        <p class="sec-lead" data-i18n="pricing.lead">Ces prix sont des points de départ. Le montant exact est fixé avec vous, avant de commencer.</p>
+      </header>
+
+      <div class="tarif-tools">
+        <fieldset class="seg" hidden><legend class="sr-only" data-i18n="pricing.vat">Affichage des prix</legend><label><input type="radio" name="tva" value="ht" checked><span data-i18n="pricing.ht">Hors TVA</span></label><label><input type="radio" name="tva" value="ttc"><span data-i18n="pricing.ttc">TVA comprise</span></label></fieldset>
+        <a class="btn btn-line" href="#estimation"><span data-i18n="pricing.calc">Calculer mon total</span></a>
+        <p class="sans-tva" data-i18n="pricing.sanstva">Aucune TVA ne s’ajoute à ces prix.</p>
+      </div>
+
+      <div class="tarif">
+        <h3 class="tarif-head"><span data-i18n="trades.gestion.title">Logiciels de gestion</span></h3>
+        <ul class="rows">
+          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.kuwepo"><strong data-i18n="pricing.kuwepo">Kuwepo</strong><span class="row-desc" data-i18n="pricing.kuwepo.d">Pointage anti-fraude et paie calculée en fin de mois</span><span class="price" data-price="kuwepo"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.resto"><strong data-i18n="pricing.resto">Gestion de restaurant</strong><span class="row-desc" data-i18n="pricing.resto.d">Salle, cuisine, bar et caisse reliés</span><span class="price" data-price="restaurant"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.erp"><strong data-i18n="pricing.erp">ERP comptable</strong><span class="row-desc" data-i18n="pricing.erp.d">Comptabilité SYSCOHADA d’une ou plusieurs sociétés</span><span class="price" data-price="erp"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="gestion" data-offre="pricing.custom"><strong data-i18n="pricing.custom">Logiciel sur mesure</strong><span class="row-desc" data-i18n="pricing.custom.d">Une application construite autour de votre activité</span><span class="price" data-price="surmesure"></span><span class="go" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+
+      <div class="tarif">
+        <h3 class="tarif-head"><span data-i18n="trades.cyber.title">Cybersécurité</span></h3>
+        <ul class="rows">
+          <li><a class="row" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><strong data-i18n="pricing.scan">Scan de votre site</strong><span class="row-desc" data-i18n="pricing.scan.d">Le diagnostic de sécurité de votre site web</span><span class="price" data-price="scan"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="cybersecurite" data-offre="pricing.poste"><strong data-i18n="pricing.poste">CyberBrain Poste</strong><span class="row-desc" data-i18n="pricing.poste.d">L’application CyberBrain sur vos ordinateurs</span><span class="price" data-price="poste"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="cybersecurite" data-offre="pricing.box"><strong data-i18n="pricing.box">CyberBrain Entreprise</strong><span class="row-desc" data-i18n="pricing.box.d">Le boîtier CyberBrain installé chez vous</span><span class="price" data-price="boitier"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="cybersecurite" data-offre="pricing.audit"><strong data-i18n="pricing.audit">Audit de sécurité</strong><span class="row-desc" data-i18n="pricing.audit.d">Vos postes, votre réseau et votre site web</span><span class="price" data-price="audit"></span><span class="go" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+
+      <div class="tarif">
+        <h3 class="tarif-head"><span data-i18n="trades.conseil.title">Conseil digital</span></h3>
+        <ul class="rows">
+          <li><a class="row" href="#contact" data-service="consultance" data-offre="pricing.site"><strong data-i18n="pricing.site">Site web</strong><span class="row-desc" data-i18n="pricing.site.d">Création ou refonte de votre site</span><span class="price" data-price="site"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="consultance" data-offre="pricing.content"><strong data-i18n="pricing.content">Contenu et réseaux</strong><span class="row-desc" data-i18n="pricing.content.d">Aide à la création pour TikTok, Facebook, Instagram et WhatsApp</span><span class="price" data-price="contenu"></span><span class="go" aria-hidden="true"></span></a></li>
+          <li><a class="row" href="#contact" data-service="consultance" data-offre="pricing.tools"><strong data-i18n="pricing.tools">Outils internes</strong><span class="row-desc" data-i18n="pricing.tools.d">Organisation de vos processus et mise en place des outils</span><span class="price" data-price="outils"></span><span class="go" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+
+      <section class="calc" id="estimation" aria-labelledby="calcTitle">
+        <header class="calc-head">
+          <h3 class="h-lg" id="calcTitle" data-i18n="calc.title">Calculez votre total.</h3>
+          <p class="sec-lead" data-i18n="calc.lead">Cochez ce qu’il vous faut, le total se met à jour tout seul.</p>
+        </header>
+        <div class="calc-card">
+          <ul class="picks">
+            <li class="pick" data-offer="kuwepo" data-nom="pricing.kuwepo" data-service="gestion">
+              <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.kuwepo">Kuwepo</span><span class="price" data-price="kuwepo"></span></span></label>
+              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="9999" value="10" data-mot="calc.employee" data-mots="calc.employees" aria-label="Nombre d’employés" data-i18n-attr="aria-label:calc.employees.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
+            </li>
+            <li class="pick" data-offer="restaurant" data-nom="pricing.resto" data-service="gestion">
+              <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.resto">Gestion de restaurant</span><span class="price" data-price="restaurant"></span></span></label>
+              <fieldset class="seg seg--sm"><legend class="sr-only" data-i18n="calc.billing">Paiement</legend><label><input type="radio" name="calc-restaurant" value="mois" checked><span data-i18n="calc.monthly">Au mois</span></label><label><input type="radio" name="calc-restaurant" value="an"><span data-i18n="calc.yearly">À l’année</span></label></fieldset>
+            </li>
+            <li class="pick" data-offer="erp" data-nom="pricing.erp" data-service="gestion">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.erp">ERP comptable</span><span class="price" data-price="erp"></span></span></label>
+              <fieldset class="seg seg--sm"><legend class="sr-only" data-i18n="calc.billing">Paiement</legend><label><input type="radio" name="calc-erp" value="mois" checked><span data-i18n="calc.monthly">Au mois</span></label><label><input type="radio" name="calc-erp" value="an"><span data-i18n="calc.yearly">À l’année</span></label></fieldset>
+            </li>
+            <li class="pick" data-offer="surmesure" data-nom="pricing.custom" data-service="gestion">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.custom">Logiciel sur mesure</span><span class="price" data-price="surmesure"></span></span></label>
+            </li>
+            <li class="pick" data-offer="poste" data-nom="pricing.poste" data-service="cybersecurite">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.poste">CyberBrain Poste</span><span class="price" data-price="poste"></span></span></label>
+              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="9999" value="5" data-mot="calc.computer" data-mots="calc.computers" aria-label="Nombre d’ordinateurs" data-i18n-attr="aria-label:calc.computers.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
+            </li>
+            <li class="pick" data-offer="audit" data-nom="pricing.audit" data-service="cybersecurite">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.audit">Audit de sécurité</span><span class="price" data-price="audit"></span></span></label>
+            </li>
+            <li class="pick" data-offer="site" data-nom="pricing.site" data-service="consultance">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.site">Site web</span><span class="price" data-price="site"></span></span></label>
+            </li>
+            <li class="pick" data-offer="contenu" data-nom="pricing.content" data-service="consultance">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.content">Contenu et réseaux</span><span class="price" data-price="contenu"></span></span></label>
+            </li>
+          </ul>
+          <div class="calc-side">
+            <div class="calc-where" hidden>
+              <p class="calc-label" data-i18n="calc.where">Votre entreprise est</p>
+              <fieldset class="seg"><legend class="sr-only" data-i18n="calc.where">Votre entreprise est</legend><label><input type="radio" name="calc-pays" value="ru" checked><span data-i18n="calc.uk">Au Royaume-Uni</span></label><label><input type="radio" name="calc-pays" value="hors"><span data-i18n="calc.abroad">Ailleurs</span></label></fieldset>
+            </div>
+            <div class="calc-out" aria-live="polite"></div>
+            <p class="calc-empty" data-i18n="calc.empty" hidden>Cochez au moins un service pour voir votre total.</p>
+            <a class="btn btn-primary btn-block calc-send" href="#contact"><span data-i18n="calc.send">Demander ce devis</span></a>
+            <p class="calc-note"></p>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
   <!-- ================= À PROPOS ================= -->
-  <section class="about bg-stone" id="apropos">
+  <section class="about" id="apropos">
     <div class="container">
+      <h2 class="h-xl about-title" data-i18n="about.title">Conçu pour le terrain&nbsp;: la connexion qui coupe, les équipes sur plusieurs sites, les besoins qui changent.</h2>
       <div class="about-grid">
-        <div class="about-text">
-          <h2 class="section-title" data-i18n="about.title">Une expertise technique, pensée pour des environnements exigeants</h2>
-          <p class="about-p reveal" data-i18n="about.p">On mélange ingénierie logicielle, sécurité et connaissance du terrain pour livrer des outils que les équipes utilisent vraiment au quotidien, pas des maquettes qui prennent la poussière. Connexion qui coupe, équipes sur plusieurs sites, besoins qui changent en cours de route : c'est notre quotidien, alors on conçoit pour ça dès le départ.</p>
-        </div>
-        <div class="about-points">
-          <div class="about-point reveal">
-            <span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-tasks"/></svg></span>
-            <div>
-              <h3 data-i18n="about.point1.title">Sur mesure</h3>
-              <p data-i18n="about.point1.desc">Chaque solution est conçue autour de vos processus réels, pas l'inverse.</p>
-            </div>
-          </div>
-          <div class="about-point reveal">
-            <span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-shield-lock"/></svg></span>
-            <div>
-              <h3 data-i18n="about.point2.title">Sécurité intégrée</h3>
-              <p data-i18n="about.point2.desc">La cybersécurité n'est pas une option ajoutée après coup, mais une base du projet.</p>
-            </div>
-          </div>
-          <div class="about-point reveal">
-            <span class="tile tile--sm" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#i-people"/></svg></span>
-            <div>
-              <h3 data-i18n="about.point3.title">Accompagnement continu</h3>
-              <p data-i18n="about.point3.desc">Formation, suivi et évolutions après le déploiement.</p>
-            </div>
-          </div>
-        </div>
+        <article>
+          <h3 data-i18n="about.point1.title">Sur mesure</h3>
+          <p data-i18n="about.point1.desc">Chaque solution est conçue autour de vos processus réels.</p>
+        </article>
+        <article>
+          <h3 data-i18n="about.point2.title">Sécurité intégrée</h3>
+          <p data-i18n="about.point2.desc">La cybersécurité fait partie du projet dès le premier jour.</p>
+        </article>
+        <article>
+          <h3 data-i18n="about.point3.title">Accompagnement continu</h3>
+          <p data-i18n="about.point3.desc">Formation, suivi et évolutions après le déploiement.</p>
+        </article>
       </div>
 
-      <div class="trust reveal">
-        <div class="trust-group">
-          <p class="trust-label" data-i18n="about.infra.label">Propulsé par</p>
-          <ul class="trust-logos">
-            <li>Google Cloud</li>
-            <li>AWS</li>
-            <li><svg width="15" height="15" viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>Microsoft</li>
-            <li>Oracle</li>
-          </ul>
+      <div class="trust">
+        <div>
+          <p data-i18n="about.infra.label">Propulsé par</p>
+          <ul><li>Google Cloud</li><li>AWS</li><li>Microsoft</li><li>Oracle</li></ul>
         </div>
-        <div class="trust-group">
-          <p class="trust-label" data-i18n="team.cert_label">Nos experts sont certifiés</p>
-          <ul class="trust-logos">
-            <li>CompTIA</li>
-            <li><svg width="15" height="15" viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>Microsoft</li>
-            <li>Google</li>
-          </ul>
+        <div>
+          <p data-i18n="team.cert_label">Nos experts sont certifiés</p>
+          <ul><li>CompTIA</li><li>Microsoft</li><li>Google</li></ul>
         </div>
       </div>
     </div>
@@ -430,18 +436,13 @@
   <section class="contact" id="contact">
     <div class="container contact-inner">
       <div class="contact-text">
-        <h2 class="section-title" data-i18n="contact.title">Prêt à sécuriser et digitaliser votre activité ?</h2>
-        <p class="contact-lead reveal" data-i18n="contact.lead">Décrivez-nous votre besoin en quelques lignes, on revient vers vous rapidement, généralement sous 24 à 48h.</p>
-
-        <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary magnetic reveal" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="cta.book">Réserver 15 minutes</span></a>
-
-        <div class="contact-info reveal">
-          <p class="contact-label" data-i18n="contact.or">Ou écrivez-nous directement</p>
-          <a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a>
-        </div>
+        <h2 class="h-xxl" data-i18n="contact.title">Dites-nous ce qu’il vous faut.</h2>
+        <p class="contact-lead" data-i18n="contact.lead">Quelques lignes suffisent. Nous répondons généralement sous 24 à 48 h.</p>
+        <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-line" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+        <p class="contact-mail"><span data-i18n="contact.or">Ou écrivez-nous directement</span><a href="mailto:enquiries@forgesafeds.org">enquiries@forgesafeds.org</a></p>
       </div>
 
-      <form class="contact-form reveal" id="contactForm" novalidate>
+      <form class="contact-form" id="contactForm" novalidate>
         <div class="form-row">
           <label for="name" data-i18n="contact.form.name">Nom complet</label>
           <input type="text" id="name" name="name" required autocomplete="name">
@@ -463,7 +464,7 @@
           <label for="message" data-i18n="contact.form.message">Votre message</label>
           <textarea id="message" name="message" rows="4" required></textarea>
         </div>
-        <!-- Honeypot anti-spam : invisible pour les humains, seuls les robots le remplissent. -->
+        <!-- Honeypot anti-spam&nbsp;: invisible pour les humains, seuls les robots le remplissent. -->
         <div class="form-row" aria-hidden="true" style="position: absolute; left: -9999px;">
           <label for="website">Site web</label>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
@@ -476,6 +477,12 @@
 
 </main>
 
+<!-- Lecteur des vidéos de démonstration -->
+<dialog class="player" id="player" aria-label="Vidéo de démonstration" data-i18n-attr="aria-label:player.aria">
+  <video controls playsinline preload="none"></video>
+  <button type="button" class="player-close" aria-label="Fermer la vidéo" data-i18n-attr="aria-label:player.close"></button>
+</dialog>
+
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="container footer-top">
@@ -486,8 +493,8 @@
       <span class="brand-text">ForgeSafe<span class="brand-sub">Security &amp; Digital Solutions</span></span>
     </a>
     <nav class="footer-nav" aria-label="Pied de page">
-      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#solutions" data-i18n="nav.demos">Solutions</a>
+      <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
       <a href="#apropos" data-i18n="nav.about">À propos</a>
       <a href="carrieres.html" data-i18n="nav.careers">Carrières</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -510,7 +517,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/tarifs.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/estimation.js"></script>
 <script src="js/consent.js"></script>
 <script src="js/main.js"></script>
 </body>

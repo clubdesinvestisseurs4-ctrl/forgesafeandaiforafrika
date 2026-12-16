@@ -1,24 +1,28 @@
 # ForgeSafe Security & Digital Solutions LTD — site vitrine
 
-Site vitrine one-page (HTML/CSS/JS statique, sans build) présentant les trois pôles
-d'activité : systèmes de gestion, cybersécurité, consultance digitale.
+Site vitrine one-page (HTML/CSS/JS statique, sans build) présentant les trois
+métiers : logiciels de gestion, cybersécurité, conseil digital.
 
 ## Structure
 
 ```
-index.html          Page d'accueil : hero (les trois métiers et leurs solutions dès l'arrivée),
-                     bandeau « déjà livré », services (#services), solutions (#solutions),
+index.html          Page d'accueil : hero (titre, les trois métiers et leur premier prix),
+                     solutions (#solutions : Kuwepo, CookAfrica, ERP), CyberBrain (#cybersecurite),
+                     conseil digital (#conseil), Trajets CI (#trajets-ci), tarifs (#tarifs),
                      à propos (#apropos), contact (#contact), footer
 carrieres.html       Page carrières : culture, postes ouverts (vide pour l'instant, candidature
                      spontanée en CTA), processus de recrutement. Mêmes header/footer/i18n qu'index.html.
 confidentialite.html Politique de confidentialité (FR), privacy.html en est la version anglaise
 css/style.css        Design system (couleurs, composants, responsive, bandeau cookies)
-js/main.js           Animations GSAP (ouverture du hero, titres mot à mot, panneaux empilés,
-                     parallaxe), nav mobile, compteurs, lecture vidéo, formulaire
+js/tarifs.js         TOUS LES PRIX du site, au même endroit (voir section "Tarifs")
+js/estimation.js     Calculateur de total (voir section "Tarifs")
+js/main.js           Animations GSAP (ouverture du hero, phrase au défilement, scène des logiciels),
+                     nav mobile, fenêtre vidéo, formulaire
 js/i18n.js           Système bilingue FR/EN (voir section "Langue FR/EN" ci-dessous)
 js/consent.js        Bandeau cookies et gestion du consentement (voir section "Cookies")
-assets/icons.svg     Sprite des icônes (Fluent UI System Icons de Microsoft, licence MIT) + logo CyberBrain
-assets/              Favicons (générés depuis le logo) + posters placeholder pour les démos
+assets/icons.svg     Le bouton lecture des vidéos, seule icône du site
+assets/screens/      Captures des vrais logiciels, tirées des vidéos de démonstration
+assets/              Favicons (générés depuis le logo)
 assets/images/       Logo source + déclinaisons découpées, photos de l'équipe
 vercel.json          Config de déploiement Vercel
 ```
@@ -34,6 +38,30 @@ python -m http.server 5500
 ```
 
 Puis ouvrir `http://localhost:5500`.
+
+## Tarifs
+
+Tous les montants sont dans `js/tarifs.js`, et seulement là : changer un nombre met à jour le hero, les
+solutions et la grille `#tarifs`, en français et en anglais. `0` affiche « Offert », `null` affiche
+« Sur devis », `an` ajoute le prix à l'année. Les prix sont des points de départ (« dès »), en livres sterling.
+
+Prix fixés par le fondateur le 2026-12-16 : Kuwepo 2,99 £ par employé et par mois, gestion de restaurant
+49,99 £ par mois ou 524,99 £ par an, ERP 37,99 £ par mois ou 409,99 £ par an, logiciel sur mesure 3 299 £,
+CyberBrain Poste 5,99 £ par ordinateur et par mois, audit 700 £, site web 1 500 £, contenu 390 £ par mois.
+Le scan gratuit et le boîtier sur devis reprennent la page de CyberBrain.
+
+**TVA : aucune.** ForgeSafe n'est pas enregistrée à la TVA britannique (confirmé par le fondateur le
+2026-12-16). Elle n'a donc le droit ni de la facturer ni de l'afficher : le site montre un total unique et
+précise qu'aucune TVA ne s'ajoute. Le jour où la société a son numéro de TVA (obligatoire au-delà de 90 000 £
+de chiffre d'affaires taxable), passer `TVA.active` à `true` dans `js/tarifs.js` : les prix deviennent hors
+TVA, avec le bouton « Hors TVA / TVA comprise », et le calculateur détaille la TVA.
+
+**Calculateur** (`#estimation`, `js/estimation.js`) : le visiteur coche des services, règle les quantités et
+voit le total, par mois, par an et en une fois. Le bouton « Demander ce devis » recopie le détail dans le
+formulaire.
+
+Un clic sur une ligne de prix amène au formulaire avec le bon service choisi et un message commencé ;
+un message déjà écrit par le visiteur n'est jamais remplacé.
 
 ## Assets du logo
 
@@ -65,35 +93,25 @@ rôles associés étaient fictifs. Les fichiers image (`assets/images/team-*.jpe
 supprimés du disque, seulement retirés de `index.html` / `js/i18n.js` — à nettoyer si on est certain de
 ne jamais réintroduire la section.
 
-## Produits maison (Kuwepo, CyberBrain)
+## Produits maison (Kuwepo, CyberBrain, Trajets CI)
 
-Deux des cartes de la section `#solutions` correspondent à de vrais produits développés dans d'autres
-dossiers du groupe Abayili, pas à des maquettes :
+De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des maquettes :
 
-- **Kuwepo** (carte 1, `demos.card1.*`) — pointage anti-fraude (QR + Wi-Fi + reconnaissance faciale) et
-  paie automatique, développé dans `../gestion-employees` (landing page complète dans
-  `../gestion-employees/landing/`).
-- **CyberBrain** (carte 4, `demos.card4.*`) — le centre de cyberdéfense (SOC) clé en main, présenté
-  aussi dans `services.card2.*` (section Services), développé dans `../cyberbrain-v1` (landing page dans
-  `../cyberbrain-v1/landing/`). Les textes suivent la page publique de CyberBrain : trois offres
-  (scan gratuit, poste, boîtier entreprise, clés `cb.*`), un rapport d'exemple (clés `report.*`) et
-  ce qu'il surveille (clés `scope.*`).
-
-CyberBrain a désormais son URL publique, `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clé
-`links.cyberbrain` de `js/i18n.js`, utilisée dans le hero, le panneau cybersécurité et la carte
-solution ; `links.cyberbrain.scan` pointe vers son scan gratuit (`#scan-gratuit`). Kuwepo n'a pas
-encore d'URL publique stable : une fois disponible, l'ajouter en `href` sur la carte `#kuwepo`. La
-carte CyberBrain montre un rapport d'exemple construit en HTML (pas de vidéo pour l'instant).
+- **Kuwepo** (`#kuwepo`, clés `soft.*`) — pointage anti-fraude (QR + Wi-Fi + reconnaissance faciale) et
+  paie automatique, développé dans `../gestion-employees`. Pas encore d'URL publique stable.
+- **CyberBrain** (`#cybersecurite`, clés `night.*`, `scope.*`, `report.*`) — le centre de cyberdéfense
+  (SOC) clé en main, développé dans `../cyberbrain-v1`. Les textes suivent sa page publique,
+  `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clés `links.cyberbrain` et
+  `links.cyberbrain.scan`. Le rapport affiché est un exemple construit en HTML, et annoncé comme tel.
+- **Trajets CI** (`#trajets-ci`, clés `tc.*`) — l'application de trajets en Côte d'Ivoire, en version bêta.
 
 ## À personnaliser avant mise en ligne
 
 - **Coordonnées** (`index.html`, section `#contact`) : email réel renseigné (2026-10-03). Pas de
   téléphone ni d'adresse affichés pour le moment (retirés à la demande du fondateur) ; à réintroduire si
   besoin.
-- **Vidéos de démonstration** (`index.html`, section `#solutions`) : chaque `.demo-media` a un attribut
-  `data-video-src=""`. Renseignez-le avec l'URL du fichier vidéo (mp4 hébergé, ou adaptez `js/main.js`
-  pour embarquer un iframe YouTube/Vimeo). Remplacez aussi les posters SVG dans `assets/` par de vraies
-  captures d'écran.
+- **Vidéos de démonstration** (`index.html`, section `#solutions`) : chaque bouton porte `data-video` (le
+  fichier mp4) et `data-poster`. La vidéo n'est chargée qu'au clic, dans la fenêtre `#player`.
 - **Formulaire de contact** (`js/main.js`) : envoyé en POST à `https://cyberbrain-api.onrender.com/public/contact`
   (API du repo cyberbrain-v1), qui relaie la demande par Resend vers `enquiries@forgesafeds.org`
   (variable Render `CONTACT_NOTIFICATION_EMAIL`), avec le prospect en Reply-To. Si l'API échoue, le
@@ -124,7 +142,7 @@ l'utilise).
 
 ## Cookies
 
-Le site ne dépose aucun cookie publicitaire. `js/consent.js` affiche un bandeau (en bas à gauche)
+Le site ne dépose aucun cookie publicitaire. `js/consent.js` affiche un bandeau (en bas à droite)
 au premier passage, avec « Tout refuser » et « Tout accepter » de même poids, plus un choix par
 catégorie :
 
@@ -167,29 +185,39 @@ partenaire (ex. Microsoft for Startups, AWS Activate), sous peine de fausse publ
 
 ## Design
 
-Refonte du 2026-12-14 (branche `refonte-premium`) : fond blanc et couleurs neutres, quelques touches
-de couleur seulement, comme l'ancien site.
+Reprise complète du 2026-12-16 : page blanche, grands titres à empattements, vrais écrans des logiciels
+mis en perspective.
 
-- **Couleurs** (variables dans `:root` de `css/style.css`) : blanc `#FFFFFF`, pierre `#F5F4F0` (gris
-  chaud des sections alternées), traits `#E3E1DA`, texte graphite `#1A1D24`. Le marine du logo
-  `#13294B` sert aux tuiles d'icônes, au pied de page et aux boutons du bandeau cookies (`.btn-ink`).
-  Les boutons d'action (`.btn-primary` : Réserver 15 minutes, Envoyer la demande, Découvrir
-  CyberBrain, candidature) sont en or `#E8A91F` avec texte noir. L'ambre `#E3A21A` (les étincelles du
-  logo) reste rare : étincelles du titre, soulignement du menu, puces du bandeau. Pas de couleur par
-  métier.
-- **Police** : Schibsted Grotesk (Google Fonts), une seule famille, titres en gras serré.
-- **Icônes** : vraies icônes Fluent UI System Icons (Microsoft, licence MIT, les mêmes que l'appli
-  CyberBrain), récupérées depuis `@fluentui/svg-icons` sur jsDelivr et réunies dans
-  `assets/icons.svg`. Utilisation : `<svg class="ic"><use href="assets/icons.svg#i-nom"/></svg>`.
-  Pour en ajouter une, copier le `<path>` de l'icône 24 px dans un nouveau `<symbol id="i-…">`.
-- **Hero** : en un écran, le visiteur voit ce que fait ForgeSafe, les trois métiers (logiciels de
-  gestion, cybersécurité, conseil digital) et les solutions de chacun, chacune avec son icône.
-- **Animations** (GSAP + ScrollTrigger) : les lignes du titre montent à l'ouverture, les étincelles
-  jaillissent, puis les métiers arrivent ; titres de section mot à mot, panneaux de services qui
-  s'empilent au défilement, rapport CyberBrain qui se remplit, compteurs. Sans GSAP, tout reste
-  visible ; `prefers-reduced-motion` coupe les animations. Le défilement reste natif.
+- **Couleurs** (variables dans `:root` de `css/style.css`) : fond blanc partout, texte presque noir, marine du
+  logo. Une seule section sombre, CyberBrain, plus le pied de page. Boutons d'action dorés à texte noir. Pas
+  de couleur par métier.
+- **Polices** (Google Fonts) : Newsreader pour les titres, les noms et les prix ; Schibsted Grotesk pour le
+  texte et les boutons.
+- **Écrans** (`assets/screens/`) : images tirées des vidéos de démonstration et de Trajets CI, à refaire si les
+  logiciels changent. Pas de faux écran, pas d'illustration vide.
+- **Images et langue** : un visiteur anglais ne voit aucune capture en français. Kuwepo, CookAfrica et l'ERP
+  n'ont pas de version anglaise : leurs écrans et leurs vidéos sont cachés en anglais (classes `only-fr` et
+  `only-en`, règles `html[lang="en"]` dans `css/style.css`), avec un bouton vers le formulaire à la place de la
+  vidéo. Les autres images ont un attribut `data-src-en` : Trajets CI pris en anglais (`assets/screens/en/`), et
+  le site de CyberBrain au lieu de celui de Trajets CI, qui n'existe qu'en français. Toute nouvelle image qui
+  contient du texte doit suivre la même règle.
+- **Aperçu du lien** (balises `og:` de `index.html` et `carrieres.html`) : WhatsApp, LinkedIn et les autres
+  n'affichent qu'un seul aperçu, quelle que soit la langue. Il est en anglais, avec `assets/images/share-en.png`
+  (1200 x 630, titre du site et les trois métiers, aucune capture). Si l'image change, lui donner un nouveau nom : ces
+  services gardent l'ancienne en mémoire.
+- **Conseil digital** : le vrai site de Trajets CI (`assets/images/site-trajets-ci.webp`) et les logos TikTok,
+  Facebook, Instagram et WhatsApp (`assets/reseaux/`, marques de leurs propriétaires, affichées seulement
+  pour dire où l'on publie).
+- **Pas d'icônes décoratives** : la hiérarchie passe par la typographie, les filets et les vraies captures. Il ne
+  reste que ce qui sert à agir (lecture des vidéos, flèches des lignes de prix, cases à cocher) et les logos des
+  réseaux. Ne pas remettre de pictogrammes devant les titres ou les listes.
+- **Vidéos de démonstration** : aucune donnée personnelle (nom, téléphone, code, saisie d'un code PIN). Regarder
+  la vidéo en entier avant de la publier, et couper le passage si besoin.
+- **Animations** (GSAP + ScrollTrigger) : le titre puis les trois métiers du hero se mettent en place, la
+  phrase se remplit au défilement, l'écran des logiciels change avec le texte (grand écran), le rapport
+  CyberBrain se remplit. Sans GSAP ou sans JavaScript tout reste visible (sauf les prix, écrits par
+  `js/tarifs.js`) ; `prefers-reduced-motion` coupe les animations. Le défilement reste natif.
 - **Pages légales** : sommaire construit automatiquement à partir des titres `h3` (grand écran).
-- Images/vidéos en lazy loading natif (`loading="lazy"`, vidéo chargée seulement au clic sur "lecture").
 
 ## Dépendances externes (CDN)
 
