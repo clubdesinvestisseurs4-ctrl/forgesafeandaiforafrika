@@ -31,7 +31,7 @@
     scan:       { prix: 0 },
     poste:      { prix: 8.99, unite: "poste" },
     boitier:    { prix: null },
-    audit:      { prix: 700 }, // diagnostic ciblé ; audits multi-systèmes sur devis
+    audit:      { prix: 2900 }, // diagnostic ciblé ; audits multi-systèmes sur devis
     auditComplet: { prix: null },
 
     // Conseil digital

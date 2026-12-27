@@ -50,7 +50,7 @@ solutions et la page `pricing.html`, en français et en anglais. `0` affiche « 
 
 Tarifs publics : Kuwepo Essentiel 5,99 £ par employé et par mois (jusqu’à 20 employés, 1 établissement ; Pro et Entreprise sur devis), gestion de restaurant
 49,99 £ par mois ou 524,99 £ par an, ERP 37,99 £ par mois ou 409,99 £ par an, petit logiciel métier 3 299 £,
-CyberBrain Poste 8,99 £ par ordinateur et par mois, diagnostic de sécurité ciblé 700 £, site vitrine essentiel
+CyberBrain Poste 8,99 £ par ordinateur et par mois, diagnostic de sécurité ciblé 2 900 £, site vitrine essentiel
 1 800 £, site web sur mesure dès 4 500 £, contenu 390 £ par mois. Portails, audits multi-systèmes et projets
 complexes sont chiffrés sur devis après cadrage. Les forfaits précisent leur périmètre et leurs livrables avant
 le début de chaque mission. La nouvelle offre de site sur mesure dès 4 500 £ est une proposition locale
