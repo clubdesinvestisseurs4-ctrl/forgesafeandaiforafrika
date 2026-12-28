@@ -368,6 +368,9 @@ void main(){
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && suivre(a.getAttribute("href"), true)) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); }
   });
   window.addEventListener("hashchange", () => suivre(location.hash, false));
+  // Un lien direct (#erp) ne doit pas faire défiler l'intérieur de la scène, pour les navigateurs sans « overflow: clip ».
+  const cadre = document.getElementById("scene");
+  cadre.addEventListener("scroll", () => { if (cadre.scrollTop) cadre.scrollTop = 0; });
 
   // Le défilement doux est fait ici : en CSS, il gênerait les mesures de la scène.
   document.documentElement.style.scrollBehavior = "auto";
