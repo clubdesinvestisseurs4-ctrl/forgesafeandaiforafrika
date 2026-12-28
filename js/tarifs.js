@@ -8,7 +8,8 @@
      an     : le montant pour un an, affiché après le prix au mois (facultatif)
      unite  : "mois", "poste", "employe" (par mois et par...), ou rien pour un prix unique
      plein, seuil : prix dégressif (facultatif). En dessous de « seuil » unités on paie « plein »,
-              à partir de « seuil » on paie « prix » pour toutes les unités.
+              à partir de « seuil » on paie « prix » pour toutes les unités. Le total ne dépasse jamais
+              celui de « seuil » unités : 4 ou 5 postes coûtent le prix de 6.
      lancement : le prix normal après le lancement, affiché barré (facultatif) : « prix » porte alors la
               mention « Prix de lancement ». À la fin du lancement, mettre ce montant dans « prix » et l'enlever d'ici.
      tranche : prix par tranche (facultatif). Les « jusqua » premières unités sont au prix de l'offre
@@ -53,9 +54,11 @@
   const MOTS = {
     fr: { des: "dès", offert: "Offert", devis: "Sur devis", mois: "par mois", poste: "par poste et par mois", employe: "par employé et par mois", ou: "ou", an: "par an", ht: "HT", ttc: "TTC", economisez: "Économisez", versusMois: "vs le paiement mensuel", lancement: "Prix de lancement",
           postes: "postes", employes: "employés", des_n: (n, u) => `dès ${n} ${u}`, regle: (n, u, prix) => `De 1 à ${n} ${u} : ${prix} par ${u === "postes" ? "poste" : "employé"}`,
+          plafond: (a, b, u, prix) => `${a} ou ${b} ${u} : ${prix} en tout`, memePrix: (a, b, u, s) => `par mois pour ${a} ou ${b} ${u}, le même prix que ${s}`,
           rang: (n) => `dès le ${n}e`, premiers: (n, prix) => `Les ${n} premiers : ${prix} par employé`, exemple: (n, u, prix) => `${n} ${u} : ${prix} par mois` },
     en: { des: "from", offert: "Free", devis: "Custom quote", mois: "per month", poste: "per computer, per month", employe: "per employee, per month", ou: "or", an: "per year", ht: "+ VAT", ttc: "inc. VAT", economisez: "Save", versusMois: "vs monthly", lancement: "Launch price",
           postes: "computers", employes: "employees", des_n: (n, u) => `from ${n} ${u}`, regle: (n, u, prix) => `1 to ${n} ${u}: ${prix} each`,
+          plafond: (a, b, u, prix) => `${a} or ${b} ${u}: ${prix} in all`, memePrix: (a, b, u, s) => `per month for ${a} or ${b} ${u}, the same price as ${s}`,
           rang: (n) => `from the ${n}${n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"}`, premiers: (n, prix) => `First ${n}: ${prix} per employee`, exemple: (n, u, prix) => `${n} ${u}: ${prix} per month` },
   };
 
@@ -78,13 +81,15 @@
   let avecTVA = false;
   const taxe = (n) => (avecTVA ? Math.round(n * (100 + TVA.taux)) / 100 : n);
 
-  // Le prix à l'unité pour une quantité donnée
-  const unitaire = (t, n) => (t.seuil && n < t.seuil ? t.plein : t.prix);
+  // Prix dégressif : le total de « seuil » unités est un plafond, atteint à partir de « premierPlafonne »
+  const plafond = (t) => (t.seuil * Math.round(t.prix * 100)) / 100;
+  const premierPlafonne = (t) => Math.floor(plafond(t) / t.plein) + 1;
 
-  // Le total en pence pour une quantité donnée, tranches comprises
+  // Le total en pence pour une quantité donnée, tranches et plafond compris
   function total(t, n) {
     const pence = (x) => Math.round(x * 100);
-    if (!t.tranche) return n * pence(unitaire(t, n));
+    if (t.seuil && n < t.seuil) return Math.min(n * pence(t.plein), pence(plafond(t)));
+    if (!t.tranche) return n * pence(t.prix);
     const debut = Math.min(n, t.tranche.jusqua);
     return debut * pence(TARIFS[t.tranche.comme].prix) + (n - debut) * pence(t.prix);
   }
@@ -108,6 +113,10 @@
     const quantite = el.dataset.detail === "quantite";
     if (quantite && Number(el.dataset.n || 1) < t.seuil) {
       el.classList.remove("prix-barre");
+      if (Number(el.dataset.n || 1) >= premierPlafonne(t)) {
+        el.replaceChildren(span("price-n", montant(taxe(plafond(t)), lang)), ...tva, " ", span("price-unit", m.memePrix(premierPlafonne(t), t.seuil - 1, noms, t.seuil)));
+        return;
+      }
       el.replaceChildren(span("price-n", plein), ...tva, " ", span("price-unit", `${m[t.unite]}, ${reduit} ${m.des_n(t.seuil, noms)}`));
       return;
     }
@@ -119,7 +128,8 @@
     else {
       const remise = span("price-remise", `\u2212${Math.round((1 - t.prix / normal) * 100)}${lang === "en" ? "" : "\u00a0"}%`);
       parts.push(remise, " ", span("price-unit", t.seuil ? `${m[t.unite]}, ${m.des_n(t.seuil, noms)}` : m[t.unite]));
-      parts.push(" ", span("price-regle", t.seuil ? m.regle(t.seuil - 1, noms, plein) : m.lancement));
+      parts.push(" ", span("price-regle", t.seuil ? m.regle(premierPlafonne(t) - 1, noms, plein) : m.lancement));
+      if (t.seuil) parts.push(" ", span("price-regle", m.plafond(premierPlafonne(t), t.seuil - 1, noms, montant(taxe(plafond(t)), lang))));
     }
     el.classList.add("prix-barre");
     el.replaceChildren(...parts);
@@ -169,12 +179,13 @@
   function quantite(el, n) {
     const t = TARIFS[el.dataset.price], lang = document.documentElement.lang;
     if (!t || !t.seuil) return;
-    const reduit = (x) => Number(x || 1) >= t.seuil, change = reduit(el.dataset.n) !== reduit(n);
+    const palier = (x) => (Number(x || 1) >= t.seuil ? 2 : Number(x || 1) >= premierPlafonne(t) ? 1 : 0);
+    const change = palier(el.dataset.n) !== palier(n);
     el.dataset.n = n;
     if (!change) return;
     el.classList.remove("joue");
     degressif(el, t, MOTS[lang] || MOTS.fr, lang);
-    if (reduit(n)) { void el.offsetWidth; el.classList.add("joue"); }
+    if (palier(n) === 2) { void el.offsetWidth; el.classList.add("joue"); }
   }
 
   // Le prix se barre une seule fois, quand le visiteur l'a sous les yeux. Sur l'accueil, les moments
