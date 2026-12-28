@@ -21,21 +21,23 @@
   const horsRU = () => calc.querySelector('input[name="calc-pays"]:checked').value === "hors";
   const argent = (pence) => T.montant(pence / 100, lang(), true);
 
+  // Une quantité ramenée entre le minimum et le maximum de son champ
+  const borner = (qte, v) => { const min = Number(qte.min) || 1; return Math.min(Number(qte.max) || 9999, Math.max(min, parseInt(v, 10) || min)); };
+
   // Une ligne choisie : ce qu'elle coûte et à quel rythme (mois, an ou une fois)
   function lire(pick) {
     if (!pick.querySelector('input[type="checkbox"]').checked) return null;
     const tarif = T.TARIFS[pick.dataset.offer];
     const qte = pick.querySelector(".qty input");
     const annuel = pick.querySelector('.seg input[value="an"]');
-    const max = qte ? Number(qte.max) || 9999 : 9999;
-    const n = qte ? Math.min(max, Math.max(1, parseInt(qte.value, 10) || 1)) : 1;
+    const n = qte ? borner(qte, qte.value) : 1;
     const parAn = !!(annuel && annuel.checked);
     return {
       nom: t(pick.dataset.nom),
       service: pick.dataset.service,
       detail: qte ? `${n} ${t(n > 1 ? qte.dataset.mots : qte.dataset.mot)}` : annuel ? t(parAn ? "calc.yearly" : "calc.monthly").toLowerCase() : "",
       rythme: parAn ? "an" : tarif.unite ? "mois" : "fois",
-      pence: Math.round((parAn ? tarif.an : tarif.prix) * 100) * n,
+      pence: parAn ? Math.round(tarif.an * 100) * n : T.total(tarif, n),
     };
   }
 
@@ -62,6 +64,11 @@
 
   function afficher() {
     const { choix, taux, totaux } = calculer();
+    // Prix dégressif : la ligne montre le prix qui vaut pour la quantité choisie
+    picks.forEach((p) => {
+      const prix = p.querySelector('[data-detail="quantite"]');
+      if (prix) T.quantite(prix, Math.max(1, parseInt(p.querySelector(".qty input").value, 10) || 1));
+    });
     out.replaceChildren(...totaux.map((x) => {
       const bloc = el("div", "calc-total",
         el("p", "calc-label", t("calc.per." + x.rythme) + (taux ? ", " + t("calc.msg.ttc") : "")),
@@ -85,18 +92,22 @@
   picks.forEach((pick) => {
     const coche = pick.querySelector('input[type="checkbox"]');
     const qte = pick.querySelector(".qty input");
+    // Deux formules d'un même produit (data-groupe) ne s'additionnent pas : cocher l'une décoche l'autre
+    const cocher = () => {
+      coche.checked = true;
+      if (pick.dataset.groupe) picks.forEach((p) => { if (p !== pick && p.dataset.groupe === pick.dataset.groupe) p.querySelector('input[type="checkbox"]').checked = false; });
+      afficher();
+    };
     if (qte) {
       pick.querySelectorAll(".qty button").forEach((b) => b.addEventListener("click", () => {
-        const max = Number(qte.max) || 9999;
-        qte.value = Math.min(max, Math.max(1, (parseInt(qte.value, 10) || 1) + Number(b.dataset.step)));
-        coche.checked = true;
-        afficher();
+        qte.value = borner(qte, borner(qte, qte.value) + Number(b.dataset.step));
+        cocher();
       }));
-      qte.addEventListener("input", () => { coche.checked = true; afficher(); });
-      qte.addEventListener("blur", () => { const max = Number(qte.max) || 9999; qte.value = Math.min(max, Math.max(1, parseInt(qte.value, 10) || 1)); afficher(); });
+      qte.addEventListener("input", cocher);
+      qte.addEventListener("blur", () => { qte.value = borner(qte, qte.value); afficher(); });
     }
-    pick.querySelectorAll(".seg input").forEach((r) => r.addEventListener("change", () => { coche.checked = true; afficher(); }));
-    coche.addEventListener("change", afficher);
+    pick.querySelectorAll(".seg input").forEach((r) => r.addEventListener("change", cocher));
+    coche.addEventListener("change", () => (coche.checked ? cocher() : afficher()));
   });
   calc.querySelectorAll('input[name="calc-pays"]').forEach((r) => r.addEventListener("change", afficher));
 

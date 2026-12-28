@@ -38,8 +38,9 @@
 .moment-texte .actions { margin-top: 24px; }
 .moment--nuit { color: #fff; }
 .moment--nuit .moment-texte > p:not([class]) { color: rgba(255, 255, 255, 0.78); }
-.moment--nuit .price, .moment--nuit .price-n { color: #fff; }
-.moment--nuit :is(.price-from, .price-unit) { color: rgba(255, 255, 255, 0.7); }
+.offre .price-remise { display: none; }
+.moment--nuit .price, .moment--nuit .price-n, .moment--nuit .prix-barre:not(.joue) .price-avant { color: #fff; }
+.moment--nuit :is(.price-from, .price-unit, .price-regle, .price-avant) { color: rgba(255, 255, 255, 0.7); }
 .scene-note { font-size: 0.82rem; color: var(--ink-3); }
 
 /* =============== LES ÉCRANS (en em) =============== */

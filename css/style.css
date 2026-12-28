@@ -135,6 +135,24 @@ button { font: inherit; color: inherit; }
 .price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35em; color: var(--ink); }
 .price-from, .price-tax, .price-unit { font-size: 0.95rem; color: var(--ink-3); }
 .price-n { font-weight: 650; }
+.price-regle { flex-basis: 100%; font-size: 0.9rem; color: var(--ink-3); }
+.price-remise { font-size: 0.95rem; font-weight: 650; color: var(--ok); }
+
+/* Prix dégressif : le prix normal se barre, puis le prix réduit prend sa place. */
+.price-avant { position: relative; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+.price-avant::after { content: ""; position: absolute; left: -0.12em; right: -0.12em; top: 54%; height: max(1.5px, 0.075em); border-radius: 2px; background: currentColor; transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .prix-barre { --grand: 1; }
+  .prix-barre .price-avant { transform-origin: 0 82%; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.95s, color 0.4s ease 0.95s; }
+  .prix-barre .price-avant::after { transition: transform 0.38s cubic-bezier(0.65, 0, 0.35, 1) 0.5s; }
+  .prix-barre .price-n { transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.05s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.05s; }
+  .prix-barre .price-remise { transition: opacity 0.35s ease 1.45s; }
+  .prix-barre:not(.joue) .price-avant { transform: scale(var(--grand)); color: var(--ink); transition: none; }
+  .prix-barre:not(.joue) .price-avant::after { transform: scaleX(0); transition: none; }
+  .prix-barre:not(.joue) .price-n { clip-path: inset(0 0 100% 0); transform: translateY(0.7em); transition: none; }
+  .prix-barre:not(.joue) .price-remise { opacity: 0; transition: none; }
+  .prix-barre.joue .price-n { clip-path: inset(-0.2em); }
+}
 
 /* =============== EN-TÊTE =============== */
 .site-header {
@@ -249,6 +267,10 @@ html[lang="en"] .only-fr { display: none; }
 .package-price .price { align-items: baseline; }
 .package-price .price-n { font-stretch: var(--large); font-size: clamp(1.8rem, 2.3vw, 2.2rem); font-weight: 550; line-height: 1.05; letter-spacing: -0.04em; }
 .package-price .price-unit { flex-basis: 100%; margin-top: 5px; font-size: 0.9rem; line-height: 1.35; }
+.package-price .price-avant { font-stretch: var(--large); font-size: 1.15rem; letter-spacing: -0.02em; }
+.package-price .prix-barre { --grand: 1.8; }
+.package-price .price-regle { margin-top: 4px; }
+.package-price:has(.price-regle) + .package-summary { margin-top: 16px; }
 .package-price .price-savings { flex-basis: 100%; margin-top: 7px; color: var(--ok); font-size: 0.88rem; font-weight: 650; line-height: 1.35; }
 .package-summary { min-height: 3.2em; margin-top: 8px; color: var(--ink-2); line-height: 1.45; }
 .package-features { margin-top: 20px; padding-left: 1.15em; list-style: disc; color: var(--ink-2); font-size: 0.96rem; line-height: 1.45; }

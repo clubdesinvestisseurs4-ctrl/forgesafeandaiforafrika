@@ -85,7 +85,7 @@
         <div class="package-grid" role="group" aria-label="Offres Kuwepo" data-i18n-attr="aria-label:packages.kuwepo.aria">
           <article class="package-card">
             <h3 class="package-name" data-i18n="pricing.kuwepo">Kuwepo Essentiel</h3>
-            <p class="package-price"><span class="price" data-price="kuwepo"></span></p>
+            <p class="package-price"><span class="price" data-price="kuwepo" data-detail="regle"></span></p>
             <p class="package-summary" data-i18n="packages.kuwepo.essential.summary">Jusqu’à 20 employés · 1 établissement</p>
             <ul class="package-features">
               <li data-i18n="packages.kuwepo.essential.f1">Pointage par QR code, Wi-Fi et reconnaissance faciale</li>
@@ -99,7 +99,7 @@
           <article class="package-card package-card--featured">
             <p class="package-badge" data-i18n="packages.recommended">Recommandé</p>
             <h3 class="package-name" data-i18n="pricing.kuwepo.pro">Kuwepo Pro</h3>
-            <p class="package-price"><span class="price" data-price="kuwepoPro"></span></p>
+            <p class="package-price"><span class="price" data-price="kuwepoPro" data-detail="regle"></span></p>
             <p class="package-summary" data-i18n="packages.kuwepo.pro.summary">Jusqu’à 100 employés · 3 établissements</p>
             <ul class="package-features">
               <li data-i18n="packages.kuwepo.pro.f1">Tout Essentiel</li>
@@ -177,8 +177,8 @@
           <article class="package-card package-card--featured">
             <p class="package-badge" data-i18n="packages.for.smallteams">Pour petites équipes</p>
             <h3 class="package-name" data-i18n="pricing.poste">CyberBrain Poste</h3>
-            <p class="package-price"><span class="price" data-price="poste"></span></p>
-            <p class="package-summary" data-i18n="packages.cyber.poste.summary">Application CyberBrain pour vos ordinateurs Windows · jusqu’à 3 postes par organisation.</p>
+            <p class="package-price"><span class="price" data-price="poste" data-detail="regle"></span></p>
+            <p class="package-summary" data-i18n="packages.cyber.poste.summary">Application CyberBrain pour vos ordinateurs Windows.</p>
             <ul class="package-features">
               <li data-i18n="packages.cyber.poste.f1">Vérifications de sécurité toutes les 6 heures</li>
               <li data-i18n="packages.cyber.poste.f2">Antivirus, pare-feu, mises à jour et logiciels vulnérables</li>
@@ -224,9 +224,13 @@
         </header>
         <div class="calc-card">
           <ul class="picks">
-            <li class="pick" data-offer="kuwepo" data-nom="pricing.kuwepo" data-service="gestion">
+            <li class="pick" data-offer="kuwepo" data-groupe="kuwepo" data-nom="pricing.kuwepo" data-service="gestion">
               <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.kuwepo">Kuwepo Essentiel</span><span class="price" data-price="kuwepo"></span></span></label>
               <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="20" value="10" data-mot="calc.employee" data-mots="calc.employees" aria-label="Nombre d’employés" data-i18n-attr="aria-label:calc.employees.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
+            </li>
+            <li class="pick" data-offer="kuwepoPro" data-groupe="kuwepo" data-nom="pricing.kuwepo.pro" data-service="gestion">
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.kuwepo.pro">Kuwepo Pro</span><span class="price" data-price="kuwepoPro"></span></span></label>
+              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="21" max="100" value="30" data-mot="calc.employee" data-mots="calc.employees" aria-label="Nombre d’employés" data-i18n-attr="aria-label:calc.employees.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
             </li>
             <li class="pick" data-offer="restaurant" data-nom="pricing.resto" data-service="gestion">
               <label class="pick-main"><input type="checkbox" checked><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.resto">Gestion de restaurant</span><span class="price" data-price="restaurant"></span></span></label>
@@ -243,8 +247,8 @@
               <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.site.custom">Site web sur mesure</span><span class="price" data-price="siteSurmesure"></span></span></label>
             </li>
             <li class="pick" data-offer="poste" data-nom="pricing.poste" data-service="cybersecurite">
-              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.poste">CyberBrain Poste</span><span class="price" data-price="poste"></span></span></label>
-              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" max="3" value="1" data-mot="calc.computer" data-mots="calc.computers" aria-label="Nombre d’ordinateurs" data-i18n-attr="aria-label:calc.computers.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
+              <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.poste">CyberBrain Poste</span><span class="price" data-price="poste" data-detail="quantite"></span></span></label>
+              <div class="qty"><button type="button" data-step="-1" aria-label="Moins" data-i18n-attr="aria-label:calc.less">&minus;</button><input type="number" inputmode="numeric" min="1" value="1" data-mot="calc.computer" data-mots="calc.computers" aria-label="Nombre d’ordinateurs" data-i18n-attr="aria-label:calc.computers.n"><button type="button" data-step="1" aria-label="Plus" data-i18n-attr="aria-label:calc.more">+</button></div>
             </li>
             <li class="pick" data-offer="audit" data-nom="pricing.audit" data-service="cybersecurite">
               <label class="pick-main"><input type="checkbox"><span class="pick-box" aria-hidden="true"></span><span class="pick-txt"><span class="pick-name" data-i18n="pricing.audit">Audit de sécurité</span><span class="price" data-price="audit"></span></span></label>
