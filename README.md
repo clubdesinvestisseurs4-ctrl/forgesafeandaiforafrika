@@ -133,8 +133,8 @@ De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des
   (variable Render `CONTACT_NOTIFICATION_EMAIL`), avec le prospect en Reply-To. Si l'API échoue, le
   site ouvre un mailto pré-rempli vers la même adresse. L'origine du site doit figurer dans
   `CORS_ALLOWED_ORIGINS` côté Render.
-- **Réseaux sociaux** (footer) : seul LinkedIn est affiché (lien réel renseigné le 2026-10-03). Twitter/X
-  et WhatsApp ont été retirés.
+- **Réseaux sociaux** (footer) : LinkedIn et WhatsApp (`https://wa.me/447425201710`, le même numéro que pour les
+  appels). Liens en texte, sans icône, à changer dans les six pages.
 
 ## Langue FR/EN
 
