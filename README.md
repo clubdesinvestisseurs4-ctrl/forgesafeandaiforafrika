@@ -107,17 +107,6 @@ réutiliser les anciens fichiers.
 fiches individuelles de l'équipe ; seule la phrase sur les certifications (`about.preuve1`, section
 « À propos ») subsiste.
 
-**Note interne (à conserver, ne pas publier) :** la section affichait auparavant 5 membres avec photos,
-nom et rôle : Antony Georges Demozart et Koffi Aimé Amen (les deux responsables réels), ainsi que Julien Moreau,
-Marc Willemsen et Camille Berthier. Les photos de Julien, Marc et Camille étaient des visages générés par
-IA (aucune vraie personne, aucun droit à l'image concerné), ajoutées à la demande du fondateur pour
-donner une impression d'équipe plus internationale. Première version : thispersondoesnotexist.com / StyleGAN2 ;
-remplacées le 2026-09-28 par de nouveaux visages générés par IA fournis par le fondateur. Les noms et
-rôles associés étaient fictifs. Les fichiers image (`assets/images/team-*.jpeg`) et les clés
-`team.julien.*` / `team.antony.*` / `team.marc.*` / `team.camille.*` / `team.koffi.*` n'ont pas été
-supprimés du disque, seulement retirés de `index.html` / `js/i18n.js` — à nettoyer si on est certain de
-ne jamais réintroduire la section.
-
 ## Produits maison (Kuwepo, CyberBrain, Trajets CI)
 
 De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des maquettes :
@@ -128,7 +117,7 @@ De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des
   (SOC) clé en main, développé dans `../cyberbrain-v1`. Les textes suivent sa page publique,
   `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clés `links.cyberbrain` et
   `links.cyberbrain.scan`. L'incident affiché est un exemple construit en HTML, et annoncé comme tel.
-- **Trajets CI** (`#trajets-ci`, clés `tc.*`) — l'application de trajets en Côte d'Ivoire, en version bêta.
+- **Trajets CI** (`#trajets-ci`, clés `tc.*`) — l'application de trajets en Côte d'Ivoire.
 
 ## À personnaliser avant mise en ligne
 
