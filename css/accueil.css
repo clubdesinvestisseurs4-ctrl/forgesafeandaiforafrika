@@ -34,7 +34,7 @@
 .offre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 24px; }
 .offre strong { font-size: 1.08rem; font-weight: 650; }
 .offre .price-savings { display: none; }
-.offre .price-unit + .price-unit { flex-basis: 100%; }
+.offre .price-n:only-child { font-weight: 450; color: var(--ink-3); }
 .moment-texte .actions { margin-top: 24px; }
 .moment--nuit { color: #fff; }
 .moment--nuit .moment-texte > p:not([class]) { color: rgba(255, 255, 255, 0.78); }

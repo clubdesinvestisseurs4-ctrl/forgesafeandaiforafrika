@@ -47,7 +47,7 @@ Puis ouvrir `http://localhost:5500`.
 
 Tous les montants sont dans `js/tarifs.js`, et seulement là : changer un nombre met à jour l'accueil
 et la page `pricing.html`, en français et en anglais. `0` affiche « Offert », `null` affiche
-« Sur devis », `an` ajoute le prix à l'année, `installation` le montant payé une fois au départ. Les prix sont des points de départ (« dès »), en livres sterling.
+« Sur devis », `an` ajoute le prix à l'année. Les prix sont des points de départ (« dès »), en livres sterling.
 
 Tarifs publics : Kuwepo Essentiel 5,99 £ par employé et par mois (jusqu’à 20 employés, 1 établissement ; Pro et Entreprise sur devis), gestion de restaurant
 49,99 £ par mois ou 524,99 £ par an, ERP 37,99 £ par mois ou 409,99 £ par an, petit logiciel métier 3 299 £,
@@ -56,8 +56,7 @@ CyberBrain Poste 8,99 £ par ordinateur et par mois, diagnostic de sécurité ci
 complexes sont chiffrés sur devis après cadrage. Les forfaits précisent leur périmètre et leurs livrables avant
 le début de chaque mission. La nouvelle offre de site sur mesure dès 4 500 £ est une proposition locale
 à valider avant publication.
-CyberBrain Entreprise (boîtier) : installation dès 2 400 £ puis dès 790 £ par mois jusqu’à 20 ordinateurs, prix fixés
-le 2026-12-28 ; livraison, douane et parcs plus grands sur devis. Le scan gratuit reprend la page de CyberBrain.
+CyberBrain Entreprise (boîtier) : sur devis, comme sur le site de CyberBrain. Le scan gratuit reprend sa page.
 
 **TVA : aucune.** ForgeSafe n'est pas enregistrée à la TVA britannique (confirmé par le fondateur le
 2026-12-16). Elle n'a donc le droit ni de la facturer ni de l'afficher : le site montre un total unique et
