@@ -6,7 +6,8 @@
               0    -> affiche « Offert » / « Free »
               null -> affiche « Sur devis » / « Custom quote »
      an     : le montant pour un an, affiché après le prix au mois (facultatif)
-     unite  : "mois", "poste", "employe" (par mois et par...), ou rien pour un prix unique
+     unite  : "mois", "poste", "employe", "parc" (par mois et par...), ou rien pour un prix unique
+     installation : le montant payé une fois au départ, affiché sous le prix (facultatif)
    Chaque montant est affiché avec « dès » / « from » devant.
    ========================================================= */
 (() => {
@@ -30,7 +31,7 @@
     // Cybersécurité
     scan:       { prix: 0 },
     poste:      { prix: 8.99, unite: "poste" },
-    boitier:    { prix: null },
+    boitier:    { prix: 790, unite: "parc", installation: 2400 }, // jusqu'à 20 ordinateurs ; livraison et douane en plus
     audit:      { prix: 2900 }, // diagnostic ciblé ; audits multi-systèmes sur devis
     auditComplet: { prix: null },
 
@@ -42,8 +43,8 @@
   };
 
   const MOTS = {
-    fr: { des: "dès", offert: "Offert", devis: "Sur devis", mois: "par mois", poste: "par poste et par mois", employe: "par employé et par mois", ou: "ou", an: "par an", ht: "HT", ttc: "TTC", economisez: "Économisez", versusMois: "vs le paiement mensuel" },
-    en: { des: "from", offert: "Free", devis: "Custom quote", mois: "per month", poste: "per computer, per month", employe: "per employee, per month", ou: "or", an: "per year", ht: "+ VAT", ttc: "inc. VAT", economisez: "Save", versusMois: "vs monthly" },
+    fr: { des: "dès", offert: "Offert", devis: "Sur devis", mois: "par mois", poste: "par poste et par mois", employe: "par employé et par mois", parc: "par mois, jusqu’à 20 ordinateurs", installation: "+ installation dès", ou: "ou", an: "par an", ht: "HT", ttc: "TTC", economisez: "Économisez", versusMois: "vs le paiement mensuel" },
+    en: { des: "from", offert: "Free", devis: "Custom quote", mois: "per month", poste: "per computer, per month", employe: "per employee, per month", parc: "per month, up to 20 computers", installation: "+ setup from", ou: "or", an: "per year", ht: "+ VAT", ttc: "inc. VAT", economisez: "Save", versusMois: "vs monthly" },
   };
 
   // Les centimes ne s'affichent que s'il y en a : 49.99 -> 49,99 £, mais 700 -> 700 £
@@ -78,6 +79,7 @@
       const unite = t.unite ? m[t.unite] : "";
       const an = t.an ? `${m.ou} ${montant(taxe(t.an), lang)} ${m.an}` : "";
       if (unite || an) parts.push(" ", span("price-unit", [unite, an].filter(Boolean).join(", ")));
+      if (t.installation) parts.push(" ", span("price-unit", `${m.installation} ${montant(taxe(t.installation), lang)}`));
       if (t.an && t.unite === "mois") {
         const economie = Math.round((t.prix * 12 - t.an) * 100) / 100;
         if (economie > 0) {

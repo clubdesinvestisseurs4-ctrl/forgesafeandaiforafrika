@@ -408,11 +408,12 @@ html[lang="en"] .soft-name .soft-kind { margin: 18px 0 0; font-size: 1.1rem; }
 .package-price .price { align-items: baseline; }
 .package-price .price-n { font-family: var(--serif); font-size: clamp(1.85rem, 2.6vw, 2.55rem); font-weight: 550; line-height: 1.05; letter-spacing: -0.04em; }
 .package-price .price-unit { flex-basis: 100%; margin-top: 5px; font-size: 0.9rem; line-height: 1.35; }
+.package-price .price-unit + .price-unit { margin: 2px 0 10px; }
 .package-price .price-savings { flex-basis: 100%; margin-top: 7px; color: var(--ok); font-size: 0.88rem; font-weight: 650; line-height: 1.35; }
 .package-summary { min-height: 3.2em; margin-top: 8px; color: var(--ink-2); line-height: 1.45; }
 .package-features { margin-top: 20px; padding-left: 1.15em; list-style: disc; color: var(--ink-2); font-size: 0.96rem; line-height: 1.45; }
 .package-features li + li { margin-top: 9px; }
-.package-note { margin-top: 18px; color: var(--ink-3); font-size: 0.85rem; line-height: 1.4; }
+.package-note { margin: 18px 0; color: var(--ink-3); font-size: 0.85rem; line-height: 1.4; }
 .package-cta { width: 100%; margin-top: auto; padding: 0 16px; white-space: normal; text-align: center; }
 
 /* Choix en pilule : avec ou sans TVA, au mois ou à l'année… */
