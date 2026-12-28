@@ -21,17 +21,18 @@
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <script>
-  // Active les animations seulement si le JS tourne ; filet de sécurité : tout s'affiche au bout de 3 s.
+  // Le style sait que le JS tourne ; filet de sécurité : tout s'affiche au bout de 3 s.
   document.documentElement.className = document.documentElement.className.replace("no-js", "js");
-  setTimeout(function () { document.documentElement.classList.add("hero-done"); }, 3000);
+  setTimeout(function () { var j = document.getElementById("journee"); if (j) j.classList.add("pret"); }, 3000);
   // Tarifs et contact ont leur propre page : les anciens liens (/#tarifs, /#contact) y mènent.
   var page = { "#tarifs": "pricing.html", "#services": "pricing.html", "#estimation": "pricing.html#estimation", "#contact": "contact.html" }[location.hash];
   if (page) location.replace(page);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/accueil.css">
 </head>
 <body>
 
@@ -70,284 +71,275 @@
 
 <main id="top">
 
-  <!-- ================= ACCUEIL&nbsp;: qui on est, les vrais écrans, les trois métiers ================= -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <h1 class="hero-title" id="hero-title">
-        <span class="hero-line" data-i18n="hero.title.l1">On construit vos logiciels.</span>
-        <span class="hero-line" data-i18n="hero.title.l2">Et on les sécurise.</span>
-      </h1>
-      <div class="hero-row">
-        <p class="hero-lead" data-i18n="hero.lead">Logiciels de gestion, cybersécurité et conseil digital&nbsp;: une seule équipe, et des outils que nos clients utilisent déjà tous les jours.</p>
-        <div class="hero-actions">
-          <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
-          <a href="pricing.html" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
-        </div>
-      </div>
+  <!-- ================= UNE JOURNÉE AVEC NOS OUTILS =================
+       Sur grand écran, la scène reste fixe : l'heure et la lumière avancent au défilement (js/journee.js).
+       Sur téléphone, ou si les animations sont réduites, les moments se lisent l'un après l'autre. -->
+  <section class="journee" id="journee">
+    <div class="scene" id="scene">
+      <canvas class="lumiere" id="lumiere" aria-hidden="true"></canvas>
 
-    </div>
-
-    <div class="container">
-      <div class="trades" aria-label="Nos métiers et nos solutions" data-i18n-attr="aria-label:trades.aria">
-        <a class="trade" href="#gestion">
-          <span class="trade-text">
-            <strong data-i18n="trades.gestion.title">Logiciels de gestion</strong>
-            <span data-i18n="trades.gestion.list">Kuwepo, CookAfrica, ERP SYSCOHADA</span>
-            <span class="price" data-price="kuwepo"></span>
-          </span>
-        </a>
-        <a class="trade" href="#cybersecurite">
-          <span class="trade-text">
-            <strong data-i18n="trades.cyber.title">Cybersécurité</strong>
-            <span data-i18n="trades.cyber.list">CyberBrain, audit, scan de votre site</span>
-            <span class="price" data-price="poste"></span>
-          </span>
-        </a>
-        <a class="trade" href="#conseil">
-          <span class="trade-text">
-            <strong data-i18n="trades.conseil.title">Conseil digital</strong>
-            <span data-i18n="trades.conseil.list">Sites web, contenu, outils internes</span>
-            <span class="price" data-price="contenu"></span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PHRASE&nbsp;: se remplit au défilement ================= -->
-  <section class="say" aria-label="Ce que font nos logiciels" data-i18n-attr="aria-label:say.aria">
-    <div class="container">
-      <p class="say-text">
-        <span data-i18n="say.0">Nos logiciels</span>
-        <span data-i18n="say.1">prennent les commandes au restaurant,</span>
-        <span data-i18n="say.2">font pointer les équipes,</span>
-        <span data-i18n="say.3">tiennent la comptabilité et</span>
-        <span data-i18n="say.4">surveillent les ordinateurs de l’entreprise.</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= LOGICIELS DE GESTION ================= -->
-  <section class="soft-sec" id="solutions">
-    <div class="container">
-      <header class="sec-head" id="gestion">
-        <h2 class="h-xl" data-i18n="demos.title">Nos solutions, en production.</h2>
-        <p class="sec-lead" data-i18n="demos.lead">Nos propres produits et les systèmes livrés à nos clients. Les écrans et les vidéos viennent des vraies applications.</p>
-      </header>
-
-      <div class="soft" id="soft">
-        <div class="soft-list">
-
-          <article class="soft-item" id="kuwepo">
-            <div class="soft-text">
-              <div class="soft-name">
-                <h3 class="h-lg">Kuwepo</h3>
-                <p class="soft-kind" data-i18n="soft.kuwepo.kind">Pointage et RH, notre produit</p>
-              </div>
-              <div class="soft-body">
-                <p data-i18n="soft.kuwepo.desc">Chaque employé pointe avec son téléphone. Kuwepo croise le QR code du site, le Wi-Fi de l’entreprise et la reconnaissance faciale&nbsp;: impossible de pointer pour un collègue absent. La paie se calcule en fin de mois.</p>
-                <p class="price price--md" data-price="kuwepo"></p>
-                <div class="soft-actions">
-                  <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo3.mp4" data-poster="assets/posters/kuwepo.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.kuwepo.video">Voir la vidéo, 1 min</span></button>
-                  <a class="btn btn-line only-en" href="contact.html?service=gestion&amp;offre=pricing.kuwepo"><span data-i18n="soft.kuwepo.ask">Parler de Kuwepo</span></a>
-                </div>
+      <div class="ouverture" id="ouverture">
+        <div class="container">
+          <h1 class="ouverture-titre">
+            <span class="ligne"><span data-i18n="hero.title.l1">On construit vos logiciels.</span></span>
+            <span class="ligne"><span data-i18n="hero.title.l2">Et on les sécurise.</span></span>
+          </h1>
+          <div class="ouverture-bas">
+            <div class="ouverture-intro">
+              <p data-i18n="hero.lead">Logiciels de gestion, cybersécurité et conseil digital, avec une seule équipe. Voici une journée de travail avec nos outils.</p>
+              <div class="actions">
+                <a href="https://calendly.com/georges-forgesafeds/forgesafeds-15-min-call-appel-15-min" class="btn btn-primary" target="_blank" rel="noopener"><span data-i18n="cta.book">Réserver 15 minutes</span></a>
+                <a href="pricing.html" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
               </div>
             </div>
-            <figure class="shot shot--kuwepo">
-              <img class="shot-tel" src="assets/screens/kuwepo-connexion.webp" alt="Écran de connexion de Kuwepo sur téléphone" data-i18n-attr="alt:soft.kuwepo.alt" width="720" height="1275" loading="lazy">
-              <img class="shot-card" src="assets/screens/kuwepo-enregistre.webp" alt="" width="720" height="632" loading="lazy">
-            </figure>
-          </article>
-
-          <article class="soft-item" id="cookafrica">
-            <div class="soft-text">
-              <div class="soft-name">
-                <h3 class="h-lg">CookAfrica</h3>
-                <p class="soft-kind" data-i18n="soft.cook.kind">Gestion de restaurant, utilisée chaque jour</p>
-              </div>
-              <div class="soft-body">
-                <p data-i18n="soft.cook.desc">La commande prise en salle arrive aussitôt en cuisine et au bar. Chaque poste traite sa part, et tout se retrouve à la caisse sans rien ressaisir.</p>
-                <p class="price price--md" data-price="restaurant"></p>
-                <div class="soft-actions">
-                  <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo1.mp4" data-poster="assets/posters/cookafrica.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.cook.video">Voir la vidéo, 2 min</span></button>
-                  <a class="btn btn-line only-en" href="contact.html?service=gestion&amp;offre=pricing.resto"><span data-i18n="soft.cook.ask">Parler de CookAfrica</span></a>
-                </div>
-              </div>
-            </div>
-            <figure class="shot shot--cook">
-              <img class="shot-a" src="assets/screens/cook-salle.webp" alt="Une commande de la table 5&nbsp;: saisie en salle, puis affichée en cuisine, au bar et à la caisse" data-i18n-attr="alt:soft.cook.alt" width="1014" height="840" loading="lazy">
-              <img class="shot-b" src="assets/screens/cook-cuisine.webp" alt="" width="728" height="580" loading="lazy">
-              <img class="shot-c" src="assets/screens/cook-caisse.webp" alt="" width="844" height="536" loading="lazy">
-            </figure>
-          </article>
-
-          <article class="soft-item" id="erp">
-            <div class="soft-text">
-              <div class="soft-name">
-                <h3 class="h-lg">ERP SYSCOHADA</h3>
-                <p class="soft-kind" data-i18n="soft.erp.kind">Comptabilité de plusieurs sociétés</p>
-              </div>
-              <div class="soft-body">
-                <p data-i18n="soft.erp.desc">Journaux, balances et états financiers, par société et consolidés automatiquement, aux normes SYSCOHADA. Ce qui demandait des jours de rapprochement tient dans un tableau de bord.</p>
-                <p class="price price--md" data-price="erp"></p>
-                <div class="soft-actions">
-                  <button type="button" class="btn btn-line only-fr" data-video="assets/data-video-src/demo2.mp4" data-poster="assets/posters/erp.jpg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg><span data-i18n="soft.erp.video">Voir la vidéo, 1 min</span></button>
-                  <a class="btn btn-line only-en" href="contact.html?service=gestion&amp;offre=pricing.erp"><span data-i18n="soft.erp.ask">Parler de l’ERP</span></a>
-                </div>
-              </div>
-            </div>
-            <figure class="shot shot--erp">
-              <img src="assets/screens/erp-balance.webp" alt="Balance générale dans l'ERP comptable" data-i18n-attr="alt:soft.erp.alt" width="1330" height="680" loading="lazy">
-            </figure>
-          </article>
-
-        </div>
-        <div class="soft-stage" id="softStage"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CYBERBRAIN&nbsp;: la section sombre ================= -->
-  <section class="night" id="cybersecurite">
-    <div class="container" id="cyberbrain">
-      <header class="night-head">
-        <h2 class="h-xl"><span data-i18n="night.title.l1">CyberBrain surveille.</span> <span data-i18n="night.title.l2">Nos experts confirment.</span></h2>
-        <p data-i18n="night.lead">Notre centre de cyberdéfense suit vos ordinateurs, vos serveurs et votre réseau en temps réel, et riposte aux attaques. Un expert vérifie chaque incident, puis vous l’explique en langage clair.</p>
-        <div class="night-actions">
-          <a class="btn btn-primary" href="https://cyberbrain.forgesafeds.org/fr" data-i18n-attr="href:links.cyberbrain" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta">Découvrir CyberBrain</span></a>
-          <a class="btn btn-night" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta2">Scanner mon site gratuitement</span></a>
-        </div>
-      </header>
-
-      <!-- Ce que CyberBrain surveille, de chaque côté du rapport qu'il en tire. -->
-      <div class="hub">
-        <ul class="hub-side hub-side--l">
-          <li><span data-i18n="scope.1">Antivirus</span></li>
-          <li><span data-i18n="scope.2">Pare-feu et réglages</span></li>
-          <li><span data-i18n="scope.3">Mises à jour et logiciels</span></li>
-        </ul>
-
-        <div class="report" role="img" aria-label="Exemple de rapport CyberBrain&nbsp;: antivirus actif, pare-feu à corriger, mises à jour à planifier, un incident confirmé par un expert." data-i18n-attr="aria-label:report.aria">
-          <div class="report-head" aria-hidden="true">
-            <span class="report-org"><strong data-i18n="report.org">Votre entreprise</strong><small data-i18n="report.example">Exemple de rapport</small></span>
-            <svg class="score-ring" viewBox="0 0 80 80"><circle class="score-track" cx="40" cy="40" r="34"/><circle class="score-arc" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="81.2"/></svg>
-            <span class="report-score"><b>62</b>/100</span>
-          </div>
-          <ul class="checks" aria-hidden="true">
-            <li><span data-i18n="report.c1">Antivirus en temps réel</span><span class="chip chip-ok" data-i18n="report.ok">Actif</span></li>
-            <li><span data-i18n="report.c2">Pare-feu désactivé sur 2 postes</span><span class="chip chip-fix" data-i18n="report.fix">À corriger</span></li>
-            <li><span data-i18n="report.c3">Mises à jour Windows en retard</span><span class="chip chip-plan" data-i18n="report.plan">À planifier</span></li>
-            <li><span data-i18n="report.c5">Clé USB inconnue</span><span class="chip chip-ok" data-i18n="report.blocked">Bloquée</span></li>
-          </ul>
-          <div class="report-incident" aria-hidden="true">
-            <p class="kicker" data-i18n="report.kicker">Incident confirmé par votre expert</p>
-            <p data-i18n="report.story">Essais de mots de passe répétés sur le serveur de fichiers&nbsp;: adresse source bloquée, gravité élevée.</p>
+            <ul class="metiers" aria-label="Nos métiers et leur premier prix" data-i18n-attr="aria-label:trades.aria">
+              <li><a href="#gestion"><strong data-i18n="trades.gestion.title">Logiciels de gestion</strong><span class="price" data-price="kuwepo"></span></a></li>
+              <li><a href="#cybersecurite"><strong data-i18n="trades.cyber.title">Cybersécurité</strong><span class="price" data-price="poste"></span></a></li>
+              <li><a href="#conseil"><strong data-i18n="trades.conseil.title">Sites web et contenu</strong><span class="price" data-price="contenu"></span></a></li>
+            </ul>
           </div>
         </div>
-
-        <ul class="hub-side hub-side--r">
-          <li><span data-i18n="scope.4">Connexions et comptes</span></li>
-          <li><span data-i18n="scope.5">Trafic réseau</span></li>
-          <li><span data-i18n="scope.6">Votre site exposé sur Internet</span></li>
-        </ul>
       </div>
 
-      <dl class="night-facts">
-        <div><dt>15</dt><dd data-i18n="cb.f1">actions de correction et de riposte</dd></div>
-        <div><dt>6 h</dt><dd data-i18n="cb.f2">entre deux analyses de chaque ordinateur</dd></div>
-        <div><dt>100 %</dt><dd data-i18n="cb.f3">des incidents confirmés par un expert</dd></div>
-      </dl>
-    </div>
-  </section>
+      <p class="horloge" id="horloge" aria-hidden="true"><span>0</span><span>7</span><i>:</i><span>5</span><span>8</span></p>
 
-  <!-- ================= CONSEIL DIGITAL ================= -->
-  <section class="conseil" id="conseil">
-    <div class="container conseil-grid">
-      <div class="conseil-text">
-        <h2 class="h-xl" data-i18n="conseil.title">Votre site, vos réseaux, vos outils.</h2>
-        <p data-i18n="conseil.desc">Nous créons votre site, nous aidons à produire votre contenu et nous mettons en place les outils internes dont votre équipe a besoin.</p>
-        <p class="price price--md" data-price="contenu"></p>
-        <a class="btn btn-line" href="contact.html?service=consultance"><span data-i18n="services.card3.link">Parler de votre présence digitale</span></a>
-      </div>
-      <figure class="conseil-visual">
-        <div class="web">
-          <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span class="web-url" data-i18n="conseil.url">trajetsci.forgesafeds.org</span></div>
-          <img src="assets/images/site-trajets-ci.webp" data-src-en="assets/images/site-cyberbrain-en.webp" alt="Le site de Trajets CI, conçu par ForgeSafe" data-i18n-attr="alt:services.card3.alt" width="1200" height="780" loading="lazy">
+      <!-- 07:58, Kuwepo -->
+      <article class="moment" id="kuwepo" data-heure="7.967">
+        <div class="moment-texte">
+          <h2><span class="moment-heure">07:58</span> <span data-i18n="jour.kuwepo.titre">L’équipe pointe.</span></h2>
+          <p data-i18n="jour.kuwepo.texte">Chacun scanne le QR code de l’entrée avec son téléphone. Kuwepo vérifie aussi le Wi⁠-⁠Fi de l’entreprise et le visage&nbsp;: personne ne pointe pour un collègue absent. En fin de mois, il calcule la paie.</p>
+          <p class="offre"><strong>Kuwepo</strong><span class="price" data-price="kuwepo"></span></p>
+          <div class="actions">
+            <a class="btn btn-line" href="contact.html?service=gestion&amp;offre=pricing.kuwepo"><span data-i18n="soft.kuwepo.ask">Parler de Kuwepo</span></a>
+            <button type="button" class="lien only-fr" data-video="assets/data-video-src/demo3.mp4" data-poster="assets/posters/kuwepo.jpg"><span data-i18n="soft.kuwepo.video">Voir la vidéo, 1 min</span></button>
+          </div>
         </div>
-        <ul class="nets">
-          <li><img src="assets/reseaux/tiktok.svg" alt="" width="34" height="34" loading="lazy">TikTok</li>
-          <li><img src="assets/reseaux/facebook.svg" alt="" width="34" height="34" loading="lazy">Facebook</li>
-          <li><img src="assets/reseaux/instagram.svg" alt="" width="34" height="34" loading="lazy">Instagram</li>
-          <li><img src="assets/reseaux/whatsapp.svg" alt="" width="34" height="34" loading="lazy">WhatsApp</li>
-        </ul>
-      </figure>
+        <div class="mur mur--kuwepo" role="img" aria-label="Sur un téléphone, Kuwepo vérifie le QR code, le Wi-Fi et le visage, puis enregistre l’arrivée à 07:58." data-i18n-attr="aria-label:jour.kuwepo.alt">
+          <div class="affiche" data-ombre="6" aria-hidden="true">
+            <b>Kuwepo</b>
+            <svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h3v1h-3zM13 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM12 1h2v1h-2zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h2v1h-2zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h2v1h-2zM12 7h2v1h-2zM15 7h2v1h-2zM0 8h1v1h-1zM3 8h7v1h-7zM11 8h1v1h-1zM15 8h3v1h-3zM20 8h1v1h-1zM22 8h3v1h-3zM2 9h4v1h-4zM7 9h3v1h-3zM13 9h3v1h-3zM19 9h5v1h-5zM1 10h2v1h-2zM4 10h1v1h-1zM6 10h4v1h-4zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h2v1h-2zM21 10h1v1h-1zM24 10h1v1h-1zM2 11h4v1h-4zM7 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h4v1h-4zM1 12h1v1h-1zM4 12h6v1h-6zM11 12h2v1h-2zM15 12h2v1h-2zM18 12h2v1h-2zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM8 13h3v1h-3zM14 13h4v1h-4zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h3v1h-3zM6 14h1v1h-1zM11 14h2v1h-2zM14 14h2v1h-2zM18 14h1v1h-1zM20 14h5v1h-5zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h5v1h-5zM15 15h2v1h-2zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h2v1h-2zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h6v1h-6zM22 16h2v1h-2zM8 17h1v1h-1zM10 17h3v1h-3zM14 17h3v1h-3zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM12 19h5v1h-5zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM12 20h1v1h-1zM14 20h7v1h-7zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h2v1h-2zM14 21h5v1h-5zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h2v1h-2zM17 22h1v1h-1zM20 22h5v1h-5zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM18 23h3v1h-3zM22 23h3v1h-3zM0 24h7v1h-7zM8 24h3v1h-3zM12 24h3v1h-3zM16 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg>
+            <span data-i18n="ui.k.affiche">Scannez pour pointer</span>
+          </div>
+          <div class="tel-k" data-ombre="26" aria-hidden="true">
+            <div class="tel-k-ecran">
+              <p class="k-barre"><span>07:58</span></p>
+              <p class="k-titre" data-i18n="ui.k.titre">Pointer</p>
+              <ul class="k-verifs">
+                <li><span data-i18n="ui.k.v1">QR code de l’entrée</span><i></i></li>
+                <li><span data-i18n="ui.k.v2">Wi-Fi de l’entreprise</span><i></i></li>
+                <li><span data-i18n="ui.k.v3">Visage reconnu</span><i></i></li>
+              </ul>
+              <div class="k-zone">
+                <p class="k-arrivee" data-i18n="ui.k.arrivee">Arrivée</p>
+                <p class="k-ok" data-i18n="ui.k.ok">Arrivée enregistrée à 07:58</p>
+              </div>
+              <p class="k-depart" data-i18n="ui.k.depart">Départ</p>
+              <p class="k-aide" data-i18n="ui.k.aide">Vous devez être connecté au Wi⁠-⁠Fi de l’entreprise pour que le pointage soit accepté.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12:40, CookAfrica -->
+      <article class="moment" id="cookafrica" data-heure="12.667">
+        <div class="moment-texte">
+          <h2><span class="moment-heure">12:40</span> <span data-i18n="jour.cook.titre">La table&nbsp;5 commande.</span></h2>
+          <p data-i18n="jour.cook.texte">La commande prise en salle s’affiche aussitôt en cuisine et au bar. Chacun prépare sa part, et la caisse a déjà le total. Personne ne ressaisit rien.</p>
+          <p class="offre"><strong>CookAfrica</strong><span class="price" data-price="restaurant"></span></p>
+          <div class="actions">
+            <a class="btn btn-line" href="contact.html?service=gestion&amp;offre=pricing.resto"><span data-i18n="soft.cook.ask">Parler de CookAfrica</span></a>
+            <button type="button" class="lien only-fr" data-video="assets/data-video-src/demo1.mp4" data-poster="assets/posters/cookafrica.jpg"><span data-i18n="soft.cook.video">Voir la vidéo, 2 min</span></button>
+          </div>
+        </div>
+        <div class="mur mur--cook" role="img" aria-label="La commande de la table 5 part de la salle, arrive en cuisine, puis son total s’affiche à la caisse." data-i18n-attr="aria-label:jour.cook.alt">
+          <div class="app c-commande" data-ombre="22" aria-hidden="true">
+            <p class="c-tete"><b data-i18n="ui.c.commande">Nouvelle commande</b><span data-i18n="ui.c.table">Table 5</span></p>
+            <ul class="c-lignes">
+              <li><i>1</i><span>Sauce Emérédji</span><b><span data-n="10000">10 000</span> FCFA</b></li>
+              <li><i>1</i><span>Foutou</span><b><span data-n="1000">1 000</span> FCFA</b></li>
+              <li><i>1</i><span>Côtes de Bordeaux</span><b><span data-n="40000">40 000</span> FCFA</b></li>
+            </ul>
+            <p class="c-total"><span data-i18n="ui.c.total">Total commande</span><b><span data-n="51000">51 000</span> FCFA</b></p>
+            <p class="c-envoi"><span class="c-bouton"><span data-i18n="ui.c.envoyer">Envoyer en cuisine</span><span data-i18n="ui.c.envoyee">Commande envoyée</span></span></p>
+          </div>
+          <div class="app c-cuisine" data-ombre="14" aria-hidden="true">
+            <p class="c-tete c-tete--clair"><b data-i18n="ui.c.cuisine">Écran cuisine</b><span class="c-attente" data-i18n="ui.c.attente">En attente</span></p>
+            <p class="c-num">CMD-0001 <span data-i18n="ui.c.table">Table 5</span></p>
+            <ul class="c-lignes"><li><i>1</i><span>Sauce Emérédji</span></li><li><i>1</i><span>Foutou</span></li></ul>
+          </div>
+          <div class="app c-caisse" data-ombre="14" aria-hidden="true">
+            <p class="c-tete c-tete--clair"><b data-i18n="ui.c.caisse">Caisse</b><span data-i18n="ui.c.table">Table 5</span></p>
+            <p class="c-reste"><span data-i18n="ui.c.reste">Reste à payer</span><b><span data-n="51000">51 000</span> FCFA</b></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18:30, ERP -->
+      <article class="moment" id="erp" data-heure="18.5">
+        <div class="moment-texte">
+          <h2><span class="moment-heure">18:30</span> <span data-i18n="jour.erp.titre">Les comptes tombent juste.</span></h2>
+          <p data-i18n="jour.erp.texte">Journaux, balance et états financiers aux normes SYSCOHADA, société par société, puis consolidés automatiquement. Le rapprochement qui prenait des jours tient sur un écran.</p>
+          <p class="offre"><strong data-i18n="jour.erp.nom">ERP SYSCOHADA</strong><span class="price" data-price="erp"></span></p>
+          <div class="actions">
+            <a class="btn btn-line" href="contact.html?service=gestion&amp;offre=pricing.erp"><span data-i18n="soft.erp.ask">Parler de l’ERP</span></a>
+            <button type="button" class="lien only-fr" data-video="assets/data-video-src/demo2.mp4" data-poster="assets/posters/erp.jpg"><span data-i18n="soft.erp.video">Voir la vidéo, 1 min</span></button>
+          </div>
+        </div>
+        <div class="mur mur--erp" role="img" aria-label="La balance générale dans l’ERP : le total des débits est égal au total des crédits." data-i18n-attr="aria-label:jour.erp.alt">
+          <div class="app e-app" data-ombre="22" aria-hidden="true">
+            <ul class="e-menu">
+              <li data-i18n="ui.e.m1">Tableau de bord</li><li data-i18n="ui.e.m2">Journaux</li><li data-i18n="ui.e.m3">Grand livre</li><li class="on" data-i18n="ui.e.m4">Balance</li><li data-i18n="ui.e.m5">Bilan</li><li data-i18n="ui.e.m6">Trésorerie</li><li data-i18n="ui.e.m7">Tiers</li>
+            </ul>
+            <div class="e-page">
+              <p class="e-titre"><b data-i18n="ui.e.titre">Balance générale</b><span data-i18n="ui.e.annee">Exercice 2026</span></p>
+              <table>
+                <thead><tr><th data-i18n="ui.e.c1">Compte</th><th data-i18n="ui.e.c2">Libellé</th><th data-i18n="ui.e.c3">Débit</th><th data-i18n="ui.e.c4">Crédit</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td data-i18n="ui.e.l1">Capital social</td><td></td><td data-n="12000000">12 000 000</td></tr>
+                  <tr><td>241</td><td data-i18n="ui.e.l2">Matériel et outillage</td><td data-n="6400000">6 400 000</td><td></td></tr>
+                  <tr><td>311</td><td data-i18n="ui.e.l3">Marchandises</td><td data-n="1850000">1 850 000</td><td></td></tr>
+                  <tr><td>401</td><td data-i18n="ui.e.l4">Fournisseurs</td><td></td><td data-n="2310000">2 310 000</td></tr>
+                  <tr><td>521</td><td data-i18n="ui.e.l5">Banques</td><td data-n="9276000">9 276 000</td><td></td></tr>
+                  <tr><td>571</td><td data-i18n="ui.e.l6">Caisse</td><td data-n="1134000">1 134 000</td><td></td></tr>
+                  <tr><td>601</td><td data-i18n="ui.e.l7">Achats de marchandises</td><td data-n="5720000">5 720 000</td><td></td></tr>
+                  <tr><td>661</td><td data-i18n="ui.e.l8">Salaires du personnel</td><td data-n="4300000">4 300 000</td><td></td></tr>
+                  <tr><td>701</td><td data-i18n="ui.e.l9">Ventes de marchandises</td><td></td><td data-n="14370000">14 370 000</td></tr>
+                </tbody>
+                <tfoot><tr><td></td><td data-i18n="ui.e.total">Totaux</td><td data-n="28680000" data-compte>28 680 000</td><td data-n="28680000" data-compte>28 680 000</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02:14, CyberBrain -->
+      <article class="moment moment--nuit" id="cyberbrain" data-heure="26.234">
+        <div class="moment-texte">
+          <h2><span class="moment-heure">02:14</span> <span data-i18n="jour.cyber.titre">Quelqu’un essaie d’entrer.</span></h2>
+          <p data-i18n="jour.cyber.texte">Des mots de passe sont essayés en série sur le serveur de fichiers. CyberBrain suit les ordinateurs, les serveurs et le réseau en temps réel&nbsp;: il repère l’attaque et bloque l’adresse.</p>
+          <p class="offre"><strong>CyberBrain</strong><span class="price" data-price="poste"></span></p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://cyberbrain.forgesafeds.org/fr" data-i18n-attr="href:links.cyberbrain" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta">Découvrir CyberBrain</span></a>
+            <a class="lien" href="https://cyberbrain.forgesafeds.org/fr#scan-gratuit" data-i18n-attr="href:links.cyberbrain.scan" target="_blank" rel="noopener"><span data-i18n="demos.card4.cta2">Scanner mon site gratuitement</span></a>
+          </div>
+        </div>
+        <div class="mur mur--cyber" role="img" aria-label="CyberBrain relève des essais de mots de passe à 02:14, bloque l’adresse, puis l’expert explique l’incident le matin." data-i18n-attr="aria-label:jour.cyber.alt">
+          <div class="app b-app" data-ombre="22" data-lueur aria-hidden="true">
+            <p class="b-tete"><b>CyberBrain</b><span data-i18n="ui.b.org">Votre entreprise</span></p>
+            <div class="b-etat">
+              <p class="b-calme" data-i18n="ui.b.calme">Rien à signaler</p>
+              <p class="b-alerte" data-i18n="ui.b.alerte">Attaque sur le serveur de fichiers</p>
+              <p class="b-bloque" data-i18n="ui.b.bloque">Attaque bloquée</p>
+              <p class="b-confirme" data-i18n="ui.b.confirme">Confirmé par un expert</p>
+            </div>
+            <div class="b-corps">
+              <ul class="b-suivi">
+                <li><span data-i18n="ui.b.s1">Antivirus</span><em data-i18n="ui.b.actif">Actif</em></li>
+                <li><span data-i18n="ui.b.s2">Pare-feu</span><em data-i18n="ui.b.actif">Actif</em></li>
+                <li><span data-i18n="ui.b.s3">Mises à jour</span><em data-i18n="ui.b.ajour">À jour</em></li>
+                <li><span data-i18n="ui.b.s4">Trafic réseau</span><em data-i18n="ui.b.normal">Normal</em></li>
+              </ul>
+              <ol class="b-journal">
+                <li><time>02:14:07</time><span data-i18n="ui.b.j1">Mot de passe refusé, compte admin</span></li>
+                <li><time>02:14:08</time><span data-i18n="ui.b.j2">Mot de passe refusé, compte compta</span></li>
+                <li><time>02:14:09</time><span data-i18n="ui.b.j1">Mot de passe refusé, compte admin</span></li>
+                <li class="b-stop"><time>02:14:10</time><span data-i18n="ui.b.j4">Adresse source bloquée au pare-feu</span></li>
+              </ol>
+            </div>
+            <div class="b-message">
+              <p class="b-qui"><b data-i18n="ui.b.expert">Votre expert</b><time>08:05</time></p>
+              <p data-i18n="ui.b.message">Cette nuit, quelqu’un a essayé des mots de passe en série sur votre serveur de fichiers. L’adresse est bloquée et aucun compte n’a été ouvert. À faire cette semaine&nbsp;: activer la double vérification pour les administrateurs.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08:05, l'expert : la même fenêtre, le lendemain matin -->
+      <article class="moment" id="expert" data-heure="32.084">
+        <div class="moment-texte">
+          <h2><span class="moment-heure">08:05</span> <span data-i18n="jour.expert.titre">Vous savez ce qui s’est passé.</span></h2>
+          <p data-i18n="jour.expert.texte">Un expert vérifie chaque incident, puis vous l’explique en langage clair&nbsp;: ce qui a été tenté, ce qui a été bloqué, ce qu’il reste à faire.</p>
+          <p class="offre"><strong data-i18n="pricing.box">CyberBrain Entreprise</strong><span class="price" data-price="boitier"></span></p>
+          <div class="actions">
+            <a class="btn btn-line" href="contact.html?service=cybersecurite&amp;offre=pricing.box"><span data-i18n="jour.expert.cta">Parler à un expert</span></a>
+          </div>
+        </div>
+        <div class="mur mur--expert" aria-hidden="true">
+          <div class="app b-app" data-ombre="22">
+            <p class="b-tete"><b>CyberBrain</b><span data-i18n="ui.b.org">Votre entreprise</span></p>
+            <div class="b-etat"><p class="b-confirme" data-i18n="ui.b.confirme">Confirmé par un expert</p></div>
+            <div class="b-message">
+              <p class="b-qui"><b data-i18n="ui.b.expert">Votre expert</b><time>08:05</time></p>
+              <p data-i18n="ui.b.message">Cette nuit, quelqu’un a essayé des mots de passe en série sur votre serveur de fichiers. L’adresse est bloquée et aucun compte n’a été ouvert. À faire cette semaine&nbsp;: activer la double vérification pour les administrateurs.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <p class="scene-note" data-i18n="jour.note">Écrans redessinés pour cette page, avec des données d’exemple.</p>
     </div>
   </section>
 
   <!-- ================= TRAJETS CI ================= -->
   <section class="trajets" id="trajets-ci">
-    <div class="container trajets-grid">
-      <figure class="phones">
-        <img class="tel tel--l" src="assets/posters/trajets-ci.webp" data-src-en="assets/screens/en/trajets-accueil.webp" alt="" width="563" height="1170" loading="lazy">
-        <img class="tel tel--m" src="assets/screens/trajets-resultats.webp" data-src-en="assets/screens/en/trajets-resultats.webp" alt="Trajets CI&nbsp;: les moyens de transport comparés entre Angré et Gare Sud, avec leur prix" data-i18n-attr="alt:tc.alt" width="563" height="1170" loading="lazy">
-        <img class="tel tel--r" src="assets/screens/trajets-guidage.webp" data-src-en="assets/screens/en/trajets-guidage.webp" alt="" width="563" height="1170" loading="lazy">
+    <div class="container trajets-grille">
+      <div class="trajets-texte">
+        <h2 class="h-xl" data-i18n="tc.title">Notre propre appli&nbsp;: Trajets CI.</h2>
+        <p data-i18n="tc.desc">Gbaka, woro-woro, taxi, bus SOTRA ou bateau-bus&nbsp;: l’appli compare les façons d’aller de A à B en Côte d’Ivoire, avec le prix de chaque étape, puis guide le trajet à l’écran et à voix haute. Elle est en version bêta.</p>
+        <div class="actions">
+          <a class="btn btn-line" href="https://trajetsci.forgesafeds.org" target="_blank" rel="noopener"><span data-i18n="tc.cta">Découvrir Trajets CI</span></a>
+          <a class="lien" href="https://trajetsci.web.app" target="_blank" rel="noopener"><span data-i18n="tc.cta2">Ouvrir l’appli</span></a>
+        </div>
+      </div>
+      <figure class="trajets-tels">
+        <img src="assets/posters/trajets-ci.webp" data-src-en="assets/screens/en/trajets-accueil.webp" alt="" width="563" height="1170" loading="lazy">
+        <img src="assets/screens/trajets-resultats.webp" data-src-en="assets/screens/en/trajets-resultats.webp" alt="Trajets CI : les moyens de transport comparés entre Angré et Gare Sud, avec leur prix" data-i18n-attr="alt:tc.alt" width="563" height="1170" loading="lazy">
+        <img src="assets/screens/trajets-guidage.webp" data-src-en="assets/screens/en/trajets-guidage.webp" alt="" width="563" height="1170" loading="lazy">
       </figure>
-      <div class="trajets-text">
-        <h2 class="h-xl">Trajets CI</h2>
-        <p class="soft-kind" data-i18n="tc.kind">Se déplacer en Côte d’Ivoire, notre produit en version bêta</p>
-        <p data-i18n="tc.desc">De A à B, Trajets CI combine gbaka, woro-woro, taxi, bus SOTRA et bateau-bus, avec le prix de chaque tronçon. Pendant le trajet, l’appli guide à l’écran et à voix haute.</p>
-        <ul class="ticks">
-          <li><span data-i18n="tc.p1">Tous les transports comparés</span></li>
-          <li><span data-i18n="tc.p2">Guidage à voix haute, même sans savoir lire</span></li>
-          <li><span data-i18n="tc.p3">Trajets déjà consultés disponibles hors ligne</span></li>
+    </div>
+  </section>
+
+  <!-- ================= SITES WEB ET CONTENU ================= -->
+  <section class="sites" id="conseil">
+    <div class="container sites-grille">
+      <div class="sites-texte">
+        <h2 class="h-xl" data-i18n="conseil.title">On fait aussi votre site et votre contenu.</h2>
+        <p data-i18n="conseil.desc">Un site clair et rapide, et de l’aide pour produire vos publications sur TikTok, Facebook, Instagram et WhatsApp. On fixe ensemble ce qui sera livré avant de commencer.</p>
+        <ul class="sites-offres">
+          <li><a href="contact.html?service=consultance&amp;offre=pricing.site"><strong data-i18n="pricing.site">Site vitrine essentiel</strong><span class="price" data-price="site"></span></a></li>
+          <li><a href="contact.html?service=consultance&amp;offre=pricing.content"><strong data-i18n="pricing.content">Contenu et réseaux</strong><span class="price" data-price="contenu"></span></a></li>
         </ul>
-        <div class="soft-actions">
-          <a class="btn btn-primary" href="https://trajetsci.forgesafeds.org" target="_blank" rel="noopener"><span data-i18n="tc.cta">Découvrir Trajets CI</span></a>
-          <a class="btn btn-line" href="https://trajetsci.web.app" target="_blank" rel="noopener"><span data-i18n="tc.cta2">Ouvrir l’appli</span></a>
-        </div>
       </div>
+      <figure class="sites-image">
+        <img src="assets/images/site-cyberbrain-fr.webp" data-src-en="assets/images/site-cyberbrain-en.webp" alt="Le site de CyberBrain, conçu par ForgeSafe" data-i18n-attr="alt:services.card3.alt" width="1800" height="905" loading="lazy">
+      </figure>
     </div>
   </section>
 
-  <!-- ================= À PROPOS ================= -->
-  <section class="about" id="apropos">
+  <!-- ================= À PROPOS : ce qui arrive sur le terrain, ce que fait le logiciel ================= -->
+  <section class="terrain" id="apropos">
     <div class="container">
-      <h2 class="h-xl about-title" data-i18n="about.title">Conçu pour le terrain&nbsp;: la connexion qui coupe, les équipes sur plusieurs sites, les besoins qui changent.</h2>
-      <div class="about-grid">
-        <article>
-          <h3 data-i18n="about.point1.title">Sur mesure</h3>
-          <p data-i18n="about.point1.desc">Chaque solution est conçue autour de vos processus réels.</p>
-        </article>
-        <article>
-          <h3 data-i18n="about.point2.title">Sécurité intégrée</h3>
-          <p data-i18n="about.point2.desc">La cybersécurité fait partie du projet dès le premier jour.</p>
-        </article>
-        <article>
-          <h3 data-i18n="about.point3.title">Accompagnement continu</h3>
-          <p data-i18n="about.point3.desc">Formation, suivi et évolutions après le déploiement.</p>
-        </article>
-      </div>
-
-      <div class="trust">
-        <div>
-          <p data-i18n="about.infra.label">Propulsé par</p>
-          <ul><li>Google Cloud</li><li>AWS</li><li>Microsoft</li><li>Oracle</li></ul>
-        </div>
-        <div>
-          <p data-i18n="team.cert_label">Nos experts sont certifiés</p>
-          <ul><li>CompTIA</li><li>Microsoft</li><li>Google</li></ul>
-        </div>
+      <h2 class="h-xl" data-i18n="about.title">Pensé pour ce qui arrive vraiment.</h2>
+      <dl class="terrain-liste">
+        <div><dt data-i18n="about.q1">La connexion coupe.</dt><dd data-i18n="about.r1">Trajets CI garde les trajets déjà consultés, même hors ligne.</dd></div>
+        <div><dt data-i18n="about.q2">L’équipe est sur plusieurs sites.</dt><dd data-i18n="about.r2">Kuwepo suit chaque établissement, avec son propre QR code à l’entrée.</dd></div>
+        <div><dt data-i18n="about.q3">Le groupe a plusieurs sociétés.</dt><dd data-i18n="about.r3">L’ERP tient les comptes de chacune, puis les consolide.</dd></div>
+        <div><dt data-i18n="about.q4">Tout le monde ne lit pas.</dt><dd data-i18n="about.r4">Trajets CI guide à voix haute, étape par étape.</dd></div>
+      </dl>
+      <div class="terrain-preuve">
+        <p data-i18n="about.preuve1">Nos experts sont certifiés CompTIA, Microsoft et Google.</p>
+        <p data-i18n="about.preuve2">Nos applications tournent sur Google Cloud, AWS, Microsoft et Oracle.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= POUR FINIR : vers la page contact ================= -->
+  <!-- ================= POUR FINIR ================= -->
   <section class="fin" aria-labelledby="finTitle">
     <div class="container fin-inner">
       <h2 class="h-xxl" id="finTitle" data-i18n="contact.title">Dites-nous ce qu’il vous faut.</h2>
       <div class="fin-side">
-        <p data-i18n="contact.lead">Quelques lignes suffisent. Nous répondons généralement sous 24 à 48 h.</p>
-        <div class="fin-actions">
+        <p><span class="fin-heure" id="finHeure" hidden></span> <span data-i18n="contact.lead">Quelques lignes suffisent. Nous répondons généralement sous 24 à 48&nbsp;h.</span></p>
+        <div class="actions">
           <a href="contact.html" class="btn btn-primary"><span data-i18n="contact.write">Nous écrire</span></a>
           <a href="pricing.html" class="btn btn-line"><span data-i18n="hero.cta.prices">Voir les tarifs</span></a>
         </div>
@@ -400,5 +392,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/consent.js"></script>
 <script src="js/main.js"></script>
+<script src="js/journee.js"></script>
 </body>
 </html>

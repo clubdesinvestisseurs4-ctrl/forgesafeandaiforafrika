@@ -8,9 +8,8 @@
   if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 
   const t = (key, fallback) => (window.forgesafeI18n ? window.forgesafeI18n.t(key) : fallback);
-  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- Barre flottante : elle se cache en descendant, revient en remontant ---------- */
+  /* ---------- Barre du haut : elle se cache en descendant, revient en remontant ---------- */
   const header = document.getElementById("header");
   const mainNav = document.getElementById("main-nav");
   let lastY = window.scrollY;
@@ -18,8 +17,9 @@
     const y = window.scrollY;
     if (header) {
       const navOpen = mainNav && mainNav.classList.contains("open");
-      if (!navOpen && y > 500 && y > lastY + 4) header.classList.add("is-hidden");
-      else if (y < lastY - 4 || y <= 500) header.classList.remove("is-hidden");
+      header.classList.toggle("is-plein", y > 40);
+      if (!navOpen && y > 160 && y > lastY + 4) header.classList.add("is-hidden");
+      else if (y < lastY - 4 || y <= 160) header.classList.remove("is-hidden");
     }
     lastY = y;
   };
@@ -56,82 +56,6 @@
     navTargets.forEach((el) => spy.observe(el));
   }
 
-  /* ---------- Accueil : le titre, puis les trois métiers ---------- */
-  const hero = document.querySelector(".hero");
-  const heroDone = () => root.classList.add("hero-done");
-
-  if (hero && animate) {
-    const play = () => {
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: heroDone });
-      tl.fromTo(".hero-line", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.14, clearProps: "transform" }, 0)
-        .fromTo([".hero-lead", ".hero-actions"], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, clearProps: "transform" }, 0.4)
-        .fromTo(".trade", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, clearProps: "transform" }, 0.6);
-    };
-    // On attend la police pour que le titre ne saute pas pendant l'animation.
-    let started = false;
-    const start = () => { if (!started) { started = true; play(); } };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-    setTimeout(start, 1200);
-  } else {
-    heroDone();
-  }
-
-  /* ---------- Phrase : les mots passent du gris au noir au rythme du défilement ---------- */
-  const say = document.querySelector(".say-text");
-  if (say && animate) {
-    let st = null;
-    const build = () => {
-      if (st) { st.scrollTrigger.kill(); st.kill(); }
-      const bits = [];
-      Array.from(say.children).forEach((node) => {
-        if (node.tagName !== "SPAN") { bits.push(node); return; }
-        const words = node.textContent.trim().split(/\s+/);
-        node.replaceChildren(...words.flatMap((w, i) => {
-          const s = document.createElement("span");
-          s.className = "say-w";
-          s.textContent = w;
-          bits.push(s);
-          return i ? [" ", s] : [s];
-        }));
-      });
-      st = gsap.fromTo(bits, { opacity: 0.16 }, { opacity: 1, stagger: 0.5, duration: 1, ease: "none", scrollTrigger: { trigger: say, start: "top 82%", end: "bottom 52%", scrub: true } });
-    };
-    build();
-    // Le changement de langue réécrit les textes : on redécoupe.
-    document.addEventListener("forgesafe:lang", build);
-  }
-
-  /* ---------- Logiciels : une scène fixe, l'écran change avec le texte (en français seulement :
-     ces applications n'existent qu'en français, la version anglaise n'en montre pas les écrans) ---------- */
-  const soft = document.getElementById("soft");
-  const softStage = document.getElementById("softStage");
-  if (soft && softStage && "IntersectionObserver" in window) {
-    const items = Array.from(soft.querySelectorAll(".soft-item"));
-    const shots = items.map((item) => item.querySelector(".shot"));
-    const wide = window.matchMedia("(min-width: 961px) and (min-height: 600px)");
-    let spy = null;
-    const show = (i) => shots.forEach((s, n) => s.classList.toggle("is-on", n === i));
-    const arrange = () => {
-      if (spy) { spy.disconnect(); spy = null; }
-      const staged = wide.matches && root.lang !== "en";
-      soft.classList.toggle("is-staged", staged);
-      if (!staged) {
-        items.forEach((item, i) => item.appendChild(shots[i]));
-      } else {
-        shots.forEach((s) => softStage.appendChild(s));
-        show(0);
-        spy = new IntersectionObserver((entries) => {
-          entries.forEach((en) => { if (en.isIntersecting) show(items.indexOf(en.target)); });
-        }, { rootMargin: "-49% 0px -50% 0px" });
-        items.forEach((item) => spy.observe(item));
-      }
-      if (hasGSAP) ScrollTrigger.refresh();
-    };
-    arrange();
-    wide.addEventListener("change", arrange);
-    document.addEventListener("forgesafe:lang", arrange);
-  }
-
   /* ---------- Vidéos de démonstration, dans une fenêtre ---------- */
   const player = document.getElementById("player");
   if (player && typeof player.showModal === "function") {
@@ -147,24 +71,6 @@
     player.querySelector(".player-close").addEventListener("click", () => player.close());
     player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
     player.addEventListener("close", () => { video.pause(); video.removeAttribute("src"); video.load(); });
-  }
-
-  /* ---------- Rapport CyberBrain : il se remplit quand on arrive dessus ---------- */
-  const report = document.querySelector(".report");
-  if (report && animate) {
-    const arc = report.querySelector(".score-arc");
-    const tl = gsap.timeline({ scrollTrigger: { trigger: report, start: "top 72%", once: true } });
-    tl.fromTo(report.querySelectorAll(".chip"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.16, ease: "back.out(2)" }, 0.1)
-      .fromTo(arc, { attr: { "stroke-dashoffset": 213.6 } }, { attr: { "stroke-dashoffset": 81.2 }, duration: 1.3, ease: "power2.out" }, 0.1)
-      .fromTo(report.querySelector(".report-incident"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.8);
-  }
-
-  /* ---------- Trajets CI : les téléphones montent à des vitesses différentes ---------- */
-  const phones = document.querySelector(".phones");
-  if (phones && animate) {
-    [[".tel--l", 90], [".tel--m", 40], [".tel--r", 130]].forEach(([sel, y]) => {
-      gsap.fromTo(phones.querySelector(sel), { y }, { y: -y / 3, ease: "none", scrollTrigger: { trigger: phones, start: "top bottom", end: "bottom top", scrub: 0.4 } });
-    });
   }
 
   /* ---------- Pages secondaires : apparition des blocs .reveal ---------- */
@@ -186,7 +92,7 @@
     const demande = new URLSearchParams(window.location.search);
     const voulu = demande.get("service");
     if (Array.from(service.options).some((o) => o.value === voulu)) service.value = voulu;
-    const offre = /^pricing\.[a-z]+$/.test(demande.get("offre") || "") ? demande.get("offre") : "";
+    const offre = /^pricing(\.[a-z]+){1,2}$/.test(demande.get("offre") || "") ? demande.get("offre") : "";
     let devis = "";
     if (demande.has("devis")) { try { devis = sessionStorage.getItem("forgesafe-devis") || ""; } catch (e) {} }
     const preparer = () => {
@@ -242,7 +148,7 @@
     const field = (id) => contactForm.elements.namedItem(id);
 
     const openMailto = (data) => {
-      const subject = `Demande de contact — ${data.service}`;
+      const subject = `Demande de contact : ${data.service}`;
       const body = `${data.message}\n\n${data.name}\n${data.email}`;
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };

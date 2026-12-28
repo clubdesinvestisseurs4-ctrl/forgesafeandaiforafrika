@@ -6,21 +6,22 @@ métiers : logiciels de gestion, cybersécurité, conseil digital.
 ## Structure
 
 ```
-index.html          Page d'accueil : hero (titre, les trois métiers et leur premier prix),
-                     solutions (#solutions : Kuwepo, CookAfrica, ERP), CyberBrain (#cybersecurite),
-                     conseil digital (#conseil), Trajets CI (#trajets-ci), à propos (#apropos),
-                     invitation à écrire, footer. Les anciens liens #tarifs et #contact renvoient
-                     vers les deux pages ci-dessous.
+index.html          Page d'accueil : une journée avec nos outils (#journee : ouverture avec les trois métiers
+                     et leur premier prix, puis #kuwepo, #cookafrica, #erp, #cyberbrain, #expert),
+                     Trajets CI (#trajets-ci), sites web et contenu (#conseil), à propos (#apropos),
+                     invitation à écrire, footer. #solutions, #gestion et #cybersecurite mènent au bon
+                     moment ; les anciens liens #tarifs et #contact renvoient vers les deux pages ci-dessous.
 pricing.html         Page tarifs : la grille des prix et le calculateur (#estimation)
 contact.html         Page contact : formulaire, appel de 15 minutes, siège social et plan
 carrieres.html       Page carrières : culture, postes ouverts (vide pour l'instant, candidature
                      spontanée en CTA), processus de recrutement. Mêmes header/footer/i18n qu'index.html.
 confidentialite.html Politique de confidentialité (FR), privacy.html en est la version anglaise
-css/style.css        Design system (couleurs, composants, responsive, bandeau cookies)
+css/style.css        Styles communs à toutes les pages (couleurs, composants, responsive, bandeau cookies)
+css/accueil.css      Styles de l'accueil : la scène, les écrans redessinés, les sections qui suivent
 js/tarifs.js         TOUS LES PRIX du site, au même endroit (voir section "Tarifs")
 js/estimation.js     Calculateur de total (voir section "Tarifs")
-js/main.js           Animations GSAP (ouverture du hero, phrase au défilement, scène des logiciels),
-                     nav mobile, fenêtre vidéo, formulaire
+js/main.js           Barre du haut, nav mobile, fenêtre vidéo, formulaire
+js/journee.js        La journée de l'accueil : heure, lumière, mouvements (voir section "La journée")
 js/i18n.js           Système bilingue FR/EN (voir section "Langue FR/EN" ci-dessous)
 js/consent.js        Bandeau cookies et gestion du consentement (voir section "Cookies")
 assets/icons.svg     Le bouton lecture des vidéos, seule icône du site
@@ -44,8 +45,8 @@ Puis ouvrir `http://localhost:5500`.
 
 ## Tarifs
 
-Tous les montants sont dans `js/tarifs.js`, et seulement là : changer un nombre met à jour le hero, les
-solutions et la page `pricing.html`, en français et en anglais. `0` affiche « Offert », `null` affiche
+Tous les montants sont dans `js/tarifs.js`, et seulement là : changer un nombre met à jour l'accueil
+et la page `pricing.html`, en français et en anglais. `0` affiche « Offert », `null` affiche
 « Sur devis », `an` ajoute le prix à l'année, `installation` le montant payé une fois au départ. Les prix sont des points de départ (« dès »), en livres sterling.
 
 Tarifs publics : Kuwepo Essentiel 5,99 £ par employé et par mois (jusqu’à 20 employés, 1 établissement ; Pro et Entreprise sur devis), gestion de restaurant
@@ -71,6 +72,22 @@ formulaire.
 Un clic sur une ligne de prix amène au formulaire avec le bon service choisi et un message commencé ;
 un message déjà écrit par le visiteur n'est jamais remplacé.
 
+## La journée (accueil)
+
+La page d'accueil suit une journée de travail : 07:58 Kuwepo, 12:40 CookAfrica, 18:30 ERP, 02:14 CyberBrain,
+08:05 l'expert. Sur grand écran, la scène reste fixe et le défilement fait avancer l'heure ; sur téléphone, ou si
+le visiteur a réduit les animations, les moments se lisent l'un après l'autre.
+
+- **La lumière** est calculée en direct (WebGL, `js/journee.js`) : la fenêtre, le feuillage et l'ombre de chaque
+  écran. Le tableau `JOUR` donne la couleur et l'angle à chaque heure. Sans carte graphique, un dégradé suit l'heure.
+- **Les écrans** sont du HTML traduit (clés `ui.*`), redessinés d'après les vrais logiciels, avec des données
+  d'exemple ; la page le dit. Kuwepo, CookAfrica et l'ERP n'existent qu'en français : la version anglaise de leurs
+  écrans est une traduction.
+- **Changer un texte** : clés `jour.*` dans `js/i18n.js`. Changer une heure : `data-heure` et `.moment-heure`
+  dans `index.html` (après minuit, on ajoute 24 : 02:14 s'écrit 26.234).
+- **L'image du site CyberBrain** (`assets/images/site-cyberbrain-fr.webp` et `-en.webp`) est une capture du
+  2026-12-28 : à refaire quand ce site change.
+
 ## Assets du logo
 
 `assets/images/logo-source.png` est le logo original fourni (fond blanc). Deux déclinaisons
@@ -87,8 +104,8 @@ réutiliser les anciens fichiers.
 ## Équipe
 
 **Section retirée le 2026-10-03** à la demande du fondateur. Le site n'affiche plus de photos ni de
-fiches individuelles de l'équipe ; seul le badge de certifications (`team.cert_label`, déplacé dans la
-section « À propos ») subsiste.
+fiches individuelles de l'équipe ; seule la phrase sur les certifications (`about.preuve1`, section
+« À propos ») subsiste.
 
 **Note interne (à conserver, ne pas publier) :** la section affichait auparavant 5 membres avec photos,
 nom et rôle : Antony Georges Demozart et Koffi Aimé Amen (les deux responsables réels), ainsi que Julien Moreau,
@@ -105,12 +122,12 @@ ne jamais réintroduire la section.
 
 De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des maquettes :
 
-- **Kuwepo** (`#kuwepo`, clés `soft.*`) — pointage anti-fraude (QR + Wi-Fi + reconnaissance faciale) et
+- **Kuwepo** (`#kuwepo`, clés `jour.kuwepo.*`) — pointage anti-fraude (QR + Wi-Fi + reconnaissance faciale) et
   paie automatique, développé dans `../gestion-employees`. Pas encore d'URL publique stable.
-- **CyberBrain** (`#cybersecurite`, clés `night.*`, `scope.*`, `report.*`) — le centre de cyberdéfense
+- **CyberBrain** (`#cybersecurite`, clés `jour.cyber.*`, `ui.b.*`) — le centre de cyberdéfense
   (SOC) clé en main, développé dans `../cyberbrain-v1`. Les textes suivent sa page publique,
   `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clés `links.cyberbrain` et
-  `links.cyberbrain.scan`. Le rapport affiché est un exemple construit en HTML, et annoncé comme tel.
+  `links.cyberbrain.scan`. L'incident affiché est un exemple construit en HTML, et annoncé comme tel.
 - **Trajets CI** (`#trajets-ci`, clés `tc.*`) — l'application de trajets en Côte d'Ivoire, en version bêta.
 
 ## À personnaliser avant mise en ligne
@@ -121,7 +138,7 @@ De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des
 - **Plan du siège** (`assets/images/plan-londres.webp`) : image servie par le site, centrée sur l'adresse, donc
   sans cookie ni appel à Google. Données OpenStreetMap : garder la mention « © OpenStreetMap ». Si l'adresse
   change, refaire l'image et le lien Google Maps.
-- **Vidéos de démonstration** (`index.html`, section `#solutions`) : chaque bouton porte `data-video` (le
+- **Vidéos de démonstration** (`index.html`, section `#journee`) : chaque bouton porte `data-video` (le
   fichier mp4) et `data-poster`. La vidéo n'est chargée qu'au clic, dans la fenêtre `#player`.
 - **Formulaire de contact** (`js/main.js`) : envoyé en POST à `https://cyberbrain-api.onrender.com/public/contact`
   (API du repo cyberbrain-v1), qui relaie la demande par Resend vers `enquiries@forgesafeds.org`

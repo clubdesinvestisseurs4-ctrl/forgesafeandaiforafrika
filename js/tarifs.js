@@ -52,7 +52,7 @@
     const decimales = { minimumFractionDigits: pence || n % 1 ? 2 : 0, maximumFractionDigits: 2 };
     return lang === "en"
       ? "£" + n.toLocaleString("en-GB", decimales)
-      : n.toLocaleString("fr-FR", decimales).replace(/\s/g, "\u202f") + "\u00a0£";
+      : n.toLocaleString("fr-FR", decimales).replace(/\s/g, "\u00a0") + "\u00a0£";
   };
 
   const span = (cls, text) => {
