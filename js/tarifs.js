@@ -14,6 +14,7 @@
               mention « Prix de lancement ». À la fin du lancement, mettre ce montant dans « prix » et l'enlever d'ici.
      tranche : prix par tranche (facultatif). Les « jusqua » premières unités sont au prix de l'offre
               « comme », les suivantes à « prix » ; « exemple » est la quantité donnée en exemple sur la carte.
+     fixe : le même prix pour tous, sans « dès » devant (facultatif).
    Les autres montants sont affichés avec « dès » / « from » devant.
    Un prix de lancement ou un prix dégressif s'affiche barré puis remplacé là où l'élément porte data-detail :
      data-detail="regle"    -> les deux prix et la règle s'il y en a une (accueil, carte de l'offre)
@@ -29,8 +30,8 @@
 
   const TARIFS = {
     // Logiciels de gestion
-    kuwepo:     { prix: 2.8, unite: "employe", lancement: 5.99 },
-    kuwepoPro:  { prix: 1.15, unite: "employe", tranche: { jusqua: 20, comme: "kuwepo", exemple: 100 } },
+    kuwepo:     { prix: 2, unite: "employe", fixe: true },
+    kuwepoPro:  { prix: 0.95, unite: "employe", tranche: { jusqua: 20, comme: "kuwepo", exemple: 100 } },
     kuwepoEntreprise: { prix: null },
     restaurant: { prix: 49.99, unite: "mois", an: 524.99 },
     erp:        { prix: 37.99, unite: "mois", an: 409.99 },
@@ -145,7 +146,7 @@
         el.replaceChildren(span("price-n", t.prix === 0 ? m.offert : m.devis));
         return;
       }
-      const parts = [span("price-from", m.des), " ", span("price-n", montant(taxe(t.prix), lang))];
+      const parts = [...(t.fixe ? [] : [span("price-from", m.des), " "]), span("price-n", montant(taxe(t.prix), lang))];
       if (TVA.active) parts.push(" ", span("price-tax", avecTVA ? m.ttc : m.ht));
       const unite = t.unite ? m[t.unite] : "";
       const an = t.an ? `${m.ou} ${montant(taxe(t.an), lang)} ${m.an}` : "";
