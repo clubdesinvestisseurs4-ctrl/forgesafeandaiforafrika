@@ -111,7 +111,9 @@ fiches individuelles de l'équipe ; seule la phrase sur les certifications (`abo
 De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des maquettes :
 
 - **Kuwepo** (`#kuwepo`, clés `jour.kuwepo.*`) — pointage anti-fraude (QR code, Wi-Fi ou GPS, téléphone de l’employé ; sans reconnaissance faciale) et
-  paie automatique, développé dans `../gestion-employees`. Pas encore d'URL publique stable.
+  paie automatique, développé dans `../gestion-employees`. Essentiel et Pro mènent droit à
+  l'inscription (`https://gestionemployeesapp.vercel.app/inscription?offre=essentiel` ou `offre=pro`), comme CyberBrain
+  Poste. Essai de 7 jours, carte demandée avant l'essai : ne pas écrire « sans carte ».
 - **CyberBrain** (`#cybersecurite`, clés `jour.cyber.*`, `ui.b.*`) — le centre de cyberdéfense
   (SOC) clé en main, développé dans `../cyberbrain-v1`. Les textes suivent sa page publique,
   `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clés `links.cyberbrain` et
