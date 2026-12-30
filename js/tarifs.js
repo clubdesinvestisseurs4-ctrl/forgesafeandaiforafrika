@@ -29,8 +29,8 @@
 
   const TARIFS = {
     // Logiciels de gestion
-    kuwepo:     { prix: 5.99, unite: "employe", lancement: 10.99 },
-    kuwepoPro:  { prix: 9.8, unite: "employe", tranche: { jusqua: 20, comme: "kuwepo", exemple: 100 } },
+    kuwepo:     { prix: 7.8, unite: "employe", lancement: 10.99 },
+    kuwepoPro:  { prix: 2.8, unite: "employe", tranche: { jusqua: 20, comme: "kuwepo", exemple: 100 } },
     kuwepoEntreprise: { prix: null },
     restaurant: { prix: 49.99, unite: "mois", an: 524.99 },
     erp:        { prix: 37.99, unite: "mois", an: 409.99 },

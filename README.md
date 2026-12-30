@@ -49,7 +49,7 @@ Tous les montants sont dans `js/tarifs.js`, et seulement là : changer un nombre
 et la page `pricing.html`, en français et en anglais. `0` affiche « Offert », `null` affiche
 « Sur devis », `an` ajoute le prix à l'année. Les prix sont des points de départ (« dès »), en livres sterling.
 
-Tarifs publics : Kuwepo Essentiel 5,99 £ par employé et par mois (jusqu’à 20 employés, 1 établissement ; prix de lancement, 10,99 £ ensuite), Kuwepo Pro 5,99 £ pour les 20 premiers employés puis 9,80 £ par employé dès le 21e (100 employés : 903,80 £ par mois), Kuwepo Entreprise sur devis, gestion de restaurant
+Tarifs publics : Kuwepo Essentiel 7,80 £ par employé et par mois (jusqu’à 20 employés, 1 établissement ; prix de lancement, 10,99 £ ensuite), Kuwepo Pro 7,80 £ pour les 20 premiers employés puis 2,80 £ par employé dès le 21e (100 employés : 380 £ par mois), Kuwepo Entreprise sur devis, gestion de restaurant
 49,99 £ par mois ou 524,99 £ par an, ERP 37,99 £ par mois ou 409,99 £ par an, petit logiciel métier 3 299 £,
 CyberBrain Poste 16,99 £ par ordinateur et par mois, 8,99 £ pour tous les ordinateurs dès 6 postes (4 ou 5 postes : 53,94 £ en tout, le prix de 6), diagnostic de sécurité ciblé 2 900 £, site vitrine essentiel
 1 800 £, site web sur mesure dès 4 500 £, contenu 390 £ par mois. Portails, audits multi-systèmes et projets
@@ -110,7 +110,7 @@ fiches individuelles de l'équipe ; seule la phrase sur les certifications (`abo
 
 De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des maquettes :
 
-- **Kuwepo** (`#kuwepo`, clés `jour.kuwepo.*`) — pointage anti-fraude (QR + Wi-Fi + reconnaissance faciale) et
+- **Kuwepo** (`#kuwepo`, clés `jour.kuwepo.*`) — pointage anti-fraude (QR code, Wi-Fi ou GPS, téléphone de l’employé ; sans reconnaissance faciale) et
   paie automatique, développé dans `../gestion-employees`. Pas encore d'URL publique stable.
 - **CyberBrain** (`#cybersecurite`, clés `jour.cyber.*`, `ui.b.*`) — le centre de cyberdéfense
   (SOC) clé en main, développé dans `../cyberbrain-v1`. Les textes suivent sa page publique,
