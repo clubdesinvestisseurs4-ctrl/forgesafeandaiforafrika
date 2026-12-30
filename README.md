@@ -115,7 +115,10 @@ De vrais produits développés dans d'autres dossiers du groupe Abayili, pas des
 - **CyberBrain** (`#cybersecurite`, clés `jour.cyber.*`, `ui.b.*`) — le centre de cyberdéfense
   (SOC) clé en main, développé dans `../cyberbrain-v1`. Les textes suivent sa page publique,
   `https://cyberbrain.forgesafeds.org/fr` (ou `/en`), clés `links.cyberbrain` et
-  `links.cyberbrain.scan`. L'incident affiché est un exemple construit en HTML, et annoncé comme tel.
+  `links.cyberbrain.scan`. L'offre Poste mène droit à la création de compte
+  (`https://cyberbrain-app.vercel.app/signup?offre=poste`), sans passer par le formulaire :
+  bouton de l'accueil, carte des tarifs, et calculateur quand elle est choisie seule (`data-compte` sur la
+  ligne, jusqu'à `data-compte-max` ordinateurs ; au-delà, demande de devis). L'incident affiché est un exemple construit en HTML, et annoncé comme tel.
 - **Trajets CI** (`#trajets-ci`, clés `tc.*`) — l'application de trajets en Côte d'Ivoire.
 
 ## À personnaliser avant mise en ligne

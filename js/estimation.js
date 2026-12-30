@@ -35,6 +35,7 @@
     return {
       nom: t(pick.dataset.nom),
       service: pick.dataset.service,
+      compte: n <= Number(pick.dataset.compteMax || Infinity) ? pick.dataset.compte || "" : "",
       detail: qte ? `${n} ${t(n > 1 ? qte.dataset.mots : qte.dataset.mot)}` : annuel ? t(parAn ? "calc.yearly" : "calc.monthly").toLowerCase() : "",
       rythme: parAn ? "an" : tarif.unite ? "mois" : "fois",
       pence: parAn ? Math.round(tarif.an * 100) * n : T.total(tarif, n),
@@ -83,7 +84,13 @@
     }));
     vide.hidden = choix.length > 0;
     envoyer.hidden = choix.length === 0;
-    if (choix[0]) envoyer.href = `contact.html?service=${choix[0].service}&devis=1`;
+    // Une seule offre choisie, et elle s'achète en ligne (data-compte) : on va droit à la création de compte
+    const compte = choix.length === 1 ? choix[0].compte : "";
+    if (choix[0]) envoyer.href = compte || `contact.html?service=${choix[0].service}&devis=1`;
+    envoyer.target = compte ? "_blank" : "";
+    envoyer.rel = compte ? "noopener" : "";
+    envoyer.firstElementChild.dataset.i18n = compte ? "links.compte" : "calc.send";
+    envoyer.firstElementChild.textContent = t(envoyer.firstElementChild.dataset.i18n);
     note.textContent = t(!T.TVA.active ? "calc.note.sanstva" : horsRU() ? "calc.note.hors" : "calc.note");
     picks.forEach((p) => p.classList.toggle("is-on", p.querySelector('input[type="checkbox"]').checked));
   }
